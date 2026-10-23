@@ -1,0 +1,88 @@
+"""Prepare a source-faithful offline client from the user's authorized decoded app.
+
+Generated smali, original SDK configuration and binaries stay outside Git. The recipe,
+input hashes and modifications are reviewable. This is an offline research build,
+not a claim to have recovered a backend or 64-bit native sources.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import xml.etree.ElementTree as ET
+
+ROOT=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument('--reference-root',type=Path,required=True)
+parser.add_argument('--application-id',default='com.lumakeys.android.restored')
+parser.add_argument('--output',type=Path,default=ROOT/'.restored-work/client')
+args=parser.parse_args()
+reference=args.reference_root.resolve();out=args.output.resolve()
+if not re.fullmatch(r'[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}',args.application_id):raise ValueError('Invalid application ID')
+if out.exists():raise SystemExit('Output already exists; choose a new output path to preserve previous builds.')
+if not out.is_relative_to((ROOT/'.restored-work').resolve()):raise SystemExit('Generated source must stay in the ignored .restored-work directory.')
+source=reference/'apktool/base'
+print('Copying recovered source into an isolated build directory...',flush=True)
+out.mkdir(parents=True)
+for entry in source.iterdir():
+    if entry.name in ['build','dist','original']:continue
+    target=out/entry.name
+    if entry.is_dir():shutil.copytree(entry,target)
+    else:shutil.copyfile(entry,target)
+# Density/ABI splits supply assets omitted from the base APK. Public IDs remain stable.
+for split in ['config.xhdpi','config.armeabi_v7a']:
+    folder=reference/'apktool'/split
+    for kind in ['res','lib']:
+        source_folder=folder/kind
+        if not source_folder.exists():continue
+        for file in source_folder.rglob('*'):
+            if not file.is_file() or (kind=='res' and file.parent.name.startswith('values')):continue
+            target=out/kind/file.relative_to(source_folder)
+            target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,target)
+changes=[]
+for folder in [out/'res',*out.glob('smali*')]:
+    for file in folder.rglob('*'):
+        if file.suffix not in ['.xml','.smali']:continue
+        text=file.read_text(encoding='utf-8')
+        updated=text.replace('com.foto.ai.keyboard',args.application_id)
+        if file.name=='strings.xml':updated=updated.replace('#FotoAI Keyboard','Luma Keyboard').replace('FotoAI Keyboard','Luma Keyboard')
+        if text!=updated:
+            file.write_text(updated,encoding='utf-8')
+            changes.append(file.relative_to(out).as_posix())
+ET.register_namespace('android','http://schemas.android.com/apk/res/android')
+android='{http://schemas.android.com/apk/res/android}'
+manifest=out/'AndroidManifest.xml'
+text=manifest.read_text(encoding='utf-8').replace('com.foto.ai.keyboard',args.application_id)
+tree=ET.ElementTree(ET.fromstring(text));root=tree.getroot()
+root.set('package',args.application_id)
+for attribute in ['requiredSplitTypes','splitTypes']:root.attrib.pop(android+attribute,None)
+for child in list(root):
+    if child.tag=='uses-split':root.remove(child)
+    if child.tag=='uses-permission' and child.get(android+'name') in [
+        'android.permission.INTERNET','android.permission.CHANGE_NETWORK_STATE',
+        'android.permission.CHANGE_WIFI_STATE']:
+        root.remove(child)
+application=root.find('application')
+for child in list(application):
+    if child.tag=='meta-data' and child.get(android+'name') in ['com.android.vending.splits.required','com.android.vending.splits','com.android.stamp.source','com.android.stamp.type']:
+        application.remove(child)
+application.set(android+'label','Luma Keyboard')
+application.set(android+'allowBackup','false')
+ET.indent(tree);tree.write(manifest,encoding='utf-8',xml_declaration=True)
+icon=ROOT/'store/assets/icon-512.png'
+if icon.exists():
+    target=out/'res/drawable-nodpi/luma_brand_icon.png';target.parent.mkdir(exist_ok=True)
+    shutil.copyfile(icon,target)
+    application.set(android+'icon','@drawable/luma_brand_icon')
+    application.set(android+'roundIcon','@drawable/luma_brand_icon')
+    tree.write(manifest,encoding='utf-8',xml_declaration=True)
+receipt={'application_id':args.application_id,'network_permission':False,
+ 'client_source':'Recovered smali and resources; not a re-created approximate UI',
+ 'source_package':'com.foto.ai.keyboard','source_version':'2.5.5',
+ 'native_abis':['armeabi-v7a'],'changed_files':changes,
+ 'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest(),
+ 'release_ready':False,'missing':['Owned backend and provider configuration','64-bit native dependencies','Play Console account and release verification']}
+(out/'RESTORATION.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
+print('Prepared:',out,flush=True)
+print('Build with the pinned Apktool 3.0.3. Offline research candidate; not a Play release.',flush=True)

@@ -17,6 +17,9 @@ ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('mode',choices=['prepare','probe'])
 parser.add_argument('--serial',default='emulator-5554')
+parser.add_argument('--package',default='com.foto.ai.keyboard')
+parser.add_argument('--apk',type=Path)
+parser.add_argument('--output',default='reference-runtime')
 args=parser.parse_args()
 TARGET=ROOT/'.tools/reference-source'
 if args.mode=='prepare':
@@ -42,7 +45,9 @@ if args.mode=='prepare':
 if not args.serial.startswith('emulator-'):raise SystemExit('Probe requires an explicitly isolated emulator.')
 ADB=shutil.which('adb')
 if not ADB:raise SystemExit('adb is required')
-OUT=ROOT/'artifacts/reference-runtime';OUT.mkdir(parents=True,exist_ok=True)
+OUT=(ROOT/'artifacts'/args.output).resolve()
+if not OUT.is_relative_to((ROOT/'artifacts').resolve()):raise SystemExit('Evidence output must stay under artifacts.')
+OUT.mkdir(parents=True,exist_ok=True)
 def adb(*command,check=True):
     return subprocess.run([ADB,'-s',args.serial,*map(str,command)],capture_output=True,check=check,timeout=180)
 
@@ -60,10 +65,11 @@ def capture(step):
 adb('shell','svc','wifi','disable');adb('shell','svc','data','disable')
 adb('shell','settings','put','global','airplane_mode_on','1')
 adb('shell','input','keyevent','82')
-adb('install-multiple','-r',*sorted(TARGET.glob('*.apk')))
+if args.apk:adb('install','-r',args.apk.resolve())
+else:adb('install-multiple','-r',*sorted(TARGET.glob('*.apk')))
 abi=adb('shell','getprop','ro.product.cpu.abilist').stdout.decode().strip()
 adb('logcat','-c')
-launch=adb('shell','am','start','-W','-n','com.foto.ai.keyboard/com.grow.fotoaikeyboard.activity.SplashActivity',check=False)
+launch=adb('shell','am','start','-W','-n',args.package+'/com.grow.fotoaikeyboard.activity.SplashActivity',check=False)
 events=[{'action':'launch','result':launch.stdout.decode(errors='replace'),'emulator_abis':abi,'network':'offline'}]
 time.sleep(35)
 visited=set()
@@ -74,19 +80,19 @@ for step in range(36):
     choices=['continue','next','get started','start','skip','done','english (english)','not now']
     candidate=None
     for name in ['conNext','ivNext']:
-        candidate=next((n for n in nodes if n.get('resource-id')=='com.foto.ai.keyboard:id/'+name and n.get('enabled')=='true'),None)
+        candidate=next((n for n in nodes if n.get('resource-id')==args.package+':id/'+name and n.get('enabled')=='true'),None)
         if candidate:break
-    if any(n.get('resource-id')=='com.foto.ai.keyboard:id/tvActionButton' for n in nodes):
-        adb('shell','ime','enable','com.foto.ai.keyboard/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
-        adb('shell','ime','set','com.foto.ai.keyboard/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
-        candidate=next(n for n in nodes if n.get('resource-id')=='com.foto.ai.keyboard:id/tvActionButton')
+    if any(n.get('resource-id')==args.package+':id/tvActionButton' for n in nodes):
+        adb('shell','ime','enable',args.package+'/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
+        adb('shell','ime','set',args.package+'/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
+        candidate=next(n for n in nodes if n.get('resource-id')==args.package+':id/tvActionButton')
     for label in choices:
         if candidate:break
         candidate=next((n for n in nodes if (n.get('text','').strip().lower()==label or n.get('content-desc','').strip().lower()==label) and n.get('enabled')=='true' and n.get('bounds')),None)
         if candidate:break
     if not candidate:
         for name in ['navigation_home','navigation_themes','navigation_diy','navigation_store','navigation_profile']:
-            candidate=next((n for n in nodes if n.get('resource-id')=='com.foto.ai.keyboard:id/'+name and name not in visited),None)
+            candidate=next((n for n in nodes if n.get('resource-id')==args.package+':id/'+name and name not in visited),None)
             if candidate:visited.add(name);break
     if candidate:
         bounds=list(map(int,re.findall(r'\d+',candidate['bounds'])))
@@ -98,5 +104,7 @@ for step in range(36):
         time.sleep(5)
     time.sleep(2)
 (OUT/'events.json').write_text(json.dumps(events,indent=2,ensure_ascii=False),encoding='utf-8')
-(OUT/'crashes.txt').write_bytes(adb('logcat','-b','crash','-d').stdout)
+crashes=adb('logcat','-b','crash','-d').stdout
+(OUT/'crashes.txt').write_bytes(crashes)
+if args.package.encode() in crashes:raise SystemExit('The observed client crashed; see crashes.txt.')
 print('Reference observation saved. These captures do not establish online feature parity.')

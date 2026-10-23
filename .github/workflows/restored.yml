@@ -1,0 +1,68 @@
+name: Rebuild recovered client
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+      - name: Prepare authorized fixture
+        env:
+          FOTOAI_REFERENCE_FIXTURE_KEY: ${{ secrets.FOTOAI_REFERENCE_FIXTURE_KEY }}
+        run: |
+          python3 -m pip install cryptography==50.0.1
+          python3 scripts/reference_probe.py prepare
+      - name: Fetch pinned decoder and Android tools
+        run: |
+          curl -fL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar -o .tools/apktool.jar
+          echo 'dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423  .tools/apktool.jar' | sha256sum -c -
+          sdkmanager 'build-tools;35.0.0'
+      - name: Recover exact client source and resources
+        run: |
+          java -Xmx1536m -jar .tools/apktool.jar d .tools/reference-source/com.foto.ai.keyboard.apk -o .tools/restoration-reference/apktool/base -p .tools/framework -j 2
+          java -jar .tools/apktool.jar if .tools/reference-source/com.foto.ai.keyboard.apk -p .tools/framework
+          java -Xmx1024m -jar .tools/apktool.jar d .tools/reference-source/config.xhdpi.apk -o .tools/restoration-reference/apktool/config.xhdpi -p .tools/framework -j 2
+          java -Xmx512m -jar .tools/apktool.jar d .tools/reference-source/config.armeabi_v7a.apk -o .tools/restoration-reference/apktool/config.armeabi_v7a -p .tools/framework -j 2
+          python3 restored-client/prepare.py --reference-root .tools/restoration-reference
+      - name: Build and sign offline research APK
+        run: |
+          mkdir -p artifacts
+          java -Xmx2048m -jar .tools/apktool.jar b .restored-work/client -p .tools/framework -j 2 -o .tools/restored-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -P 16 -f 4 .tools/restored-unsigned.apk .tools/restored-aligned.apk
+          keytool -genkeypair -keystore .tools/research-debug.p12 -storetype PKCS12 -alias research -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Offline Research, O=Local Development, C=IN' -storepass android -keypass android
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks .tools/research-debug.p12 --ks-key-alias research --ks-pass pass:android --key-pass pass:android --out artifacts/LumaKeyboard-restored-offline-debug.apk .tools/restored-aligned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/LumaKeyboard-restored-offline-debug.apk
+          cp .restored-work/client/RESTORATION.json artifacts/RESTORATION.json
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Observe rebuilt client offline
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: python3 scripts/reference_probe.py probe --apk artifacts/LumaKeyboard-restored-offline-debug.apk --package com.lumakeys.android.restored --output restored-runtime
+      - name: Upload research client and evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Luma-source-faithful-offline-client
+          path: |
+            artifacts/LumaKeyboard-restored-offline-debug.apk
+            artifacts/RESTORATION.json
+            artifacts/restored-runtime/
+          if-no-files-found: warn
+          retention-days: 14
