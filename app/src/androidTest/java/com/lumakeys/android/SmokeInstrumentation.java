@@ -119,8 +119,9 @@ public final class SmokeInstrumentation extends Instrumentation {
   }
 
   private Activity awaitSandbox() {
-    long deadline = SystemClock.uptimeMillis() + 15000;
+    long deadline = SystemClock.uptimeMillis() + 30000;
     while (SystemClock.uptimeMillis() < deadline) {
+      dismissLauncherAnr();
       Activity[] ready = new Activity[1];
       runOnMainSync(
           () -> {
@@ -137,6 +138,20 @@ public final class SmokeInstrumentation extends Instrumentation {
       SystemClock.sleep(100);
     }
     throw new AssertionError("Playground did not resume with a visible keyboard");
+  }
+
+  private void dismissLauncherAnr() {
+    for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
+      AccessibilityNodeInfo root = window.getRoot();
+      if (root == null
+          || root.getPackageName() == null
+          || !"android".contentEquals(root.getPackageName())) continue;
+      if (root.findAccessibilityNodeInfosByText("Quickstep isn't responding").isEmpty()) continue;
+      for (AccessibilityNodeInfo button : root.findAccessibilityNodeInfosByText("Close app")) {
+        while (button != null && !button.isClickable()) button = button.getParent();
+        if (button != null) button.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+      }
+    }
   }
 
   private void setEditor(EditText editor, int type, String text) {

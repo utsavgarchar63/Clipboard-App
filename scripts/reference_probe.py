@@ -49,7 +49,11 @@ OUT=(ROOT/'artifacts'/args.output).resolve()
 if not OUT.is_relative_to((ROOT/'artifacts').resolve()):raise SystemExit('Evidence output must stay under artifacts.')
 OUT.mkdir(parents=True,exist_ok=True)
 def adb(*command,check=True):
-    return subprocess.run([ADB,'-s',args.serial,*map(str,command)],capture_output=True,check=check,timeout=180)
+    result=subprocess.run([ADB,'-s',args.serial,*map(str,command)],capture_output=True,timeout=180)
+    if check and result.returncode:
+        print(result.stdout.decode(errors='replace'),result.stderr.decode(errors='replace'),flush=True)
+        result.check_returncode()
+    return result
 
 def capture(step):
     adb('shell','uiautomator','dump','/sdcard/reference-window.xml',check=False)
@@ -73,6 +77,7 @@ launch=adb('shell','am','start','-W','-n',args.package+'/com.grow.fotoaikeyboard
 events=[{'action':'launch','result':launch.stdout.decode(errors='replace'),'emulator_abis':abi,'network':'offline'}]
 time.sleep(35)
 visited=set()
+ime_setup_done=False
 for step in range(36):
     nodes=capture(step)
     labels=[n.get('text') or n.get('content-desc') for n in nodes if n.get('text') or n.get('content-desc')]
@@ -82,9 +87,16 @@ for step in range(36):
     for name in ['conNext','ivNext']:
         candidate=next((n for n in nodes if n.get('resource-id')==args.package+':id/'+name and n.get('enabled')=='true'),None)
         if candidate:break
+    if any(n.get('resource-id')==args.package+':id/tvActionButton' for n in nodes) and not ime_setup_done:
+        for action in ['enable','set']:
+            result=adb('shell','ime',action,args.package+'/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
+            events.append({'action':'ime '+action,'result':(result.stdout+result.stderr).decode(errors='replace')})
+        ime_setup_done=True
+        # The source updates setup state in onWindowFocusChanged. Return from Recents
+        # after the explicit emulator setup so this callback observes the new IME.
+        adb('shell','input','keyevent','187');time.sleep(1);adb('shell','input','keyevent','4');time.sleep(2)
+        continue
     if any(n.get('resource-id')==args.package+':id/tvActionButton' for n in nodes):
-        adb('shell','ime','enable',args.package+'/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
-        adb('shell','ime','set',args.package+'/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
         candidate=next(n for n in nodes if n.get('resource-id')==args.package+':id/tvActionButton')
     for label in choices:
         if candidate:break

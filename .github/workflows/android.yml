@@ -2,6 +2,15 @@ name: Android build
 on:
   push:
     branches: [main]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - 'gradlew*'
+      - '*.gradle'
+      - 'gradle.properties'
+      - 'scripts/run_device_tests.py'
+      - 'scripts/device_qa.py'
+      - '.github/workflows/android.yml'
   pull_request:
   workflow_dispatch:
 permissions:

@@ -32,6 +32,7 @@ jobs:
           java -Xmx1024m -jar .tools/apktool.jar d .tools/reference-source/config.xhdpi.apk -o .tools/restoration-reference/apktool/config.xhdpi -p .tools/framework -j 2
           java -Xmx512m -jar .tools/apktool.jar d .tools/reference-source/config.armeabi_v7a.apk -o .tools/restoration-reference/apktool/config.armeabi_v7a -p .tools/framework -j 2
           python3 restored-client/prepare.py --reference-root .tools/restoration-reference
+          python3 restored-client/cache_previews.py --project .restored-work/client
       - name: Build and sign offline research APK
         run: |
           mkdir -p artifacts
@@ -41,6 +42,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks .tools/research-debug.p12 --ks-key-alias research --ks-pass pass:android --key-pass pass:android --out artifacts/LumaKeyboard-restored-offline-debug.apk .tools/restored-aligned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/LumaKeyboard-restored-offline-debug.apk
           cp .restored-work/client/RESTORATION.json artifacts/RESTORATION.json
+          cp .restored-work/client/PREVIEW_CACHE.json artifacts/PREVIEW_CACHE.json
       - name: Enable emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -63,6 +65,7 @@ jobs:
           path: |
             artifacts/LumaKeyboard-restored-offline-debug.apk
             artifacts/RESTORATION.json
+            artifacts/PREVIEW_CACHE.json
             artifacts/restored-runtime/
           if-no-files-found: warn
           retention-days: 14

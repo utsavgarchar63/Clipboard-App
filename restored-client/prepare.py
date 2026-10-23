@@ -30,6 +30,11 @@ for entry in source.iterdir():
     target=out/entry.name
     if entry.is_dir():shutil.copytree(entry,target)
     else:shutil.copyfile(entry,target)
+settings=out/'apktool.yml'
+settings_text=settings.read_text(encoding='utf-8')
+if '\n- so\n' not in settings_text:
+    settings_text=settings_text.replace('doNotCompress:\n','doNotCompress:\n- so\n')
+    settings.write_text(settings_text,encoding='utf-8')
 # Density/ABI splits supply assets omitted from the base APK. Public IDs remain stable.
 for split in ['config.xhdpi','config.armeabi_v7a']:
     folder=reference/'apktool'/split
@@ -46,7 +51,7 @@ for folder in [out/'res',*out.glob('smali*')]:
         if file.suffix not in ['.xml','.smali']:continue
         text=file.read_text(encoding='utf-8')
         updated=text.replace('com.foto.ai.keyboard',args.application_id)
-        if file.name=='strings.xml':updated=updated.replace('#FotoAI Keyboard','Luma Keyboard').replace('FotoAI Keyboard','Luma Keyboard')
+        if file.name=='strings.xml':updated=updated.replace('#FotoAI Keyboard','Luma Keyboard').replace('FotoAI Keyboard','Luma Keyboard').replace('FotoAI','Luma')
         if text!=updated:
             file.write_text(updated,encoding='utf-8')
             changes.append(file.relative_to(out).as_posix())

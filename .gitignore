@@ -9,3 +9,9 @@ local.properties
 artifacts/*.apk
 artifacts/*source.zip
 artifacts/photo-import-fixture.png
+.restored-work/
+.signing/
+*.p12
+*.keystore
+artifacts/*.aab
+artifacts/reference-runtime/
