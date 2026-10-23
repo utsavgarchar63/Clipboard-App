@@ -53,9 +53,13 @@ adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell ime enable com.lumakeys.android/.LumaInputMethodService
 adb shell ime set com.lumakeys.android/.LumaInputMethodService
 adb shell am instrument -w com.lumakeys.android.test/com.lumakeys.android.SmokeInstrumentation
+# Or run installation, all ten device checks, and screenshots together:
+python scripts/run_device_tests.py --serial emulator-5554
 ```
 
 See `artifacts/VALIDATION.md` for the actual checks and results from this delivery. The test runner is present only in the separate test APK.
+
+The GitHub Actions workflow builds the APK, runs unit tests and lint, then exercises the installed keyboard on an Android 15 emulator. It uploads the debug APK, reports, and five actual app screenshots as a workflow artifact. Third-party actions are pinned to commit hashes. CI results are recorded separately from local build results.
 
 ## Scope of this edition
 

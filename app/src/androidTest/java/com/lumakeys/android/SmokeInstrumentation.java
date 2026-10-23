@@ -29,6 +29,29 @@ public final class SmokeInstrumentation extends Instrumentation {
       Prefs prefs = new Prefs(getTargetContext());
       prefs.style("Bold");
       prefs.theme("ocean");
+      android.graphics.Bitmap fixture =
+          android.graphics.Bitmap.createBitmap(
+              2400, 1600, android.graphics.Bitmap.Config.ARGB_8888);
+      android.graphics.Canvas canvas = new android.graphics.Canvas(fixture);
+      android.graphics.Paint paint = new android.graphics.Paint();
+      paint.setShader(
+          new android.graphics.LinearGradient(
+              0, 0, 2400, 1600, 0xFF405EB8, 0xFFAB6BB8, android.graphics.Shader.TileMode.CLAMP));
+      canvas.drawRect(0, 0, 2400, 1600, paint);
+      java.io.File fixtureFile =
+          new java.io.File(getTargetContext().getCacheDir(), "photo-import-test.png");
+      try (java.io.FileOutputStream stream = new java.io.FileOutputStream(fixtureFile)) {
+        fixture.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, stream);
+      }
+      fixture.recycle();
+      PhotoStore.importPhoto(getTargetContext(), android.net.Uri.fromFile(fixtureFile));
+      android.graphics.Bitmap imported = PhotoStore.load(getTargetContext());
+      if (imported == null
+          || imported.getWidth() > 1200
+          || imported.getHeight() > 1200
+          || !PhotoStore.file(getTargetContext()).exists()) {
+        throw new AssertionError("Photo import must produce a bounded private image");
+      }
       Intent intent =
           new Intent(getTargetContext(), SandboxActivity.class)
               .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -69,9 +92,10 @@ public final class SmokeInstrumentation extends Instrumentation {
       assertText(editor, "");
       result.putString(
           "stream",
-          "PASS: styled insertion, supplementary/ZWJ/combining deletion, selection replacement,"
-              + " password/email plain text, numeric layout, emoji insertion.\n");
-      result.putInt("passed", 9);
+          "PASS: bounded private photo import, styled insertion, supplementary/ZWJ/combining"
+              + " deletion, selection replacement, password/email plain text, numeric layout, emoji"
+              + " insertion.\n");
+      result.putInt("passed", 10);
       finish(Activity.RESULT_OK, result);
     } catch (Throwable error) {
       result.putString("stream", "FAIL: " + android.util.Log.getStackTraceString(error));

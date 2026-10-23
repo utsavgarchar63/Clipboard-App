@@ -1,0 +1,27 @@
+{
+  "package": "com.lumakeys.android",
+  "version": "0.1.0",
+  "min_sdk": 26,
+  "target_sdk": 36,
+  "apk_bytes": 80696,
+  "sha256": "248b10ef0c34a03c672768d3263f72f6ec02cee66b68e8619b881f70573988fb",
+  "unit_tests": [
+    {
+      "name": "com.lumakeys.android.EditorPolicyTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.lumakeys.android.TextStylesTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "lint_errors": 0,
+  "lint_warnings": 0,
+  "runtime_validation": "Pending GitHub Actions Android 15 device checks; local emulator blocked by startup/disk capacity"
+}
