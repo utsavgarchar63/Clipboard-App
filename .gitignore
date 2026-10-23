@@ -1,0 +1,11 @@
+.gradle/
+local.properties
+**/build/
+.idea/
+*.iml
+*.jks
+.tools/
+*.log
+artifacts/*.apk
+artifacts/*source.zip
+artifacts/photo-import-fixture.png
