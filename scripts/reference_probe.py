@@ -22,9 +22,11 @@ TARGET=ROOT/'.tools/reference-source'
 if args.mode=='prepare':
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     encrypted=(ROOT/'.github/fixtures/fotoai-2.5.5.xapk.aes').read_bytes()
-    if encrypted[:9]!=b'FOTOAIREF1':raise ValueError('Unexpected encrypted fixture')
+    header=b'FOTOAIREF1'
+    offset=len(header)
+    if encrypted[:offset]!=header:raise ValueError('Unexpected encrypted fixture')
     key=base64.b64decode(os.environ['FOTOAI_REFERENCE_FIXTURE_KEY'],validate=True)
-    data=AESGCM(key).decrypt(encrypted[9:21],encrypted[21:],b'FotoAI-reference-v1')
+    data=AESGCM(key).decrypt(encrypted[offset:offset+12],encrypted[offset+12:],b'FotoAI-reference-v1')
     receipt=json.loads((ROOT/'reference/encrypted-fixture.json').read_text())
     if hashlib.sha256(data).hexdigest()!=receipt['source_sha256']:raise ValueError('Reference hash mismatch')
     TARGET.mkdir(parents=True,exist_ok=True)
