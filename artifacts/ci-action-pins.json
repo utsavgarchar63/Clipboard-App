@@ -14,5 +14,9 @@
   "ReactiveCircus/android-emulator-runner": {
     "tag": "v2.38.0",
     "sha": "a421e43855164a8197daf9d8d40fe71c6996bb0d"
+  },
+  "android-actions/setup-android": {
+    "tag": "v4.0.4",
+    "sha": "be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd"
   }
 }
