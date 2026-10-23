@@ -12,6 +12,14 @@ import android.widget.EditText;
 
 /** Dependency-free end-to-end tests against the installed IME on an isolated emulator. */
 public final class SmokeInstrumentation extends Instrumentation {
+  private volatile Activity resumedSandbox;
+
+  @Override
+  public void callActivityOnResume(Activity activity) {
+    super.callActivityOnResume(activity);
+    if (activity instanceof SandboxActivity) resumedSandbox = activity;
+  }
+
   @Override
   public void onCreate(Bundle args) {
     super.onCreate(args);
@@ -55,7 +63,8 @@ public final class SmokeInstrumentation extends Instrumentation {
       Intent intent =
           new Intent(getTargetContext(), SandboxActivity.class)
               .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      activity = startActivitySync(intent);
+      startActivitySync(intent);
+      activity = awaitSandbox();
       final Activity target = activity;
       EditText editor = target.findViewById(SandboxActivity.EDITOR_ID);
       setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
@@ -107,6 +116,27 @@ public final class SmokeInstrumentation extends Instrumentation {
       }
       new Prefs(getTargetContext()).style("Original");
     }
+  }
+
+  private Activity awaitSandbox() {
+    long deadline = SystemClock.uptimeMillis() + 15000;
+    while (SystemClock.uptimeMillis() < deadline) {
+      Activity[] ready = new Activity[1];
+      runOnMainSync(
+          () -> {
+            Activity current = resumedSandbox;
+            if (current == null || current.isDestroyed() || !current.hasWindowFocus()) return;
+            EditText field = current.findViewById(SandboxActivity.EDITOR_ID);
+            android.view.WindowInsets insets = field.getRootWindowInsets();
+            if (android.os.Build.VERSION.SDK_INT < 30
+                || (insets != null && insets.isVisible(android.view.WindowInsets.Type.ime()))) {
+              ready[0] = current;
+            }
+          });
+      if (ready[0] != null) return ready[0];
+      SystemClock.sleep(100);
+    }
+    throw new AssertionError("Playground did not resume with a visible keyboard");
   }
 
   private void setEditor(EditText editor, int type, String text) {

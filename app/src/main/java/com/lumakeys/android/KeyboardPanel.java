@@ -65,6 +65,18 @@ public final class KeyboardPanel extends LinearLayout {
     shift = !numeric && !EditorPolicy.password(type) && (type & 0x7000) != 0;
     setOrientation(VERTICAL);
     setPadding(Ui.dp(context, 5), Ui.dp(context, 5), Ui.dp(context, 5), Ui.dp(context, 8));
+    if (android.os.Build.VERSION.SDK_INT >= 30) {
+      setOnApplyWindowInsetsListener(
+          (v, insets) -> {
+            android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.navigationBars());
+            v.setPadding(
+                Ui.dp(context, 5) + bars.left,
+                Ui.dp(context, 5),
+                Ui.dp(context, 5) + bars.right,
+                Ui.dp(context, 8) + bars.bottom);
+            return insets;
+          });
+    }
     setBackground(new ThemeBackground(context, theme));
     render();
   }
@@ -281,7 +293,7 @@ public final class KeyboardPanel extends LinearLayout {
     @Override
     @android.annotation.SuppressLint(
         "ClickableViewAccessibility") // TextView's native handler dispatches performClick; invoking
-                                      // it again would type twice.
+    // it again would type twice.
     public boolean onTouchEvent(MotionEvent event) {
       if ((event.getActionMasked() == MotionEvent.ACTION_UP
               || event.getActionMasked() == MotionEvent.ACTION_CANCEL)
