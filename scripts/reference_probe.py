@@ -1,0 +1,86 @@
+"""Offline-only reference-app probe on a dedicated, disposable emulator."""
+from pathlib import Path
+import argparse
+import base64
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+import zipfile
+
+ROOT=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument('mode',choices=['prepare','probe'])
+parser.add_argument('--serial',default='emulator-5554')
+args=parser.parse_args()
+TARGET=ROOT/'.tools/reference-source'
+if args.mode=='prepare':
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    encrypted=(ROOT/'.github/fixtures/fotoai-2.5.5.xapk.aes').read_bytes()
+    if encrypted[:9]!=b'FOTOAIREF1':raise ValueError('Unexpected encrypted fixture')
+    key=base64.b64decode(os.environ['FOTOAI_REFERENCE_FIXTURE_KEY'],validate=True)
+    data=AESGCM(key).decrypt(encrypted[9:21],encrypted[21:],b'FotoAI-reference-v1')
+    receipt=json.loads((ROOT/'reference/encrypted-fixture.json').read_text())
+    if hashlib.sha256(data).hexdigest()!=receipt['source_sha256']:raise ValueError('Reference hash mismatch')
+    TARGET.mkdir(parents=True,exist_ok=True)
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        apks=[item for item in archive.infolist() if item.filename.endswith('.apk')]
+        if len(apks)!=3:raise ValueError('Expected exactly three supplied split APKs')
+        for item in apks:
+            if Path(item.filename).name!=item.filename or item.file_size>80*1024*1024:raise ValueError('Unsafe reference entry')
+            (TARGET/item.filename).write_bytes(archive.read(item))
+    print('Reference fixture authenticated and three split APKs prepared.')
+    raise SystemExit(0)
+
+if not args.serial.startswith('emulator-'):raise SystemExit('Probe requires an explicitly isolated emulator.')
+ADB=shutil.which('adb')
+if not ADB:raise SystemExit('adb is required')
+OUT=ROOT/'artifacts/reference-runtime';OUT.mkdir(parents=True,exist_ok=True)
+def adb(*command,check=True):
+    return subprocess.run([ADB,'-s',args.serial,*map(str,command)],capture_output=True,check=check,timeout=180)
+
+def capture(step):
+    adb('shell','uiautomator','dump','/sdcard/reference-window.xml',check=False)
+    content=adb('shell','cat','/sdcard/reference-window.xml',check=False).stdout
+    (OUT/f'{step:02d}.xml').write_bytes(content)
+    (OUT/f'{step:02d}.png').write_bytes(adb('exec-out','screencap','-p').stdout)
+    try:tree=ET.fromstring(content)
+    except ET.ParseError:return []
+    nodes=[dict(node.attrib) for node in tree.iter('node')]
+    return nodes
+
+# Keep the supplied application and all embedded SDKs offline during observation.
+adb('shell','svc','wifi','disable');adb('shell','svc','data','disable')
+adb('shell','settings','put','global','airplane_mode_on','1')
+adb('shell','input','keyevent','82')
+adb('install-multiple','-r',*sorted(TARGET.glob('*.apk')))
+abi=adb('shell','getprop','ro.product.cpu.abilist').stdout.decode().strip()
+adb('logcat','-c')
+launch=adb('shell','am','start','-W','-n','com.foto.ai.keyboard/com.grow.fotoaikeyboard.activity.SplashActivity',check=False)
+events=[{'action':'launch','result':launch.stdout.decode(errors='replace'),'emulator_abis':abi,'network':'offline'}]
+time.sleep(35)
+for step in range(18):
+    nodes=capture(step)
+    labels=[n.get('text') or n.get('content-desc') for n in nodes if n.get('text') or n.get('content-desc')]
+    events.append({'step':step,'visible_labels':labels})
+    choices=['continue','next','get started','start','skip','done','english','not now','home','themes','store','profile']
+    candidate=None
+    for label in choices:
+        candidate=next((n for n in nodes if (n.get('text','').strip().lower()==label or n.get('content-desc','').strip().lower()==label) and n.get('enabled')=='true' and n.get('bounds')),None)
+        if candidate:break
+    if candidate:
+        bounds=list(map(int,re.findall(r'\d+',candidate['bounds'])))
+        if len(bounds)==4:
+            x1,y1,x2,y2=bounds;adb('shell','input','tap',(x1+x2)//2,(y1+y2)//2)
+            events.append({'step':step,'action':'tap','label':candidate.get('text') or candidate.get('content-desc')})
+    else:
+        time.sleep(5)
+    time.sleep(2)
+(OUT/'events.json').write_text(json.dumps(events,indent=2,ensure_ascii=False),encoding='utf-8')
+(OUT/'crashes.txt').write_bytes(adb('logcat','-b','crash','-d').stdout)
+print('Reference observation saved. These captures do not establish online feature parity.')

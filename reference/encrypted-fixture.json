@@ -1,0 +1,8 @@
+{
+  "source_name": "FotoAI+Keyboard+Themes+&+Fonts_2.5.5_APKPure.xapk",
+  "source_sha256": "e00a4bff663973ba0eb0a7117cdc6f85bb65ed21421b0b2564f69ff3b91056ee",
+  "encrypted_sha256": "e2ede30f6eaaaa53adc869822d93469ad282621e907e2afd77a1c70960fbd62b",
+  "encryption": "AES-256-GCM",
+  "key_location": "GitHub Actions repository secret FOTOAI_REFERENCE_FIXTURE_KEY",
+  "purpose": "Isolated offline reference UI and behavior verification; not a distribution artifact"
+}

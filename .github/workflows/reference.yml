@@ -1,0 +1,40 @@
+name: Offline reference observation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+      - name: Prepare encrypted reference
+        env:
+          FOTOAI_REFERENCE_FIXTURE_KEY: ${{ secrets.FOTOAI_REFERENCE_FIXTURE_KEY }}
+        run: |
+          python3 -m pip install cryptography==50.0.1
+          python3 scripts/reference_probe.py prepare
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Observe ARM reference on translated Android 11 emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: python3 scripts/reference_probe.py probe
+      - name: Upload offline UI evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: FotoAI-offline-reference-evidence
+          path: artifacts/reference-runtime/
+          if-no-files-found: warn
+          retention-days: 14
