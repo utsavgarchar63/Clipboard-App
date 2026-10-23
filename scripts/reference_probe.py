@@ -94,7 +94,15 @@ for step in range(36):
         ime_setup_done=True
         # The source updates setup state in onWindowFocusChanged. Return from Recents
         # after the explicit emulator setup so this callback observes the new IME.
-        adb('shell','input','keyevent','187');time.sleep(1);adb('shell','input','keyevent','4');time.sleep(2)
+        activity_dump=adb('shell','dumpsys','activity','activities').stdout.decode(errors='replace')
+        task=re.search(re.escape(args.package)+r'/\S+\s+t(\d+)',activity_dump)
+        adb('shell','input','keyevent','187');time.sleep(1)
+        if task:
+            focused=adb('shell','am','task','focus',task.group(1),check=False)
+            events.append({'action':'restore app task focus','result':(focused.stdout+focused.stderr).decode(errors='replace')})
+        else:
+            adb('shell','monkey','-p',args.package,'-c','android.intent.category.LAUNCHER','1',check=False)
+        time.sleep(2)
         continue
     if any(n.get('resource-id')==args.package+':id/tvActionButton' for n in nodes):
         candidate=next(n for n in nodes if n.get('resource-id')==args.package+':id/tvActionButton')

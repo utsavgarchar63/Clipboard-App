@@ -74,6 +74,16 @@ for child in list(application):
         application.remove(child)
 application.set(android+'label','Luma Keyboard')
 application.set(android+'allowBackup','false')
+notification=out/'res/drawable/luma_notification.xml'
+notification.parent.mkdir(exist_ok=True)
+notification.write_text('''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+<path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:pathData="M4,5 L20,5 Q22,5 22,7 L22,17 Q22,19 20,19 L4,19 Q2,19 2,17 L2,7 Q2,5 4,5 Z" />
+<path android:fillColor="#FFFFFFFF" android:pathData="M5,8h2v2h-2z M9,8h2v2h-2z M13,8h2v2h-2z M17,8h2v2h-2z M5,12h2v2h-2z M9,12h2v2h-2z M13,12h2v2h-2z M17,12h2v2h-2z M7,16h10v1h-10z" />
+</vector>''',encoding='utf-8')
+for metadata in application.findall('meta-data'):
+    if metadata.get(android+'name')=='com.google.firebase.messaging.default_notification_icon':
+        metadata.set(android+'resource','@drawable/luma_notification')
+        metadata.attrib.pop(android+'value',None)
 ET.indent(tree);tree.write(manifest,encoding='utf-8',xml_declaration=True)
 icon=ROOT/'store/assets/icon-512.png'
 if icon.exists():

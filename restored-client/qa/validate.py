@@ -1,0 +1,17 @@
+from pathlib import Path
+import json
+ROOT=Path(__file__).resolve().parents[2]
+folder=ROOT/'artifacts/restored-client-qa'
+report=folder/'screens.json'
+if not report.exists():raise SystemExit('Client inspection did not finish; inspect instrumentation output and crash records.')
+screens=json.loads(report.read_text(encoding='utf-8'))
+failed=[s['screen'] for s in screens if not s.get('opened')]
+if len(screens)!=8:failed.append('incomplete screen inspection')
+keyboard=next((s for s in screens if s['screen']=='keyboard'),{})
+if not keyboard.get('own_keyboard_visible'):failed.append('rebuilt input method not visible')
+crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
+if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
+result={'screen_open_checks':len(screens),'failed':failed,'scope':'Eight screen openings and own IME visibility; not full functionality or zero-bug certification'}
+(ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+print(json.dumps(result,indent=2))
+if failed:raise SystemExit(1)
