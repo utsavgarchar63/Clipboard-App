@@ -96,10 +96,16 @@ public final class SandboxActivity extends Activity {
     root.addView(note);
     setContentView(root);
     editor.requestFocus();
-    editor.postDelayed(
-        () ->
-            ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
-                .showSoftInput(editor, InputMethodManager.SHOW_IMPLICIT),
-        350);
+  }
+
+  @Override
+  public void onWindowFocusChanged(boolean hasFocus) {
+    super.onWindowFocusChanged(hasFocus);
+    if (hasFocus && editor != null && editor.hasFocus()) {
+      editor.post(
+          () ->
+              ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
+                  .showSoftInput(editor, InputMethodManager.SHOW_IMPLICIT));
+    }
   }
 }

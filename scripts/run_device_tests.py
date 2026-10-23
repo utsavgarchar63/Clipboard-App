@@ -33,6 +33,7 @@ def ui(action, value):
 for setting in ['window_animation_scale','transition_animation_scale','animator_duration_scale']:
     adb('shell','settings','put','global',setting,'0')
 adb('shell','input','keyevent','82')
+adb('shell','settings','put','secure','show_ime_with_hard_keyboard','1')
 adb('install','-r',ROOT/'app/build/outputs/apk/debug/app-debug.apk')
 adb('install','-r',ROOT/'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk')
 adb('shell','ime','enable','com.lumakeys.android/.LumaInputMethodService')
@@ -42,6 +43,9 @@ result=adb('shell','am','instrument','-w','-r','com.lumakeys.android.test/com.lu
 (ROOT/'artifacts/device-smoke.txt').write_text(result.stdout+result.stderr,encoding='utf-8')
 print(result.stdout)
 if 'PASS:' not in result.stdout or 'passed=10' not in result.stdout:
+    ui('screenshot','failure.png')
+    diagnostics = adb('shell','dumpsys','input_method').stdout
+    (ROOT/'artifacts/device-smoke.txt').write_text(result.stdout+result.stderr+'\n'+diagnostics,encoding='utf-8')
     raise SystemExit('Installed keyboard smoke tests failed; see artifacts/device-smoke.txt.')
 
 adb('shell','am','start','-n','com.lumakeys.android/.MainActivity')

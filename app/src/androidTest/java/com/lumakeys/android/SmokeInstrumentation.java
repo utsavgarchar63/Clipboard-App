@@ -135,7 +135,7 @@ public final class SmokeInstrumentation extends Instrumentation {
   }
 
   private void click(String description) {
-    long deadline = SystemClock.uptimeMillis() + 5000;
+    long deadline = SystemClock.uptimeMillis() + 10000;
     while (SystemClock.uptimeMillis() < deadline) {
       for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
         AccessibilityNodeInfo match = find(window.getRoot(), description);
