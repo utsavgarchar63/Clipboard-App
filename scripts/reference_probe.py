@@ -66,21 +66,35 @@ adb('logcat','-c')
 launch=adb('shell','am','start','-W','-n','com.foto.ai.keyboard/com.grow.fotoaikeyboard.activity.SplashActivity',check=False)
 events=[{'action':'launch','result':launch.stdout.decode(errors='replace'),'emulator_abis':abi,'network':'offline'}]
 time.sleep(35)
-for step in range(18):
+visited=set()
+for step in range(36):
     nodes=capture(step)
     labels=[n.get('text') or n.get('content-desc') for n in nodes if n.get('text') or n.get('content-desc')]
     events.append({'step':step,'visible_labels':labels})
-    choices=['continue','next','get started','start','skip','done','english','not now','home','themes','store','profile']
+    choices=['continue','next','get started','start','skip','done','english (english)','not now']
     candidate=None
+    for name in ['conNext','ivNext']:
+        candidate=next((n for n in nodes if n.get('resource-id')=='com.foto.ai.keyboard:id/'+name and n.get('enabled')=='true'),None)
+        if candidate:break
+    if any(n.get('resource-id')=='com.foto.ai.keyboard:id/tvActionButton' for n in nodes):
+        adb('shell','ime','enable','com.foto.ai.keyboard/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
+        adb('shell','ime','set','com.foto.ai.keyboard/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME',check=False)
+        candidate=next(n for n in nodes if n.get('resource-id')=='com.foto.ai.keyboard:id/tvActionButton')
     for label in choices:
+        if candidate:break
         candidate=next((n for n in nodes if (n.get('text','').strip().lower()==label or n.get('content-desc','').strip().lower()==label) and n.get('enabled')=='true' and n.get('bounds')),None)
         if candidate:break
+    if not candidate:
+        for name in ['navigation_home','navigation_themes','navigation_diy','navigation_store','navigation_profile']:
+            candidate=next((n for n in nodes if n.get('resource-id')=='com.foto.ai.keyboard:id/'+name and name not in visited),None)
+            if candidate:visited.add(name);break
     if candidate:
         bounds=list(map(int,re.findall(r'\d+',candidate['bounds'])))
         if len(bounds)==4:
             x1,y1,x2,y2=bounds;adb('shell','input','tap',(x1+x2)//2,(y1+y2)//2)
-            events.append({'step':step,'action':'tap','label':candidate.get('text') or candidate.get('content-desc')})
+            events.append({'step':step,'action':'tap','label':candidate.get('text') or candidate.get('content-desc'),'resource_id':candidate.get('resource-id')})
     else:
+        if visited:adb('shell','input','keyevent','4')
         time.sleep(5)
     time.sleep(2)
 (OUT/'events.json').write_text(json.dumps(events,indent=2,ensure_ascii=False),encoding='utf-8')
