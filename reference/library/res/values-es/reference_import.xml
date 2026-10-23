@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Toda</string>
+  <string name="ref_follow_us_on">Síguenos en</string>
+  <string name="ref_help_amp_feedback">Ayuda &amp; Retroalimentación</string>
+  <string name="ref_no_data_found">No se encontraron datos</string>
+  <string name="ref_no_data_found_content">¡Ups! No tenemos lo que buscabas.</string>
+  <string name="ref_refresh">Actualizar</string>
+  <string name="ref_scroll_more">Desplázate hacia abajo</string>
+  <string name="ref_search_sticker">Buscar Sticker</string>
+  <string name="ref_text_cp_apps_from_us">Aplicaciones de nosotros</string>
+</resources>

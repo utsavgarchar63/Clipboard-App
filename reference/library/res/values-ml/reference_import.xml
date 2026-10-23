@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">എല്ലാം</string>
+  <string name="ref_follow_us_on">ഞങ്ങളെ പിന്തുടരുക</string>
+  <string name="ref_help_amp_feedback">സഹായം &amp; പ്രതികരണം</string>
+  <string name="ref_no_data_found">ഏതെങ്കിലും ഡാറ്റ കണ്ടെത്തിയില്ല</string>
+  <string name="ref_no_data_found_content">"ഓപ്പ്സ്! നമുക്ക് നിങ്ങൾ തിരഞ്ഞെടുത്തത് 
+ലഭ്യമല്ല"</string>
+  <string name="ref_refresh">പുതുക്കുക</string>
+  <string name="ref_scroll_more">കൂടുതൽ സ്ക്രോൾ ചെയ്യുക</string>
+  <string name="ref_search_sticker">സ്റ്റിക്കർ അന്വേഷിക്കുക</string>
+  <string name="ref_text_cp_apps_from_us">ഞങ്ങളുടെ ആപ്പുകൾ</string>
+</resources>

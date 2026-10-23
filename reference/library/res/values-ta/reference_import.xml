@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">அனைத்து</string>
+  <string name="ref_follow_us_on">எங்களை பின்தொடரவும்</string>
+  <string name="ref_help_amp_feedback">உதவி மற்றும் கருத்துகள்</string>
+  <string name="ref_no_data_found">தரவுகள் எதுவும் கிடைக்கவில்லை</string>
+  <string name="ref_no_data_found_content">ஒOps! நீங்கள் நாடியதை எங்களிடம் இல்லை</string>
+  <string name="ref_refresh">புதியதாக்கவும்</string>
+  <string name="ref_scroll_more">மேலே சுழற்சி செய்க</string>
+  <string name="ref_search_sticker">ஸ்டிக்கர் தேடுங்கள்</string>
+  <string name="ref_text_cp_apps_from_us">எங்களிடமிருந்து செயலிகள்</string>
+</resources>

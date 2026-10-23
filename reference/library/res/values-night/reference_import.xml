@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <color name="ref_black">#000000</color>
+  <color name="ref_white">#ffffff</color>
+  <style name="ref_Base.Theme.PhotoAIKeyboard.Menu" parent="@style/Widget.MaterialComponents.BottomNavigationView.Colored">
+    <item name="itemRippleColor">@color/ref_transperent</item>
+    <item name="textBackground">@drawable/ref_tab_selector</item>
+  </style>
+</resources>

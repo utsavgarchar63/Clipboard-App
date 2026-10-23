@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Όλα</string>
+  <string name="ref_follow_us_on">Ακολουθήστε μας στο</string>
+  <string name="ref_help_amp_feedback">Βοήθεια &amp; Ανατροφοδότηση</string>
+  <string name="ref_no_data_found">Δεν βρέθηκαν δεδομένα</string>
+  <string name="ref_no_data_found_content">Ουπς! Δεν έχουμε αυτό που ψάχνατε</string>
+  <string name="ref_refresh">Ανανέωση</string>
+  <string name="ref_scroll_more">Κυλήστε Κάτω</string>
+  <string name="ref_search_sticker">Αναζήτηση Αυτοκόλλητου</string>
+  <string name="ref_text_cp_apps_from_us">Εφαρμογές από εμάς</string>
+</resources>

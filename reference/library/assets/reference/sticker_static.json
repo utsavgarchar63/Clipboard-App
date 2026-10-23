@@ -1,0 +1,280 @@
+{
+  "status": true,
+  "message": "Sticker added successfully!",
+  "data": [
+    {
+      "_id": "67cea17f84bf7a4b6215545c",
+      "name": "Indian Premier League",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Indian Premier League/stickerSmallPreview/1741606995198-donal_teamp.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Indian Premier League/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Indian Premier League/stickerZip/1741606922909-Indian Premier League.zip",
+      "stickerCount": 18,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": true,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "67d1093384bf7a4b624061ae",
+        "65d34c053d5384623f31d551"
+      ],
+      "country": [
+        "64362d0c6460d7e901cba464",
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "createdBy": "6746a03df43c625b5f1c20f9",
+      "createdAt": "2025-03-10T08:23:27.549Z",
+      "updatedAt": "2025-03-12T05:01:55.837Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67aad1bfd19e6687c2a90f22",
+      "name": "Cricket Memes",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Cricket Memes/stickerSmallPreview/1739248053470-cricket_mems.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Cricket Memes/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Cricket Memes/stickerZip/1739248059212-cricket_memes.zip",
+      "stickerCount": 22,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": true,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65d34c053d5384623f31d551",
+        "67d1093384bf7a4b624061ae"
+      ],
+      "country": [
+        "647ec7637338ef85440192ad",
+        "64362d0c6460d7e901cba464"
+      ],
+      "region": [],
+      "createdBy": "6777a250645aeead4232b48e",
+      "createdAt": "2025-02-11T04:27:43.815Z",
+      "updatedAt": "2025-03-12T04:11:02.055Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67a9dd96d19e6687c298814f",
+      "name": "Cricket",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Cricket/stickerSmallPreview/1739185555181-cricket.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Cricket/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Cricket/stickerZip/1739185556889-cricket.zip",
+      "stickerCount": 21,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": true,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65d34c053d5384623f31d551",
+        "67d1093384bf7a4b624061ae"
+      ],
+      "country": [
+        "647ec7637338ef85440192ad",
+        "64362d0c6460d7e901cba464"
+      ],
+      "region": [],
+      "createdBy": "6777a250645aeead4232b48e",
+      "createdAt": "2025-02-10T11:05:58.226Z",
+      "updatedAt": "2025-03-12T04:11:10.034Z",
+      "priorities": 2
+    },
+    {
+      "_id": "6810b66c0421a99dc09cf073",
+      "name": "Anya Sticker",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Anya Sticker/stickerSmallPreview/1745925739372-anya_preview.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Anya Sticker/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Anya Sticker/stickerZip/1745925740018-anya stckers.zip",
+      "stickerCount": 20,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": false,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65d34c053d5384623f31d551",
+        "65c9ee3c6ee29c3e5fa2ced0"
+      ],
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "createdBy": "6777a250645aeead4232b48e",
+      "createdAt": "2025-04-29T11:22:20.148Z",
+      "updatedAt": "2025-04-29T11:22:20.148Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67c6a6eb84bf7a4b62731fbc",
+      "name": "Ramadan",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Ramadan/stickerSmallPreview/1741072106816-donal_teamp.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Ramadan/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Ramadan/stickerZip/1741072107066-ramadan.zip",
+      "stickerCount": 26,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": false,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65c9ee3c6ee29c3e5fa2ced0",
+        "65d34c053d5384623f31d551"
+      ],
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "createdBy": "6777a250645aeead4232b48e",
+      "createdAt": "2025-03-04T07:08:27.158Z",
+      "updatedAt": "2025-04-01T04:24:58.541Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67c19a3284bf7a4b620ae0bd",
+      "name": "Simpsons",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Simpsons/stickerSmallPreview/1740741170160-simpsons_thumbnail.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Simpsons/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Simpsons/stickerZip/1740742593095-simpsons.zip",
+      "stickerCount": 22,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": false,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65d34c053d5384623f31d551"
+      ],
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "createdBy": "6746a03df43c625b5f1c20f9",
+      "createdAt": "2025-02-28T11:12:50.977Z",
+      "updatedAt": "2025-02-28T11:36:33.550Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67d7a0e30a2c2b466c804a85",
+      "name": "Statue Of Liberty",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Statue Of Liberty/stickerSmallPreview/1742184675158-statue_of_liberty.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Statue Of Liberty/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Statue Of Liberty/stickerZip/1742184675245-statue_of_liberty.zip",
+      "stickerCount": 14,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": false,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65d34c053d5384623f31d551"
+      ],
+      "country": [
+        "647ec7637338ef85440192ad",
+        "64362d0c6460d7e901cba4e9"
+      ],
+      "region": [],
+      "createdBy": "6777a250645aeead4232b48e",
+      "createdAt": "2025-03-17T04:11:15.725Z",
+      "updatedAt": "2025-03-17T04:11:15.725Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67d79feb0a2c2b466c803b2d",
+      "name": "Captain America",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Captain America/stickerSmallPreview/1742184426433-captain_america.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Captain America/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Captain America/stickerZip/1742184427161-captain_america.zip",
+      "stickerCount": 21,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": false,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65d34c053d5384623f31d551"
+      ],
+      "country": [
+        "64362d0c6460d7e901cba4e9",
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "createdBy": "6777a250645aeead4232b48e",
+      "createdAt": "2025-03-17T04:07:07.250Z",
+      "updatedAt": "2025-03-17T04:08:20.537Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67c8101884bf7a4b628e2410",
+      "name": "Shiba Inu",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Shiba Inu/stickerSmallPreview/1741164566882-donal_teamp.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Shiba Inu/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Shiba Inu/stickerZip/1741164566955-Baby Shinu inn.zip",
+      "stickerCount": 30,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": false,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65d34c053d5384623f31d551",
+        "65c9ee3c6ee29c3e5fa2ced0"
+      ],
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "createdBy": "6746a03df43c625b5f1c20f9",
+      "createdAt": "2025-03-05T08:49:28.786Z",
+      "updatedAt": "2025-03-05T08:49:28.786Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67c7cbca84bf7a4b628980a0",
+      "name": "Baby Diaper",
+      "smallPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Baby Diaper/stickerSmallPreview/1741147081680-donal_teamp.png",
+      "bigPreview": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Baby Diaper/stickerBigPreview/",
+      "stickerZip": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Baby Diaper/stickerZip/1741147081726-Baby Stickers.zip",
+      "stickerCount": 17,
+      "userDownload": "1",
+      "isHot": false,
+      "isTop": false,
+      "isGrid": false,
+      "isActive": true,
+      "isPremium": false,
+      "isLatest": true,
+      "tags": [
+        "65d34c053d5384623f31d551"
+      ],
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "createdBy": "6746a03df43c625b5f1c20f9",
+      "createdAt": "2025-03-05T03:58:02.185Z",
+      "updatedAt": "2025-04-15T10:28:32.434Z",
+      "priorities": 2
+    }
+  ],
+  "currentPage": 1,
+  "perPage": 10,
+  "totalPage": 6
+}

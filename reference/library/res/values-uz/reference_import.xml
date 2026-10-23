@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Hammasi</string>
+  <string name="ref_follow_us_on">Bizni kuzating</string>
+  <string name="ref_help_amp_feedback">Yordam va Fikr-mulohazalar</string>
+  <string name="ref_no_data_found">Ma’lumot topilmadi</string>
+  <string name="ref_no_data_found_content">Afsuski! Bizda siz qidirmoqchi bo‘lgan narsalar mavjud emas.</string>
+  <string name="ref_refresh">Yangilash</string>
+  <string name="ref_scroll_more">Pastga suring</string>
+  <string name="ref_search_sticker">Stiker qidiring</string>
+  <string name="ref_text_cp_apps_from_us">Bizdan ilovalar</string>
+</resources>

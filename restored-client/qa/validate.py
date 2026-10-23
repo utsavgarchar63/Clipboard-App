@@ -9,9 +9,13 @@ failed=[s['screen'] for s in screens if not s.get('opened')]
 if len(screens)!=8:failed.append('incomplete screen inspection')
 keyboard=next((s for s in screens if s['screen']=='keyboard'),{})
 if not keyboard.get('own_keyboard_visible'):failed.append('rebuilt input method not visible')
+key_report=folder/'keyboard-acceptance.json'
+key_checks=json.loads(key_report.read_text(encoding='utf-8')) if key_report.exists() else []
+if len(key_checks)!=9:failed.append('incomplete source keyboard acceptance checks')
+failed.extend(item['check'] for item in key_checks if not item.get('passed'))
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'failed':failed,'scope':'Eight screen openings and own IME visibility; not full functionality or zero-bug certification'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'failed':failed,'scope':'Eight screen openings, own IME visibility and nine source-key touch checks; not full functionality or zero-bug certification'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)

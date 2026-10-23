@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">ทั้งหมด</string>
+  <string name="ref_follow_us_on">ติดตามเราที่</string>
+  <string name="ref_help_amp_feedback">ช่วยเหลือ &amp; ความคิดเห็น</string>
+  <string name="ref_no_data_found">ไม่พบข้อมูล</string>
+  <string name="ref_no_data_found_content">อุ๊ปส์! เราไม่พบสิ่งที่คุณกำลังมองหา</string>
+  <string name="ref_refresh">รีเฟรช</string>
+  <string name="ref_scroll_more">เลื่อนลง</string>
+  <string name="ref_search_sticker">ค้นหาสติ๊กเกอร์</string>
+  <string name="ref_text_cp_apps_from_us">แอปจากเรา</string>
+</resources>

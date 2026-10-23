@@ -1,0 +1,7 @@
+{
+  "certificate_sha256": "faf75830227a6740505f4aff4b63babafe512179726735bbfc13eea7b58d5bac",
+  "alias": "luma-upload",
+  "key_algorithm": "RSA-3072",
+  "private_material_location": ".signing/ (ignored, local only)",
+  "play_enrollment": "not configured"
+}

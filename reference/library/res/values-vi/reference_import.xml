@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Tất cả</string>
+  <string name="ref_follow_us_on">Theo dõi chúng tôi trên</string>
+  <string name="ref_help_amp_feedback">Trợ giúp &amp; Phản hồi</string>
+  <string name="ref_no_data_found">Không tìm thấy dữ liệu</string>
+  <string name="ref_no_data_found_content">Ôi! Chúng tôi không có những gì bạn đang tìm kiếm</string>
+  <string name="ref_refresh">Làm mới</string>
+  <string name="ref_scroll_more">Cuộn xuống</string>
+  <string name="ref_search_sticker">Tìm kiếm Sticker</string>
+  <string name="ref_text_cp_apps_from_us">Ứng dụng từ chúng tôi</string>
+</resources>

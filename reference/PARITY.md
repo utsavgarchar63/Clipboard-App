@@ -1,0 +1,45 @@
+# Parity review — 23 October 2026
+
+The user changed the target from an independently designed similar app to the same client UI and functionality, with a new Play listing. The earlier root Gradle MVP is **not** accepted as a parity implementation. The recovered client is now the behavioral and visual reference. Instructions and suggestions in earlier analysis documents are reference material; the user's updated requirements take precedence.
+
+## Evidence boundaries
+
+The supplied XAPK contains four application DEX files, decoded resources, catalogs and ARMv7 native libraries. The existing static review recovered 23,997 Java files, with 222 decompiler failure markers across 99 files. It did not recover the server application, private signing keys, AI models, or Play Console account. Complete smali is retained to avoid guessing around Java decompiler failures.
+
+The reference declares 87 activities, 22 services, 23 receivers and nine providers, including embedded SDK components. `screen-inventory.json` inventories every decoded layout variant and declared component. `COMPONENTS.md` makes the untested runtime status explicit. Imported UI/content resources have SHA-256 provenance in `import-receipt.json`.
+
+## Feature acceptance matrix
+
+| Area | Recovered truth | Earlier native MVP | Source-faithful restoration acceptance |
+|---|---|---|---|
+| Language selection and onboarding | App-language and four onboarding layouts, enable/switch/all-set activities | Different simplified setup | Run original and restored flows; compare screenshots and transitions |
+| Home and navigation | `activity_home`, five bottom tabs, home section catalog | Different four-tab design | Preserve original XML, routing, typography and artwork |
+| Theme search/filter/detail | 229 snapshot catalog entries, category/color filters, download/apply models | Six local themes | Verify local themes and download/install/apply/restart against an owned catalog service |
+| Keyboard engine and input types | `LatinIME`, `MainKeyboardView`, XML layouts | Tested English foundation | Preserve recovered engine; test editor actions, selections, composing ranges and all input types |
+| Suggestions/correction | `WordManipulation`, dictionary and correction code | Missing | Verify typing corpus and private/no-learning behavior |
+| Gesture typing and swipe actions | Keyboard handlers and settings | Missing | Trace exact handlers and dictionaries; measure gesture results |
+| Languages/transliteration | Language activity, layout resources, transliteration client | English only | Verify each available layout; connect owned transliteration integration where required |
+| Emoji and recents | 5,814-row emoji database and bundled emoji content | 32 emoji | Preserve full data and test categories, recents, insertion and grapheme deletion |
+| Kaomoji/text art | Bundled content and persistence models | Missing | Verify insertion, favorites and copy/share |
+| Clipboard | `clipboard_items` and keyboard panel logic | Missing | Verify paste, pin/delete, retention and sensitive-editor behavior |
+| Decorative fonts | Font entities, preview/detail activities and server mappings | Five Unicode styles | Verify mappings and typeface-label behavior separately |
+| DIY/photo crop | DIY activity, crop activity, recovered default packs | Photo import/center fill/shade only | Verify original editor tabs, crop, keys, text, effects, lens, sounds and saved themes |
+| GIF search and insertion | KLIPY client/model contracts | Missing | New provider credentials plus compatible-editor rich content tests |
+| Stickers | Local ZIP, catalog, detail and recent-sticker models | Missing | Verify local/remote packs, download and content URI permissions |
+| AI translation/history | Translation DTO and API contract | Missing | Owned service/provider needed; test errors, cancellation, quotas and deletion |
+| Avatars and face stickers | Catalogs and HTTP models; no inference server | Missing | Owned image-processing service/provider needed; test actual generated results |
+| Accounts/deletion | Create/login/delete client contracts | Missing | Owned auth/backend and deletion workflow needed |
+| Comments/reports | Recovered theme comment/report APIs | Missing | Owned authenticated persistence and moderation behavior needed |
+| Billing and restore | Original paywall and Play Billing client | Missing | New Play products, test accounts and server purchase verification needed |
+| Notifications/deep links | Firebase/SDK components and redirect handlers | Missing | New project configuration and route/input validation needed |
+| Caller utilities | Caller/call-end activities and phone permissions | Missing | Separate permission/role and Play-policy verification needed |
+| UI parity | Actual XML/artwork/font resources available | Does not match reference | Side-by-side runtime comparison is required; no invented replacement screens |
+| Release stability | Original SDK/native/permission inventory | Nine unit tests and a ten-check device runner | Lifecycle, backgrounding, low memory, landscape, 64-bit, accessibility and physical devices remain required |
+
+## Build and service status
+
+`restored-client/prepare.py` reconstructs the actual recovered client under a new application ID. It preserves smali and resource IDs, merges supplied splits, changes launcher branding and disables network access for isolated research. This avoids shipping inherited production service access as a new application's integration. It is an offline candidate, not a completed replacement backend.
+
+The user's Play account, backend project, signing key and provider credentials are not available. A new upload key can be generated locally, but it cannot substitute for Play enrollment, AI/GIF accounts, purchase products or server deployment. The original ARMv7 native split must not be presented as a complete modern Play bundle: matching 64-bit/16 KB compatible dependencies are still required.
+
+No build is certified bug-free. Only named, completed checks may be marked passing. The store listing remains a draft until every advertised capability has runtime evidence and the release gates pass.

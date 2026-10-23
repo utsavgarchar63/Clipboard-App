@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">ಎಲ್ಲಾ</string>
+  <string name="ref_follow_us_on">ನಮಗೆ ಅನುಸರಿಸಿ</string>
+  <string name="ref_help_amp_feedback">ಸಹಾಯ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ</string>
+  <string name="ref_no_data_found">ಯಾವುದೇ ಡೇಟು ದೊರೆಯಲಿಲ್ಲ</string>
+  <string name="ref_no_data_found_content">"ಊಹೆ! ನಾವು ನೀವು ಹುಡುಕಿದ ವಿವರಗಳನ್ನು ಹೊಂದಿಲ್ಲ
+"</string>
+  <string name="ref_refresh">ತಾಜಾ ಮಾಡಿ</string>
+  <string name="ref_scroll_more">ಹೆಚ್ಚು ಸ್ಕ್ರೋಲ್ ಮಾಡಿ</string>
+  <string name="ref_search_sticker">ಸ್ಟಿಕರ್ ಹುಡುಕಿ</string>
+  <string name="ref_text_cp_apps_from_us">ನಮ್ಮಿಂದ ಆಪ್ಸ್</string>
+</resources>

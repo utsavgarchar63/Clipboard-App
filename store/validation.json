@@ -1,0 +1,45 @@
+{
+  "listing_lengths": {
+    "title": {
+      "characters": 29,
+      "limit": 30
+    },
+    "short-description": {
+      "characters": 80,
+      "limit": 80
+    },
+    "full-description": {
+      "characters": 1160,
+      "limit": 4000
+    }
+  },
+  "asset_checks_passed": true,
+  "asset_errors": [],
+  "assets": [
+    {
+      "file": "store/assets/icon-512.png",
+      "bytes": 285922,
+      "sha256": "bc5669caebe5c4dc12f2503a66bba13e3026dbf9151688b8db87f0a4e093c8f1"
+    },
+    {
+      "file": "store/assets/feature-graphic-1024x500.png",
+      "bytes": 481112,
+      "sha256": "3e2945b79283c354243606405fd61e781181e835f610634691ad3a524d99d4d3"
+    }
+  ],
+  "phone_screenshots": 0,
+  "release_ready": false,
+  "release_blockers": [
+    "play_console_access",
+    "support_email",
+    "privacy_policy_url",
+    "owned_backend_configured",
+    "ai_provider_configured",
+    "gif_provider_configured",
+    "billing_products_configured",
+    "full_ui_parity_verified",
+    "all_features_verified",
+    "at least two verified replacement-app screenshots"
+  ],
+  "note": "Asset format validation is separate from app functionality, native ABI, signing, policy, and Play account verification."
+}

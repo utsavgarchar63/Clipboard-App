@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Усі</string>
+  <string name="ref_follow_us_on">Слідкуйте за нами на</string>
+  <string name="ref_help_amp_feedback">Допомога та відгуки</string>
+  <string name="ref_no_data_found">Дані не знайдено</string>
+  <string name="ref_no_data_found_content">Ой! Ми не знайшли того, що ви шукали</string>
+  <string name="ref_refresh">Оновити</string>
+  <string name="ref_scroll_more">Прокрутіть вниз</string>
+  <string name="ref_search_sticker">Шукати стікери</string>
+  <string name="ref_text_cp_apps_from_us">Додатки від нас</string>
+</resources>

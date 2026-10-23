@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Konke</string>
+  <string name="ref_follow_us_on">Landela thina ku</string>
+  <string name="ref_help_amp_feedback">Usizo &amp; Impendulo</string>
+  <string name="ref_no_data_found">Alukho Idatha Etholakalayo</string>
+  <string name="ref_no_data_found_content">Oph! Asinayo into oyifunayo</string>
+  <string name="ref_refresh">Vuselela</string>
+  <string name="ref_scroll_more">Skrolela Phansi</string>
+  <string name="ref_search_sticker">Sesha Isikhumbuzo</string>
+  <string name="ref_text_cp_apps_from_us">Izinhlelo Zethu</string>
+</resources>

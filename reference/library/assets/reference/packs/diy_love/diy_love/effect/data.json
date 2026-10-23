@@ -1,0 +1,13 @@
+{
+  "animationType": "spread",
+  "bitmapPath": [
+    "love_heart_0.png"
+  ],
+  "particleCount": "3",
+  "isRotate": true,
+  "isAlpha": true,
+  "lowGravity":true,
+  "isScale": false,
+  "lifetime": "80",
+  "velocity": "5"
+}

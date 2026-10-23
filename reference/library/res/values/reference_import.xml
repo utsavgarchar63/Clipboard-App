@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <color name="ref_background_color">#f5f9ff</color>
+  <color name="ref_baseTextBlack">#222933</color>
+  <color name="ref_baseTextGray">#7e7e7e</color>
+  <color name="ref_baseTextRed">#ff252d</color>
+  <color name="ref_black">#ff000000</color>
+  <color name="ref_card_background_color">#ffffff</color>
+  <color name="ref_card_stroke_color">#e9f0f6</color>
+  <color name="ref_card_stroke_color_app_function">#3d1e3354</color>
+  <color name="ref_color_app_background">#f9fbff</color>
+  <color name="ref_divider_color">#e6eaed</color>
+  <color name="ref_ic_launcher_background">#f9a7a7</color>
+  <color name="ref_image_ripple_white">#80ffffff</color>
+  <color name="ref_nf_black">#222933</color>
+  <color name="ref_tab_yellow">#ffb100</color>
+  <color name="ref_textBlack">#222933</color>
+  <color name="ref_textGray">#7e7e7e</color>
+  <color name="ref_textSelected">#222933</color>
+  <color name="ref_transperent">#00ffffff</color>
+  <color name="ref_white">#ffffffff</color>
+  <dimen name="ref__10sdp">10.0dp</dimen>
+  <dimen name="ref__110sdp">110.0dp</dimen>
+  <dimen name="ref__11sdp">11.0dp</dimen>
+  <dimen name="ref__12sdp">12.0dp</dimen>
+  <dimen name="ref__13sdp">13.0dp</dimen>
+  <dimen name="ref__14sdp">14.0dp</dimen>
+  <dimen name="ref__150sdp">150.0dp</dimen>
+  <dimen name="ref__15sdp">15.0dp</dimen>
+  <dimen name="ref__160sdp">160.0dp</dimen>
+  <dimen name="ref__16sdp">16.0dp</dimen>
+  <dimen name="ref__1sdp">1.0dp</dimen>
+  <dimen name="ref__200sdp">200.0dp</dimen>
+  <dimen name="ref__20sdp">20.0dp</dimen>
+  <dimen name="ref__22sdp">22.0dp</dimen>
+  <dimen name="ref__24sdp">24.0dp</dimen>
+  <dimen name="ref__26sdp">26.0dp</dimen>
+  <dimen name="ref__28sdp">28.0dp</dimen>
+  <dimen name="ref__2sdp">2.0dp</dimen>
+  <dimen name="ref__30sdp">30.0dp</dimen>
+  <dimen name="ref__34sdp">34.0dp</dimen>
+  <dimen name="ref__3sdp">3.0dp</dimen>
+  <dimen name="ref__42sdp">42.0dp</dimen>
+  <dimen name="ref__46sdp">46.0dp</dimen>
+  <dimen name="ref__4sdp">4.0dp</dimen>
+  <dimen name="ref__5sdp">5.0dp</dimen>
+  <dimen name="ref__60sdp">60.0dp</dimen>
+  <dimen name="ref__65sdp">65.0dp</dimen>
+  <dimen name="ref__6sdp">6.0dp</dimen>
+  <dimen name="ref__7sdp">7.0dp</dimen>
+  <dimen name="ref__80sdp">80.0dp</dimen>
+  <dimen name="ref__8sdp">8.0dp</dimen>
+  <dimen name="ref__9sdp">9.0dp</dimen>
+  <dimen name="ref__minus3sdp">-3.0dp</dimen>
+  <dimen name="ref_dialog_title_margin_top_16sdp">@dimen/ref__16sdp</dimen>
+  <id name="ref_bottomNav" />
+  <id name="ref_bottomSpaceView" />
+  <id name="ref_cardView_border" />
+  <id name="ref_clContinue" />
+  <id name="ref_clItemView" />
+  <id name="ref_clMainLayout" />
+  <id name="ref_clSearchHome" />
+  <id name="ref_clSearchSticker" />
+  <id name="ref_constraintItemCategory" />
+  <id name="ref_constraint_bottom_container" />
+  <id name="ref_constraint_help_feedback" />
+  <id name="ref_container_scroll_more_hint" />
+  <id name="ref_content_constraint" />
+  <id name="ref_cp_apps_from_us" />
+  <id name="ref_crossPromotionRecyclerView" />
+  <id name="ref_custom_navigation_view" />
+  <id name="ref_custom_view" />
+  <id name="ref_drawer_layout" />
+  <id name="ref_drawer_menu_icon" />
+  <id name="ref_drawer_menu_title" />
+  <id name="ref_edtSearchSticker" />
+  <id name="ref_fl_banner" />
+  <id name="ref_frame_container" />
+  <id name="ref_header_layout" />
+  <id name="ref_homeTopSideStripContainer" />
+  <id name="ref_home_header_container" />
+  <id name="ref_imThemeIcons" />
+  <id name="ref_image_header_thumb" />
+  <id name="ref_imgFace" />
+  <id name="ref_imgItemColorDP" />
+  <id name="ref_imgNoData" />
+  <id name="ref_imgSmallPreview" />
+  <id name="ref_inc_no_theme_found" />
+  <id name="ref_includeLayoutNoData" />
+  <id name="ref_ivClearSearchSticker" />
+  <id name="ref_ivNav" />
+  <id name="ref_ivPremium" />
+  <id name="ref_ivSearch" />
+  <id name="ref_ivSearchSticker" />
+  <id name="ref_ivSetting" />
+  <id name="ref_iv_drawer_facebook" />
+  <id name="ref_iv_drawer_instagram" />
+  <id name="ref_iv_drawer_youtube" />
+  <id name="ref_iv_new" />
+  <id name="ref_iv_sticker" />
+  <id name="ref_iv_tag" />
+  <id name="ref_lottie_diy_option" />
+  <id name="ref_material_card_view" />
+  <id name="ref_navigation_diy" />
+  <id name="ref_navigation_home" />
+  <id name="ref_navigation_profile" />
+  <id name="ref_navigation_store" />
+  <id name="ref_navigation_themes" />
+  <id name="ref_nested_scroll_view" />
+  <id name="ref_noDataViewStub" />
+  <id name="ref_premiumBannerContainer." />
+  <id name="ref_progressbar" />
+  <id name="ref_recycler_view" />
+  <id name="ref_rvHomeDrawer" />
+  <id name="ref_rvThemeCategory" />
+  <id name="ref_rvThemeColor" />
+  <id name="ref_rvThemes" />
+  <id name="ref_selectedView" />
+  <id name="ref_shape_image_banner" />
+  <id name="ref_shimmer_effect" />
+  <id name="ref_sticker_strip_container" />
+  <id name="ref_swipe_refresh_layout" />
+  <id name="ref_tabBg" />
+  <id name="ref_textThemeDownloadCount" />
+  <id name="ref_textThemeTitle" />
+  <id name="ref_text_app_function_title" />
+  <id name="ref_text_follow_us_on" />
+  <id name="ref_text_header_description" />
+  <id name="ref_text_header_see_more" />
+  <id name="ref_text_header_title" />
+  <id name="ref_text_scroll_more" />
+  <id name="ref_text_see_more_bottom" />
+  <id name="ref_text_theme_download_count" />
+  <id name="ref_text_theme_title" />
+  <id name="ref_titleText" />
+  <id name="ref_toolbar" />
+  <id name="ref_topSpaceView" />
+  <id name="ref_top_divider" />
+  <id name="ref_tvButtonTitle" />
+  <id name="ref_tvContent" />
+  <id name="ref_tvThemeType" />
+  <id name="ref_tvTitle" />
+  <string name="ref_all">All</string>
+  <string name="ref_follow_us_on">Follow us on</string>
+  <string name="ref_help_amp_feedback">Help &amp; Feedback</string>
+  <string name="ref_no_data_found">No Data Found</string>
+  <string name="ref_no_data_found_content">"Oops! We don’t have what you were 
+looking for"</string>
+  <string name="ref_refresh">Refresh</string>
+  <string name="ref_scroll_more">Scroll Down</string>
+  <string name="ref_search_sticker">Search Sticker</string>
+  <string name="ref_text_cp_apps_from_us">Apps From Us</string>
+  <style name="ref_Base.Theme.PhotoAIKeyboard.Menu" parent="@style/Widget.MaterialComponents.BottomNavigationView.Colored">
+    <item name="itemRippleColor">@android:color/transparent</item>
+  </style>
+  <style name="ref_MediumBodyLarge" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__14sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_medium</item>
+  </style>
+  <style name="ref_MediumBodySmall" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__10sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_medium</item>
+  </style>
+  <style name="ref_MediumBodyXMedium" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__12sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_medium</item>
+  </style>
+  <style name="ref_MediumBodyXSmall" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__9sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_medium</item>
+  </style>
+  <style name="ref_MediumBodyXXMedium" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__13sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_medium</item>
+  </style>
+  <style name="ref_MediumBodyXXSmall" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__8sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_medium</item>
+  </style>
+  <style name="ref_RegularBodyMedium" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__11sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_regular</item>
+  </style>
+  <style name="ref_RegularBodySmall" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__10sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_regular</item>
+  </style>
+  <style name="ref_RegularBodyXXSmall" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__8sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_regular</item>
+  </style>
+  <style name="ref_SemiBoldBodyMedium" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__11sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_semibold</item>
+  </style>
+  <style name="ref_SemiBoldBodySmall" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__10sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_semibold</item>
+  </style>
+  <style name="ref_SemiBoldBodyXMedium" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__12sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_semibold</item>
+  </style>
+  <style name="ref_SemiBoldBodyXXSmall" parent="@style/Widget.AppCompat.TextView">
+    <item name="android:textSize">@dimen/ref__8sdp</item>
+    <item name="android:includeFontPadding">false</item>
+    <item name="android:fontFamily">@font/ref_poppins_semibold</item>
+  </style>
+  <style name="ref_shape_home_banner">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/ref__8sdp</item>
+  </style>
+  <style name="ref_shape_home_sticker">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/ref__6sdp</item>
+  </style>
+  <style name="ref_shape_round_corner_10">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">10.0dp</item>
+  </style>
+  <style name="ref_shape_theme_preview">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/ref__8sdp</item>
+  </style>
+</resources>

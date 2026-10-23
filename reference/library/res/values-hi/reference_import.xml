@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">सभी</string>
+  <string name="ref_follow_us_on">हमें फ़ॉलो करें</string>
+  <string name="ref_help_amp_feedback">सहायता और प्रतिक्रिया</string>
+  <string name="ref_no_data_found">कोई डेटा नहीं मिला</string>
+  <string name="ref_no_data_found_content">उफ़! हमारे पास वह नहीं है जिसका आप खोज रहे थे।</string>
+  <string name="ref_refresh">ताज़ा करें</string>
+  <string name="ref_scroll_more">और डाउन स्क्रॉल करें</string>
+  <string name="ref_search_sticker">स्टिकर खोजें</string>
+  <string name="ref_text_cp_apps_from_us">हमसे एप्स</string>
+</resources>

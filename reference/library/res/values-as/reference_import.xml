@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">সকলো</string>
+  <string name="ref_follow_us_on">আমাক অনুসৰণ কৰক</string>
+  <string name="ref_help_amp_feedback">সহায় আৰু মতামত</string>
+  <string name="ref_no_data_found">কোনো ডাটা পোৱা নগল</string>
+  <string name="ref_no_data_found_content">ওপছ! আপুনি বিচৰা বস্তুটো আমি পোৱা নাই।</string>
+  <string name="ref_refresh">"পুনৰ ল'ড কৰক"</string>
+  <string name="ref_scroll_more">"ওপৰলৈ স্ক্ৰ'ল কৰক"</string>
+  <string name="ref_search_sticker">ষ্টিকাৰ সন্ধান কৰক</string>
+  <string name="ref_text_cp_apps_from_us">আমাৰ পৰা এপসমূহ</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">すべて</string>
+  <string name="ref_follow_us_on">フォローする</string>
+  <string name="ref_help_amp_feedback">ヘルプとフィードバック</string>
+  <string name="ref_no_data_found">データが見つかりません</string>
+  <string name="ref_no_data_found_content">おっと！探していたものは見つかりませんでした</string>
+  <string name="ref_refresh">更新</string>
+  <string name="ref_scroll_more">下にスクロール</string>
+  <string name="ref_search_sticker">ステッカーを検索</string>
+  <string name="ref_text_cp_apps_from_us">私たちのアプリ</string>
+</resources>

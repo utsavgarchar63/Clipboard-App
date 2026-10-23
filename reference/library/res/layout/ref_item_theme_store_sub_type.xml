@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ref_constraintItemCategory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/ref__12sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/ref_imThemeIcons" android:padding="@dimen/ref__2sdp" android:visibility="gone" android:layout_width="@dimen/ref__20sdp" android:layout_height="@dimen/ref__28sdp" android:layout_marginEnd="@dimen/ref__5sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/ref_tvThemeType" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:srcCompat="@drawable/ref_ic_contact_us" />
+        <androidx.appcompat.widget.AppCompatTextView android:textColor="@color/ref_textBlack" android:gravity="center" android:id="@id/ref_tvThemeType" android:layout_width="wrap_content" android:layout_height="@dimen/ref__24sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/ref_imThemeIcons" app:layout_constraintTop_toTopOf="parent" style="@style/ref_SemiBoldBodyMedium" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

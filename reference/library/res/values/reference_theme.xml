@@ -1,0 +1,12 @@
+<resources>
+    <style name="ReferenceTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:fontFamily">@font/ref_poppins_regular</item>
+        <item name="colorPrimary">#FFCE00</item>
+        <item name="colorPrimaryVariant">#E4B900</item>
+        <item name="colorSecondary">#222933</item>
+        <item name="android:colorAccent">#FFCE00</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#F5F9FF</item>
+    </style>
+</resources>

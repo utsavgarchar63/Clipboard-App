@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_NOT_FOR_UPLOAD",
+  "new_listing": true,
+  "working_brand": "Luma Keyboard",
+  "play_console_access": false,
+  "support_email": null,
+  "privacy_policy_url": null,
+  "owned_backend_configured": false,
+  "ai_provider_configured": false,
+  "gif_provider_configured": false,
+  "billing_products_configured": false,
+  "full_ui_parity_verified": false,
+  "all_features_verified": false,
+  "zero_bug_guarantee": false,
+  "uploaded_to_play": false
+}

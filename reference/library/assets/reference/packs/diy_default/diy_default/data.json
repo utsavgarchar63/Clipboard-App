@@ -1,0 +1,143 @@
+{
+    "android_version": "2",
+    "diy_themes_ids": {
+      "effectId": "",
+      "fontId": "",
+      "keyId": "",
+      "lensId": "",
+      "soundId": ""
+    },
+    "ios_version": "",
+    "is_effect_exist": false,
+    "is_lens_exist": false,
+    "is_sound_exist": false,
+    "is_swipe_exist": false,
+    "key_icon": [
+      " ",
+      "key_icon_shift.png",
+      "key_icon_backspace.png",
+      "key_icon_settings",
+      " ",
+      "key_icon_enter.png",
+      "key_icon_go.png",
+      "key_icon_search.png",
+      "key_icon_send.png",
+      "key_icon_next.png",
+      "key_icon_done.png",
+      "key_icon_previous.png",
+      "key_icon_tab.png",
+      "key_icon_spacebar.png",
+      "key_icon_shifted.png",
+      "key_icon_emoji.png",
+  "key_icon_elanguage.png",
+      "key_icon_ZwnjKey.png",
+      "key_icon_ZwjKey.png"
+    ],
+    "keyboar_background_data": {
+      "convenient_bg": "convenient_background.jpg",
+      "convenient_bg_type": "image",
+      "main_background": "main_background.jpg"
+    },
+    "keyboard_color_data": {
+      "background_color": "#1E1E1E",
+      "primary_color": "#84B9FF",
+      "secondary_color": "#38373c",
+      "secondary_varient": "#434343",
+      "selected_item_tint": "#000000",
+      "stroke_color": "#434343",
+      "unselected_item_tint": "#ffffff"
+    },
+    "keyboard_effect_data": {
+      "effect_name": ""
+    },
+    "keyboard_key_data": {
+      "coma_key_hover": "coma_key_hover.png",
+      "coma_key_normal": "coma_key_normal.png",
+      "delete_key_hover": "delete_key_hover.png",
+      "delete_key_normal": "delete_key_normal.png",
+      "dot_key_hover": "coma_key_hover.png",
+      "dot_key_normal": "coma_key_normal.png",
+      "emoji_key_hover": "emoji_key_hover.png",
+      "emoji_key_normal": "emoji_key_normal.png",
+"eLanguage_key_hover": "eLanguage_key_hover.png",
+      "eLanguage_key_normal": "eLanguage_key_normal.png",
+      "enter_key_hover": "enter_key_hover.png",
+      "enter_key_normal": "enter_key_normal.png",
+      "hover_key": "hover_key.png",
+      "is_alphabet_key": false,
+      "is_different_key": false,
+      "is_draw_key_text": true,
+      "is_key_scale": false,
+      "is_top_icon": false,
+      "key_brightness": 255,
+      "key_font_color": "#ffffff",
+      "key_popup": "key_popup.png",
+      "key_popup_text_color": "#000000",
+      "keyboard_font_name": "Roboto-Regular.ttf",
+      "normal_key": "normal_key.png",
+      "num_pad_function_key_bg_color": "#2EFFFFFF",
+      "num_pad_key_bg_color": "#2EFFFFFF",
+      "shift_key_hover": "shift_key_hover.png",
+      "shift_key_normal": "shift_key_normal.png",
+      "space_key_hover": "space_key_hover.png",
+      "space_key_normal": "space_key_normal.png",
+      "symbol_key_hover": "symbol_key_hover.png",
+      "symbol_key_normal": "symbol_key_normal.png",
+      "symbol_popup_bg_color": "#ffffff",
+      "symbol_popup_hover_bg": "#F7AC16",
+      "symbol_popup_hover_bg_type": "color",
+      "symbol_popup_text_color": "#000000"
+    },
+    "keyboard_lens_data": {
+      "lens_name": "data.json"
+    },
+    "keyboard_sound_data": {
+      "is_multiple_sound": false,
+      "multiple_sound_list": {},
+      "sound_name": "letters.ogg"
+    },
+    "keyboard_suggestion_data": {
+      "suggestion_divider_color": "#474747",
+      "suggestion_hover_bg_color": "#F7AC16",
+      "suggestion_text_color": "#ffffff"
+    },
+    "keyboard_top_icon": {
+      "icon_insta_font": [
+        "ic_insta_font_normal.png",
+        "ic_insta_font_hover.png"
+      ],
+      "icon_menu": [
+        "ic_menu_normal.png",
+        "ic_menu_hover.png"
+      ],
+      "icon_sticker": [
+        "ic_sticker_normal.png",
+        "ic_sticker_hover.png"
+      ],
+      "icon_theme": [
+        "ic_theme_normal.png",
+        "ic_theme_hover.png"
+      ],
+      "icon_voice": [
+        "ic_voice_normal.png",
+        "ic_voice_hover.png"
+      ],
+      "icon_down": [
+        "ic_down_normal.png",
+        "ic_down_hover.png"
+  ],
+    "icon_ai": [
+    "ic_ai_normal.png",
+    "ic_ai_hover.png"
+      ],
+      "top_icon_color": "#ffffff"
+    },
+    "keyboard_topbar_data": {
+      "convienent_topbar_bg": "convienent_topbar_bg.jpg",
+      "convienent_topbar_bg_type": "image",
+      "main_topbar_bg": "main_topbar_bg.jpg",
+      "main_topbar_bg_type": "image"
+    },
+    "theme_name": "Default",
+    "theme_type": "diy_theme"
+  }

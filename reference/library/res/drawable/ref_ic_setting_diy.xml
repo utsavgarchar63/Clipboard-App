@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dp" android:width="24.0dp" android:viewportWidth="24.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#f7ac16" android:pathData="M21.512,5.857C21.104,6.28 20.52,6.509 19.923,6.494C19.281,6.478 18.623,6.185 18.149,5.682C17.307,4.786 17.279,3.387 18.136,2.51C19.095,1.53 20.848,1.664 22.159,1.081C22.564,0.9 23.011,1.239 22.966,1.687C22.753,3.803 22.232,5.112 21.512,5.857Z" />
+    <path android:fillColor="#f7ac16" android:pathData="M20.408,3.592L7.603,16.397L20.408,3.592Z" />
+    <path android:fillColor="#00000000" android:pathData="M20.408,3.592L7.603,16.397" android:strokeColor="#f7ac16" android:strokeWidth="1.45691" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:fillColor="#00000000" android:pathData="M15.371,2.482C14.333,2.121 13.203,1.885 12.042,1.885C6.479,1.885 1.969,6.395 1.969,11.958C1.969,17.521 6.479,22.031 12.042,22.031C14.005,22.031 14.517,20.68 14.517,19.684C14.517,17.998 13.493,17.976 13.493,16.312C13.493,14.715 14.671,13.58 16.267,13.58C17.932,13.58 18.081,14.519 19.767,14.519C20.763,14.519 22.115,13.922 22.115,11.958C22.115,10.637 21.852,9.401 21.389,8.245" android:strokeColor="#222933" android:strokeWidth="1.5" android:strokeLineCap="round" />
+    <path android:fillColor="#f7ac16" android:pathData="M5.81,13.537C5.104,13.537 4.53,12.963 4.53,12.257C4.53,11.551 5.104,10.976 5.81,10.976C6.516,10.976 7.091,11.551 7.091,12.257C7.091,12.963 6.516,13.537 5.81,13.537Z" />
+    <path android:fillColor="#f7ac16" android:pathData="M11.957,7.007C11.251,7.007 10.676,6.432 10.676,5.726C10.676,5.02 11.251,4.446 11.957,4.446C12.663,4.446 13.237,5.02 13.237,5.726C13.237,6.432 12.663,7.007 11.957,7.007Z" />
+    <path android:fillColor="#f7ac16" android:pathData="M7.432,9.056C7.104,9.056 6.776,8.931 6.527,8.681C6.027,8.182 6.027,7.369 6.526,6.869C7.026,6.37 7.839,6.37 8.338,6.869L8.338,6.869C8.838,7.369 8.838,8.182 8.338,8.681C8.089,8.931 7.76,9.056 7.432,9.056Z" />
+</vector>

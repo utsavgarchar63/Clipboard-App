@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Lahat</string>
+  <string name="ref_follow_us_on">Sundan kami sa</string>
+  <string name="ref_help_amp_feedback">Tulong &amp; Feedback</string>
+  <string name="ref_no_data_found">Walang Nakitang Data</string>
+  <string name="ref_no_data_found_content">Oops! Wala kaming makita na hinahanap mo.</string>
+  <string name="ref_refresh">I-refresh</string>
+  <string name="ref_scroll_more">Mag-scroll Pababa</string>
+  <string name="ref_search_sticker">Maghanap ng Sticker</string>
+  <string name="ref_text_cp_apps_from_us">Mga app mula sa amin</string>
+</resources>

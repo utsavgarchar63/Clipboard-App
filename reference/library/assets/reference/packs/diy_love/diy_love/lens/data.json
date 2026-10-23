@@ -1,0 +1,14 @@
+{
+  "animationType": "heartblink",
+  "bitmapPath": [
+    "heart_blink1.png",
+    "heart_blink2.png",
+    "heart_blink3.png"
+  ],
+  "particleCount": "15",
+  "isRotate": false,
+  "alpha": 0,
+  "isScale": false,
+  "gravity": "0",
+  "velocity": "5"
+}

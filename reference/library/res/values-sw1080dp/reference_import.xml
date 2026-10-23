@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <dimen name="ref__10sdp">36.0dp</dimen>
+  <dimen name="ref__110sdp">396.0dp</dimen>
+  <dimen name="ref__11sdp">39.599976dp</dimen>
+  <dimen name="ref__12sdp">43.19998dp</dimen>
+  <dimen name="ref__13sdp">46.799988dp</dimen>
+  <dimen name="ref__14sdp">50.399994dp</dimen>
+  <dimen name="ref__150sdp">540.0dp</dimen>
+  <dimen name="ref__15sdp">54.0dp</dimen>
+  <dimen name="ref__160sdp">576.0dp</dimen>
+  <dimen name="ref__16sdp">57.599976dp</dimen>
+  <dimen name="ref__1sdp">3.5999756dp</dimen>
+  <dimen name="ref__200sdp">720.0dp</dimen>
+  <dimen name="ref__20sdp">72.0dp</dimen>
+  <dimen name="ref__22sdp">79.19998dp</dimen>
+  <dimen name="ref__24sdp">86.399994dp</dimen>
+  <dimen name="ref__26sdp">93.599976dp</dimen>
+  <dimen name="ref__28sdp">100.79999dp</dimen>
+  <dimen name="ref__2sdp">7.1999817dp</dimen>
+  <dimen name="ref__30sdp">108.0dp</dimen>
+  <dimen name="ref__34sdp">122.399994dp</dimen>
+  <dimen name="ref__3sdp">10.799988dp</dimen>
+  <dimen name="ref__42sdp">151.19998dp</dimen>
+  <dimen name="ref__46sdp">165.6dp</dimen>
+  <dimen name="ref__4sdp">14.399994dp</dimen>
+  <dimen name="ref__5sdp">18.0dp</dimen>
+  <dimen name="ref__60sdp">216.0dp</dimen>
+  <dimen name="ref__65sdp">234.0dp</dimen>
+  <dimen name="ref__6sdp">21.599976dp</dimen>
+  <dimen name="ref__7sdp">25.199982dp</dimen>
+  <dimen name="ref__80sdp">288.0dp</dimen>
+  <dimen name="ref__8sdp">28.799988dp</dimen>
+  <dimen name="ref__9sdp">32.399994dp</dimen>
+  <dimen name="ref__minus3sdp">-10.799988dp</dimen>
+</resources>

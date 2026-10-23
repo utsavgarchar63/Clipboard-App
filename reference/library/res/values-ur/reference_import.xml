@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">سب</string>
+  <string name="ref_follow_us_on">ہمیں فالو کریں</string>
+  <string name="ref_help_amp_feedback">مدد اور رائے</string>
+  <string name="ref_no_data_found">کوئی ڈیٹا نہیں ملا</string>
+  <string name="ref_no_data_found_content">اوپس! ہمیں وہ نہیں ملا جس کی آپ تلاش کر رہے تھے</string>
+  <string name="ref_refresh">تازہ کریں</string>
+  <string name="ref_scroll_more">نیچے سکرول کریں</string>
+  <string name="ref_search_sticker">اسٹیکر تلاش کریں</string>
+  <string name="ref_text_cp_apps_from_us">ہم سے ایپس</string>
+</resources>

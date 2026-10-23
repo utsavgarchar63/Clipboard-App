@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">모두</string>
+  <string name="ref_follow_us_on">우리의 소식을 팔로우하세요</string>
+  <string name="ref_help_amp_feedback">도움말 &amp; 피드백</string>
+  <string name="ref_no_data_found">데이터를 찾을 수 없습니다</string>
+  <string name="ref_no_data_found_content">오류! 찾고 있던 내용을 찾을 수 없습니다.</string>
+  <string name="ref_refresh">새로 고침</string>
+  <string name="ref_scroll_more">더 스크롤 내리기</string>
+  <string name="ref_search_sticker">스티커 검색</string>
+  <string name="ref_text_cp_apps_from_us">우리의 앱</string>
+</resources>

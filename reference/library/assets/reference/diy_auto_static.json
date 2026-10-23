@@ -1,0 +1,90 @@
+{
+  "status": true,
+  "message": "Auto found successfully!",
+  "data": [
+    {
+      "_id": "65f830a133d843dcfa324151",
+      "name": "Album",
+      "previewImg": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoPreview/1710764192651-album_preview.png",
+      "autoZip": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoZip/1720502423055-album.zip",
+      "country": ["647ec7637338ef85440192ad"],
+      "isPremium": true,
+      "isActive": true,
+      "createdBy": "65e85c935bf4966b7e81a2a6",
+      "updatedBy": "65e85c935bf4966b7e81a2a6",
+      "createdAt": "2024-03-18T12:16:33.217Z",
+      "updatedAt": "2024-07-09T05:20:23.492Z",
+      "priorities": 2
+    },
+    {
+      "_id": "65f7ceec33d843dcfa31a930",
+      "name": "Bubble",
+      "previewImg": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoPreview/1710739179511-bubble_preview.png",
+      "autoZip": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoZip/1720503709051-bubble.zip",
+      "country": ["647ec7637338ef85440192ad"],
+      "isPremium": false,
+      "isActive": true,
+      "createdBy": "65e85c935bf4966b7e81a2a6",
+      "updatedBy": "65e85c935bf4966b7e81a2a6",
+      "createdAt": "2024-03-18T05:19:40.949Z",
+      "updatedAt": "2024-07-09T05:41:49.390Z",
+      "priorities": 2
+    },
+    {
+      "_id": "65e71718134d42a445310757",
+      "name": "Butterfly",
+      "previewImg": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoPreview/1710486467745-butterfly_preview.png",
+      "autoZip": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoZip/1720503977778-butterfly.zip",
+      "country": ["647ec7637338ef85440192ad"],
+      "isPremium": true,
+      "isActive": true,
+      "createdBy": "65d4452f2fd5f3db7aa7846e",
+      "updatedBy": "65e85c935bf4966b7e81a2a6",
+      "createdAt": "2024-03-05T12:59:04.751Z",
+      "updatedAt": "2024-07-09T05:46:17.918Z",
+      "priorities": 2
+    },
+    {
+      "_id": "65f3ecd233d843dcfa307517",
+      "name": "Star rise",
+      "previewImg": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoPreview/1710486415252-star_preview.png",
+      "autoZip": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoZip/1720505843093-star_rise.zip",
+      "country": ["647ec7637338ef85440192ad"],
+      "isPremium": true,
+      "isActive": true,
+      "createdBy": "65e85c935bf4966b7e81a2a6",
+      "updatedBy": "65e85c935bf4966b7e81a2a6",
+      "createdAt": "2024-03-15T06:38:10.746Z",
+      "updatedAt": "2024-07-09T06:17:23.270Z",
+      "priorities": 2
+    },
+    {
+      "_id": "65f5444433d843dcfa317120",
+      "name": "Snow",
+      "previewImg": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoPreview/1710572612298-snow_preview.png",
+      "autoZip": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoZip/1720505708901-snow.zip",
+      "country": ["647ec7637338ef85440192ad"],
+      "isPremium": false,
+      "isActive": true,
+      "createdBy": "65e85c935bf4966b7e81a2a6",
+      "updatedBy": "65e85c935bf4966b7e81a2a6",
+      "createdAt": "2024-03-16T07:03:32.585Z",
+      "updatedAt": "2024-07-09T06:15:09.053Z",
+      "priorities": 2
+    },
+    {
+      "_id": "6604fc469b0affc750aeead3",
+      "name": "Flower",
+      "previewImg": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoPreview/1711602758686-flower_preview.png",
+      "autoZip": "https://s3.growsolutions.tech/fotoai-prod/diy/diyAuto/diyAutoZip/1720505435936-flower.zip",
+      "country": ["647ec7637338ef85440192ad"],
+      "isPremium": true,
+      "isActive": true,
+      "createdBy": "65e85c935bf4966b7e81a2a6",
+      "updatedBy": "65e85c935bf4966b7e81a2a6",
+      "createdAt": "2024-03-28T05:12:38.920Z",
+      "updatedAt": "2024-07-09T06:10:36.109Z",
+      "priorities": 2
+    }
+  ]
+}

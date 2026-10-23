@@ -1,0 +1,392 @@
+{
+  "status": true,
+  "message": "Avatar category found successfully!",
+  "topBanner": {
+    "_id": "667bd61a65c1b512b7776d4b",
+    "name": "Face Sticker",
+    "storeBannerPreview": "https://s3.growsolutions.tech/fotoai-prod/store/banner/1720157965936-ai_sticker_banner.png",
+    "internalRedirection": false,
+    "externalRedirectionValue": "https://youtube.com/shorts/G4m9_Zuq1SY?feature=share",
+    "internalRedirectionValue": "sticker"
+  },
+  "data": [
+    {
+      "_id": "67318e6f8793951b3e2a326a",
+      "name": "Daily Life",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1733390157807-daily_life.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 14,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1733215964102-daily_life_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 6721,
+      "createdAt": "2024-11-11T04:56:15.591Z",
+      "updatedAt": "2026-05-06T04:49:54.154Z",
+      "isTop": true,
+      "priorities": 2
+    },
+    {
+      "_id": "67516e8de779f187b1c78922",
+      "name": "Merry Christmas",
+      "isPremium": false,
+      "isTop": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1733389957488-christmas.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 31,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1733389957325-Christmas_thumbnail2.webp",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 814,
+      "randomField": 0.6013383906896141,
+      "createdAt": "2024-12-05T09:12:45.797Z",
+      "updatedAt": "2026-05-03T14:14:27.305Z",
+      "priorities": 2
+    },
+    {
+      "_id": "66827fc865c1b512b76e923b",
+      "name": "Lady boss",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1719828420170-lady_boss.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 15,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1720762737068-lady_boss_thumbnails.webp",
+      "isActive": true,
+      "totalLike": 0,
+      "createdAt": "2024-07-01T10:07:04.971Z",
+      "updatedAt": "2026-05-05T12:15:00.446Z",
+      "userHit": 4112,
+      "priorities": 2
+    },
+    {
+      "_id": "667bebe665c1b512b77b10de",
+      "name": "Beauty Queen",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1719828255007-beauty_queen.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 15,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1720762558939-free_packs_thumbnail.webp",
+      "isActive": true,
+      "totalLike": 0,
+      "createdAt": "2024-06-26T10:22:30.758Z",
+      "updatedAt": "2026-05-05T12:18:25.236Z",
+      "userHit": 4237,
+      "priorities": 2
+    },
+    {
+      "_id": "667bec8f65c1b512b77b2fcf",
+      "name": "Friends",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1719828298429-friends.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 13,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1720762658760-friends_thumbnail.webp",
+      "isActive": true,
+      "totalLike": 0,
+      "createdAt": "2024-06-26T10:25:19.729Z",
+      "updatedAt": "2026-05-05T15:26:08.120Z",
+      "userHit": 1221,
+      "priorities": 2
+    },
+    {
+      "_id": "67c84a7184bf7a4b629232aa",
+      "name": "Party Guys",
+      "isPremium": false,
+      "isTop": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1741179504927-Party_guys.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 38,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1741179504738-party_guys_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 377,
+      "randomField": 0.3614669273628126,
+      "createdAt": "2025-03-05T12:58:25.662Z",
+      "updatedAt": "2026-05-04T18:28:58.488Z",
+      "priorities": 2
+    },
+    {
+      "_id": "672dd8818793951b3e48d142",
+      "name": "Happy LOL",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1731057790144-happy_LOLs.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 12,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1731323395217-happy_LOLs.png",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 441,
+      "createdAt": "2024-11-08T09:23:13.987Z",
+      "updatedAt": "2026-04-22T21:13:20.541Z",
+      "priorities": 2
+    },
+    {
+      "_id": "672e03648793951b3e52f95e",
+      "name": "Fun Lady",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1731068769422-fun_lady.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 15,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1731323280256-fun_lady.png",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 983,
+      "createdAt": "2024-11-08T12:26:12.596Z",
+      "updatedAt": "2026-05-06T02:53:38.642Z",
+      "priorities": 2
+    },
+    {
+      "_id": "667d4d0f65c1b512b7acd54d",
+      "name": "BTS",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1719487757585-BTS.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 11,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1720762582843-bts_banner.webp",
+      "isActive": true,
+      "totalLike": 0,
+      "createdAt": "2024-06-27T11:29:19.738Z",
+      "updatedAt": "2026-05-05T12:15:26.131Z",
+      "userHit": 3308,
+      "priorities": 2
+    },
+    {
+      "_id": "66f3fe7a6f968390afcc28bc",
+      "name": "Mighty Man",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1727266424968-mighty_man.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 13,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1727266426089-mighty_man_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 1240,
+      "createdAt": "2024-09-25T12:13:46.180Z",
+      "updatedAt": "2026-05-05T18:15:41.411Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67a1a197d19e6687c213673b",
+      "name": "Pet Lovers",
+      "isPremium": false,
+      "isTop": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1738646455358-pet_lover_girl.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 3,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1738645905665-pet_Lover_girl_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 1160,
+      "randomField": 0.8740342301960999,
+      "createdAt": "2025-02-04T05:11:51.775Z",
+      "updatedAt": "2026-05-05T11:38:05.269Z",
+      "priorities": 2
+    },
+    {
+      "_id": "667becf465c1b512b77b40a7",
+      "name": "Marvel Heros",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1719397610583-marvel_heros.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 10,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1720762626834-marvel_heros_thumbnail.webp",
+      "isActive": true,
+      "totalLike": 0,
+      "createdAt": "2024-06-26T10:27:00.917Z",
+      "updatedAt": "2026-05-04T16:08:00.515Z",
+      "userHit": 1882,
+      "priorities": 2
+    },
+    {
+      "_id": "66f3fdd76f968390afcbbe11",
+      "name": "Hostel Girls",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1727266260398-hostel_girls.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 9,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1727266263272-hostel_girls_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 3503,
+      "createdAt": "2024-09-25T12:11:03.591Z",
+      "updatedAt": "2026-05-02T22:36:28.546Z",
+      "priorities": 2
+    },
+    {
+      "_id": "672de0318793951b3e4a7491",
+      "name": "Funny Feels",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1731059760978-funny_feels.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 12,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1731323318048-funny_feels.png",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 409,
+      "createdAt": "2024-11-08T09:56:01.714Z",
+      "updatedAt": "2026-05-04T16:16:33.542Z",
+      "priorities": 2
+    },
+    {
+      "_id": "668e383403ef537d926e2f32",
+      "name": "Man in love",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1720596527751-man_in_love.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 13,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1720763179646-man_in_love_thumbnail.webp",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 3386,
+      "createdAt": "2024-07-10T07:28:52.948Z",
+      "updatedAt": "2026-05-06T03:46:19.937Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67a055dbd19e6687c2006b1a",
+      "name": "Eid Mubarak",
+      "isPremium": false,
+      "isTop": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1738560983191-ramzan_boy.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 1,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1738560982770-ramzan_boy_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 674,
+      "randomField": 0.5564440606143095,
+      "createdAt": "2025-02-03T05:36:27.033Z",
+      "updatedAt": "2026-05-03T05:30:47.626Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67bc557f847398bb15cb2069",
+      "name": "Vroom Car",
+      "isPremium": false,
+      "isTop": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1740395902636-vroom_vibes.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 37,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1740395902401-vroom_vibes_thumbnail.png",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 279,
+      "randomField": 0.11254985122830674,
+      "createdAt": "2025-02-24T11:18:23.328Z",
+      "updatedAt": "2026-05-04T20:54:52.082Z",
+      "priorities": 2
+    },
+    {
+      "_id": "66f3fea86f968390afcc4620",
+      "name": "The Boys",
+      "isPremium": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1727266469916-the_boys.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 14,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1727266472223-the_boys_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 3125,
+      "createdAt": "2024-09-25T12:14:32.552Z",
+      "updatedAt": "2026-05-05T17:40:12.304Z",
+      "priorities": 2
+    },
+    {
+      "_id": "679c981dd19e6687c2c80201",
+      "name": "Valentine day",
+      "isPremium": false,
+      "isTop": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1738318577132-valentine_day.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 4,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1738315801128-valentine_day_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 997,
+      "randomField": 0.8753981494840721,
+      "createdAt": "2025-01-31T09:30:05.107Z",
+      "updatedAt": "2026-05-03T11:34:48.396Z",
+      "priorities": 2
+    },
+    {
+      "_id": "67a0453bd19e6687c2ffa1cc",
+      "name": "Eid Special",
+      "isPremium": false,
+      "isTop": false,
+      "zipFileUrl": "https://s3.growsolutions.tech/fotoai-prod/targetStickerZip/1738556726741-ramadan_girl.zip",
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 2,
+      "preview": "https://s3.growsolutions.tech/fotoai-prod/sticker/stickerPreview/1738556726355-ramzan_girl_thumbnail.jpg",
+      "isActive": true,
+      "totalLike": 0,
+      "userHit": 714,
+      "randomField": 0.6860059553078943,
+      "createdAt": "2025-02-03T04:25:31.037Z",
+      "updatedAt": "2026-05-05T10:16:47.135Z",
+      "priorities": 2
+    }
+  ],
+  "currentPage": 1,
+  "perPage": 20,
+  "totalPage": 1
+}

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Tüm</string>
+  <string name="ref_follow_us_on">Bizi Takip Edin</string>
+  <string name="ref_help_amp_feedback">Yardım ve Geri Bildirim</string>
+  <string name="ref_no_data_found">Veri Bulunamadı</string>
+  <string name="ref_no_data_found_content">Üzgünüz! Aradığınız şeyi bulamadık.</string>
+  <string name="ref_refresh">Yenile</string>
+  <string name="ref_scroll_more">Daha Fazla Kaydırın</string>
+  <string name="ref_search_sticker">Çıkartma Ara</string>
+  <string name="ref_text_cp_apps_from_us">Bizden Uygulamalar</string>
+</resources>

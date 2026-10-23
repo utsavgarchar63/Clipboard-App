@@ -7,12 +7,19 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.text.InputType;
+import android.view.InputDevice;
+import android.view.MotionEvent;
+import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -108,6 +115,7 @@ public final class ClientInstrumentation extends Instrumentation {
             check.put("ime_package", imePackage);
             check.put(
                 "own_keyboard_visible", getTargetContext().getPackageName().equals(imePackage));
+            if (getTargetContext().getPackageName().equals(imePackage)) keyboardChecks(activity);
           }
           check.put("opened", true);
           check.put("note", "Screen opening and capture only; not a full feature acceptance test");
@@ -158,6 +166,197 @@ public final class ClientInstrumentation extends Instrumentation {
         return true;
     }
     return false;
+  }
+
+  private interface KeyCheck {
+    void run() throws Exception;
+  }
+
+  private void keyboardChecks(Activity activity) throws Exception {
+    int id =
+        getTargetContext()
+            .getResources()
+            .getIdentifier("etTest", "id", getTargetContext().getPackageName());
+    EditText editor = activity.findViewById(id);
+    if (editor == null) throw new AssertionError("Source keyboard test editor missing");
+    JSONArray checks = new JSONArray();
+    int text = InputType.TYPE_CLASS_TEXT;
+    checkKey(
+        checks,
+        "plain email insertion",
+        () -> {
+          setEditor(editor, text | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, "");
+          tapKey(97);
+          expect(editor, "a");
+        });
+    checkKey(
+        checks,
+        "delete inserted letter",
+        () -> {
+          setEditor(editor, text, "a");
+          tapKey(-5);
+          expect(editor, "");
+        });
+    checkKey(
+        checks,
+        "supplementary emoji deletion",
+        () -> {
+          setEditor(editor, text, "A😀");
+          tapKey(-5);
+          expect(editor, "A");
+        });
+    checkKey(
+        checks,
+        "ZWJ emoji deletion",
+        () -> {
+          setEditor(editor, text, "A👩‍💻");
+          tapKey(-5);
+          expect(editor, "A");
+        });
+    checkKey(
+        checks,
+        "combining mark deletion",
+        () -> {
+          setEditor(editor, text, "e\u0301");
+          tapKey(-5);
+          expect(editor, "");
+        });
+    checkKey(
+        checks,
+        "selection replacement",
+        () -> {
+          setEditor(editor, text | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, "replace");
+          runOnMainSync(() -> editor.setSelection(0, 7));
+          tapKey(98);
+          expect(editor, "b");
+        });
+    checkKey(
+        checks,
+        "password plain insertion",
+        () -> {
+          setEditor(editor, text | InputType.TYPE_TEXT_VARIATION_PASSWORD, "");
+          tapKey(97);
+          expect(editor, "a");
+        });
+    checkKey(
+        checks,
+        "numeric insertion",
+        () -> {
+          setEditor(editor, InputType.TYPE_CLASS_NUMBER, "");
+          tapKey(55);
+          expect(editor, "7");
+        });
+    checkKey(
+        checks,
+        "phone insertion",
+        () -> {
+          setEditor(editor, InputType.TYPE_CLASS_PHONE, "");
+          tapKey(51);
+          expect(editor, "3");
+        });
+    write("keyboard-acceptance.json", checks.toString(2));
+    setEditor(editor, text, "Make every tap yours.");
+    SystemClock.sleep(400);
+    capture("keyboard");
+  }
+
+  private void checkKey(JSONArray checks, String name, KeyCheck body) throws Exception {
+    JSONObject result = new JSONObject();
+    result.put("check", name);
+    try {
+      body.run();
+      result.put("passed", true);
+    } catch (Throwable error) {
+      result.put("passed", false);
+      result.put("error", android.util.Log.getStackTraceString(error));
+    }
+    checks.put(result);
+    write("keyboard-acceptance.json", checks.toString(2));
+  }
+
+  private void setEditor(EditText editor, int type, String value) {
+    runOnMainSync(
+        () -> {
+          editor.setInputType(type);
+          editor.setText(value);
+          editor.setSelection(editor.length());
+          editor.requestFocus();
+          InputMethodManager manager =
+              (InputMethodManager) getTargetContext().getSystemService("input_method");
+          manager.restartInput(editor);
+          manager.showSoftInput(editor, InputMethodManager.SHOW_IMPLICIT);
+        });
+    waitForIdleSync();
+    SystemClock.sleep(750);
+  }
+
+  private void expect(EditText editor, String expected) {
+    String[] actual = new String[1];
+    runOnMainSync(() -> actual[0] = editor.getText().toString());
+    if (!expected.equals(actual[0]))
+      throw new AssertionError("Expected " + expected + "; received " + actual[0]);
+  }
+
+  private void tapKey(int code) throws Exception {
+    float[] point = new float[2];
+    Throwable[] error = new Throwable[1];
+    runOnMainSync(
+        () -> {
+          try {
+            Class<?> mainType =
+                Class.forName(
+                    "com.grow.fotoaikeyboard.keyboardBase.keyboard.MainKeyboardView",
+                    true,
+                    getTargetContext().getClassLoader());
+            Class<?> switcher = mainType.getDeclaredField("o00000o0").getType();
+            Object manager = null;
+            for (Field field : switcher.getDeclaredFields())
+              if (Modifier.isStatic(field.getModifiers()) && field.getType() == switcher) {
+                field.setAccessible(true);
+                manager = field.get(null);
+                break;
+              }
+            View keyboard = null;
+            for (Method method : switcher.getMethods())
+              if (method.getParameterCount() == 0
+                  && mainType.isAssignableFrom(method.getReturnType())) {
+                keyboard = (View) method.invoke(manager);
+                if (keyboard != null) break;
+              }
+            if (keyboard == null || !keyboard.isShown())
+              throw new AssertionError("Recovered MainKeyboardView is not visible");
+            Object model = keyboard.getClass().getMethod("getKeyboard").invoke(keyboard);
+            Object key = model.getClass().getMethod("HISPj7KHQ7", int.class).invoke(model, code);
+            if (key == null) throw new AssertionError("No key in source layout for code " + code);
+            Class<?> keyType = key.getClass();
+            float x =
+                keyType.getField("OooOoO").getInt(key)
+                    + keyType.getField("OooOo0O").getInt(key) / 2f;
+            float y =
+                keyType.getField("OooOoOO").getInt(key)
+                    + keyType.getField("OooOo0o").getInt(key) / 2f;
+            int[] location = new int[2];
+            keyboard.getLocationOnScreen(location);
+            point[0] = location[0] + keyboard.getPaddingLeft() + x;
+            point[1] = location[1] + keyboard.getPaddingTop() + y;
+          } catch (Throwable problem) {
+            error[0] = problem;
+          }
+        });
+    if (error[0] != null) throw new Exception("Could not locate source key " + code, error[0]);
+    long time = SystemClock.uptimeMillis();
+    MotionEvent down =
+        MotionEvent.obtain(time, time, MotionEvent.ACTION_DOWN, point[0], point[1], 0);
+    down.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+    MotionEvent up =
+        MotionEvent.obtain(time, time + 40, MotionEvent.ACTION_UP, point[0], point[1], 0);
+    up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+    getUiAutomation().injectInputEvent(down, true);
+    getUiAutomation().injectInputEvent(up, true);
+    down.recycle();
+    up.recycle();
+    waitForIdleSync();
+    SystemClock.sleep(220);
   }
 
   private void capture(String name) throws Exception {

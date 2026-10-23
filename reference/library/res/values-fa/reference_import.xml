@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">همه</string>
+  <string name="ref_follow_us_on">ما را در</string>
+  <string name="ref_help_amp_feedback">کمک و بازخورد</string>
+  <string name="ref_no_data_found">هیچ داده‌ای یافت نشد</string>
+  <string name="ref_no_data_found_content">اوه! ما آنچه را که دنبالش بودید نداریم.</string>
+  <string name="ref_refresh">تازه‌سازی</string>
+  <string name="ref_scroll_more">پیمایش بیشتر</string>
+  <string name="ref_search_sticker">جستجو استیکر</string>
+  <string name="ref_text_cp_apps_from_us">برنامه‌ها از ما</string>
+</resources>

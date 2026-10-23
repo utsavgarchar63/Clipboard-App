@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Semua</string>
+  <string name="ref_follow_us_on">Ikuti kami di</string>
+  <string name="ref_help_amp_feedback">Bantuan &amp; Maklum Balas</string>
+  <string name="ref_no_data_found">Tiada Data Dijumpai</string>
+  <string name="ref_no_data_found_content">Oops! Kami tidak mempunyai apa yang anda cari.</string>
+  <string name="ref_refresh">Muat Semula</string>
+  <string name="ref_scroll_more">Gulung ke Bawah</string>
+  <string name="ref_search_sticker">Cari Stiker</string>
+  <string name="ref_text_cp_apps_from_us">Apl daripada kami</string>
+</resources>

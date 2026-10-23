@@ -1,0 +1,20 @@
+Make every tap yours with Luma Keyboard.
+
+Bring your own style to everyday messages with keyboard themes, photo backgrounds, decorative text and emoji.
+
+CUSTOMIZE YOUR KEYBOARD
+Choose a look that suits you. Explore keyboard themes or create a photo keyboard using an image from your device. Preview your design before applying it.
+
+MAKE TEXT MORE EXPRESSIVE
+Switch between decorative text styles for messages, captions and social profiles. Styled characters are Unicode text, so their appearance and compatibility can vary between receiving apps.
+
+ADD EMOJI TO THE CONVERSATION
+Find expressive emoji and insert them from your keyboard. Move between letters, symbols and numbers as you type.
+
+MAKE IT COMFORTABLE
+Adjust available keyboard preferences, including sound and vibration. Try your setup in the keyboard playground before using it in other apps.
+
+GET STARTED
+Open Luma Keyboard, follow Android's steps to enable it, and select it as your input method. You can switch keyboards again through Android's keyboard picker.
+
+Some downloadable themes and online content require an internet connection. Available options can vary by app and keyboard language.

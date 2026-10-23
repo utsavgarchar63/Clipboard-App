@@ -1,0 +1,322 @@
+{
+  "status": true,
+  "message": "Avatar category found successfully!",
+  "topBanner": {
+    "_id": "667bd5c065c1b512b7775d14",
+    "name": "AI Avatar",
+    "storeBannerPreview": "https://s3.growsolutions.tech/fotoai-prod/store/banner/1719391679782-ai_tutorial_banner.jpg",
+    "internalRedirection": false,
+    "internalRedirectionValue": "undefined",
+    "externalRedirectionValue": "https://www.youtube.com/shorts/YyviCLHL270"
+  },
+  "middlePosition": 5,
+  "positionBanner": {
+    "_id": "667bd5e365c1b512b7776361",
+    "name": "AI Avatar",
+    "storeBannerPreview": "https://s3.growsolutions.tech/fotoai-prod/store/banner/1719391715368-subscribtion_banner.png",
+    "internalRedirection": true,
+    "internalRedirectionValue": "subscription",
+    "externalRedirectionValue": "https://playzen.io/"
+  },
+  "data": [
+    {
+      "_id": "6684eb68cc29a3ba843e6945",
+      "name": "All",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 1,
+      "isActive": true,
+      "createdAt": "2024-07-03T06:10:48.726Z",
+      "updatedAt": "2025-11-25T06:39:20.088Z"
+    },
+    {
+      "_id": "67c01060847398bb1510243e",
+      "name": "Birthday",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 2,
+      "isActive": true,
+      "createdAt": "2025-02-27T07:12:32.985Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "67d1349284bf7a4b6242de0e",
+      "name": "Farm",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 3,
+      "isActive": true,
+      "createdAt": "2025-03-12T07:15:30.376Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "6708cacf1de2cdc0a7916bd4",
+      "name": "Travel",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 4,
+      "isActive": true,
+      "createdAt": "2024-10-11T06:50:55.277Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "6720742a68de09ece4ba3567",
+      "name": "Festival Vibes",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 5,
+      "isActive": true,
+      "createdAt": "2024-10-29T05:35:38.028Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "67c04416847398bb1513a8f7",
+      "name": "Pregnant",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 6,
+      "isActive": true,
+      "createdAt": "2025-02-27T10:53:10.449Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "67c02ed9847398bb1512411a",
+      "name": "Music",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 7,
+      "isActive": true,
+      "createdAt": "2025-02-27T09:22:33.754Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "679cc29bd19e6687c2cab0ab",
+      "name": "In Love",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 8,
+      "isActive": true,
+      "createdAt": "2025-01-31T12:31:23.474Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "67ea8e0945ea471a4fbbf918",
+      "name": "Ghibli",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 9,
+      "isActive": true,
+      "createdAt": "2025-03-31T12:43:53.647Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "6672c4c8785208f25cecd7af",
+      "name": "Winter",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 10,
+      "isActive": true,
+      "createdAt": "2024-06-19T11:45:12.663Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "666d19d32c5436ee322fbc6e",
+      "name": "Cosplay",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 11,
+      "isActive": true,
+      "createdAt": "2024-06-15T04:34:27.457Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "666af183b1e0eab77f2c0fcf",
+      "name": "Barbie",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 12,
+      "isActive": true,
+      "createdAt": "2024-06-13T13:17:55.730Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "67c183dd84bf7a4b620938da",
+      "name": " Gamer Mode",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 13,
+      "isActive": true,
+      "createdAt": "2025-02-28T09:37:33.366Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "666d19de2c5436ee322fbcae",
+      "name": "Futuristic",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 14,
+      "isActive": true,
+      "createdAt": "2024-06-15T04:34:38.636Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "6672bafa785208f25ceca114",
+      "name": "Neon",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 15,
+      "isActive": true,
+      "createdAt": "2024-06-19T11:03:22.685Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "6708cae21de2cdc0a7917b39",
+      "name": "Diwali Vibes",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 16,
+      "isActive": true,
+      "createdAt": "2024-10-11T06:51:14.219Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "6672be92785208f25cecb900",
+      "name": "Professional",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 17,
+      "isActive": true,
+      "createdAt": "2024-06-19T11:18:42.041Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "666af3aa2c5436ee322f30c9",
+      "name": "Role Play",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 18,
+      "isActive": true,
+      "createdAt": "2024-06-13T13:27:06.829Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "6672c0ec785208f25cecc5c9",
+      "name": "Royal",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 19,
+      "isActive": true,
+      "createdAt": "2024-06-19T11:28:44.454Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "673c12fbf1934b07c2727bfd",
+      "name": "Christmas",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 21,
+      "isActive": true,
+      "createdAt": "2024-11-19T04:24:27.306Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "676be6ac00185fa02d1a8c56",
+      "name": "Drama",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 22,
+      "isActive": true,
+      "createdAt": "2024-12-25T11:04:12.019Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "671f1772ff941abe48c3abbe",
+      "name": "Halloween",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 23,
+      "isActive": true,
+      "createdAt": "2024-10-28T04:47:46.552Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    },
+    {
+      "_id": "6798b897e78891c5389ae657",
+      "name": "Ramadan Vibes",
+      "isPremium": false,
+      "country": [
+        "647ec7637338ef85440192ad"
+      ],
+      "region": [],
+      "priority": 24,
+      "isActive": true,
+      "createdAt": "2025-01-28T10:59:35.629Z",
+      "updatedAt": "2025-11-25T06:39:20.089Z"
+    }
+  ]
+}

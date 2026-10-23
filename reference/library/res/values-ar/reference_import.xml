@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">"الجميع "</string>
+  <string name="ref_follow_us_on">تابعنا على</string>
+  <string name="ref_help_amp_feedback">المساعدة والملاحظات</string>
+  <string name="ref_no_data_found">لم يتم العثور على بيانات</string>
+  <string name="ref_no_data_found_content">عذرًا! ليس لدينا ما كنت تبحث عنه.</string>
+  <string name="ref_refresh">تحديث</string>
+  <string name="ref_scroll_more">تمرير لأسفل</string>
+  <string name="ref_search_sticker">البحث عن ملصق</string>
+  <string name="ref_text_cp_apps_from_us">تطبيقات منا</string>
+</resources>

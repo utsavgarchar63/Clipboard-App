@@ -1,0 +1,103 @@
+{
+  "key_icon": [
+    " ",
+    "key_icon_shift.png",
+    "key_icon_backspace.png",
+    "key_icon_settings",
+    " ",
+    "key_icon_enter.png",
+    "key_icon_go.png",
+    "key_icon_search.png",
+    "key_icon_send.png",
+    "key_icon_next.png",
+    "key_icon_done.png",
+    "key_icon_previous.png",
+    "key_icon_tab.png",
+    "key_icon_spacebar.png",
+    "key_icon_shifted.png",
+    "key_icon_emoji.png",
+    "key_icon_elanguage.png",
+    "key_icon_ZwnjKey.png",
+    "key_icon_ZwjKey.png"
+  ],
+  "keyboard_key_data": {
+    "coma_key_hover": "coma_key_hover.png",
+    "coma_key_normal": "coma_key_normal.png",
+    "delete_key_hover": "delete_key_hover.png",
+    "delete_key_normal": "delete_key_normal.png",
+    "dot_key_hover": "coma_key_hover.png",
+    "dot_key_normal": "coma_key_normal.png",
+    "emoji_key_hover": "emoji_key_hover.png",
+    "emoji_key_normal": "emoji_key_normal.png",
+    "enter_key_hover": "enter_key_hover.png",
+    "enter_key_normal": "enter_key_normal.png",
+    "eLanguage_key_hover": "eLanguage_key_hover.png",
+    "eLanguage_key_normal": "eLanguage_key_normal.png",
+    "hover_key": "hover_key.png",
+    "is_alphabet_key": false,
+    "is_different_key": false,
+    "is_draw_key_text": true,
+    "is_key_scale": false,
+    "is_top_icon": false,
+    "key_brightness": 255,
+    "key_font_color": "#ffffff",
+    "key_popup": "key_popup.png",
+    "key_popup_text_color": "#000000",
+    "keyboard_font_name": "default.ttf",
+    "normal_key": "normal_key.png",
+    "num_pad_function_key_bg_color": "#2EFFFFFF",
+    "num_pad_key_bg_color": "#2EFFFFFF",
+    "shift_key_hover": "shift_key_hover.png",
+    "shift_key_normal": "shift_key_normal.png",
+    "space_key_hover": "space_key_hover.png",
+    "space_key_normal": "space_key_normal.png",
+    "symbol_key_hover": "symbol_key_hover.png",
+    "symbol_key_normal": "symbol_key_normal.png",
+    "symbol_popup_bg_color": "#ffffff",
+    "symbol_popup_hover_bg": "#F7AC16",
+    "symbol_popup_hover_bg_type": "color",
+    "symbol_popup_text_color": "#000000"
+  },
+  "keyboard_top_icon": {
+    "icon_insta_font": [
+      "ic_insta_font_normal.png",
+      "ic_insta_font_hover.png"
+    ],
+    "icon_menu": [
+      "ic_menu_normal.png",
+      "ic_menu_hover.png"
+    ],
+    "icon_sticker": [
+      "ic_sticker_normal.png",
+      "ic_sticker_hover.png"
+    ],
+    "icon_theme": [
+      "ic_theme_normal.png",
+      "ic_theme_hover.png"
+    ],
+    "icon_voice": [
+      "ic_voice_normal.png",
+      "ic_voice_hover.png"
+    ],
+    "icon_down": [
+      "ic_down_normal.png",
+      "ic_down_hover.png"
+    ],
+    "icon_ai": [
+      "ic_ai_normal.png",
+      "ic_ai_hover.png"
+    ],
+    "top_icon_color": "#ffffff"
+  },
+  "keyboard_topbar_data": {
+    "convienent_topbar_bg": "convienent_topbar_bg.png",
+    "convienent_topbar_bg_type": "image",
+    "main_topbar_bg": "main_topbar_bg.png",
+    "main_topbar_bg_type": "image"
+  },
+  "keyboard_suggestion_data": {
+    "suggestion_text_color": "#000000",
+    "suggestion_hover_bg_color": "#ffffff",
+    "suggestion_divider_color": "#ffffff"
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ref_all">Kõik</string>
+  <string name="ref_follow_us_on">Jälgi meid</string>
+  <string name="ref_help_amp_feedback">Abi &amp; Tagasiside</string>
+  <string name="ref_no_data_found">Andmeid ei leitud</string>
+  <string name="ref_no_data_found_content">"Ups! Meil ei ole seda, mida otsisite
+"</string>
+  <string name="ref_refresh">Värskenda</string>
+  <string name="ref_scroll_more">Kerige alla</string>
+  <string name="ref_search_sticker">Otsi kleebist</string>
+  <string name="ref_text_cp_apps_from_us">Rakendused Meilt</string>
+</resources>
