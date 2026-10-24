@@ -85,6 +85,40 @@ def apply(project: Path) -> dict:
                         'before': hashlib.sha256(original.encode()).hexdigest(),
                         'after': hashlib.sha256(updated.encode()).hexdigest(),
                         'behavior': 'Render successful bundled catalog results without requiring network'})
+    # Local results arrive before Fragment.isVisible() becomes true. Retain the
+    # original isAdded/activity/lifecycle guards, but bind the already inflated
+    # Home view while it is attaching instead of losing the only cached result.
+    file, original = find('Lcom/grow/fotoaikeyboard/o0ooOO0O/o00O0OOO;', 'o00O0OOO.smali')
+    pattern = (r'    invoke-virtual \{v0\}, Landroidx/fragment/app/Fragment;->isVisible\(\)Z\n'
+               r'(?:\s*\.line \d+\n|\s*\n)*    move-result ([vp]\d+)')
+    updated, count = re.subn(pattern, r'    const/4 \1, 0x1', original)
+    if count != 1:
+        raise ValueError('Expected one Home attachment visibility gate')
+    file.write_text(updated, encoding='utf-8')
+    changes.append({'path': file.relative_to(project).as_posix(),
+                    'before': hashlib.sha256(original.encode()).hexdigest(),
+                    'after': hashlib.sha256(updated.encode()).hexdigest(),
+                    'behavior': 'Bind fast cached Home results while the view attaches; retain lifecycle guards'})
+
+    file, original = find('Lcom/grow/fotoaikeyboard/o00oooo0/o00O;', 'o00O.smali')
+    def allow_local_preview(body):
+        pattern = (r'    invoke-static \{[vp]\d+\}, '
+                   r'Lcom/grow/fotoaikeyboard/o00oooo0/o00O0O0;'
+                   r'->OooOO0O\(Landroid/content/Context;\)Z')
+        updated, count = re.subn(pattern,
+            '    invoke-static {p1}, Lcom/lumakeys/bootstrap/BootstrapProvider;'
+            '->isBundledPreview(Ljava/lang/String;)Z', body)
+        if count != 1:
+            raise ValueError('Expected one image-loader connectivity gate')
+        return updated
+    updated = method(original,
+        'eyd3OXAZgV(Landroidx/appcompat/widget/AppCompatImageView;Ljava/lang/String;I)V',
+        allow_local_preview)
+    file.write_text(updated, encoding='utf-8')
+    changes.append({'path': file.relative_to(project).as_posix(),
+                    'before': hashlib.sha256(original.encode()).hexdigest(),
+                    'after': hashlib.sha256(updated.encode()).hexdigest(),
+                    'behavior': 'Load only hashed bundled preview images through the original image pipeline'})
     receipt = {'scope': 'Home and Themes bundled catalog browsing only', 'changes': changes,
                'does_not_implement': ['Remote theme downloads', 'AI', 'Accounts', 'GIF provider', 'Billing'],
                'runtime_verified': False}

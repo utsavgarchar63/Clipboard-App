@@ -21,6 +21,12 @@ import org.json.JSONObject;
 
 /** Installs only immutable, bundled DIY defaults; saved user themes are untouched. */
 public final class BootstrapProvider extends ContentProvider {
+  /** Network is unnecessary for the explicitly bundled, hash-named previews. */
+  public static boolean isBundledPreview(String address) {
+    return address != null && address.matches(
+        "file:///android_asset/offline_previews/[a-f0-9]{64}\\.(png|jpg|jpeg|webp|gif)");
+  }
+
   @Override
   public boolean onCreate() {
     Context context = getContext();

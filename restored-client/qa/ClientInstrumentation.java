@@ -5,6 +5,9 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.InputType;
@@ -12,10 +15,12 @@ import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.lang.reflect.Field;
@@ -264,8 +269,10 @@ public final class ClientInstrumentation extends Instrumentation {
             if (navigation != null) navigation.performClick();
           });
       int[] count = {0};
+      int[] previews = {0};
       long until = SystemClock.uptimeMillis() + 12000;
-      while (count[0] <= 0 && SystemClock.uptimeMillis() < until) {
+      while ((count[0] <= 0 || (tab[0].equals("themes") && previews[0] <= 0))
+          && SystemClock.uptimeMillis() < until) {
         runOnMainSync(
             () -> {
               try {
@@ -278,6 +285,7 @@ public final class ClientInstrumentation extends Instrumentation {
                 Object adapter = recycler.getClass().getMethod("getAdapter").invoke(recycler);
                 if (adapter != null)
                   count[0] = (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+                previews[0] = loadedPreviews(recycler);
               } catch (ReflectiveOperationException error) {
                 android.util.Log.e("ClientQA", "Catalog inspection failed", error);
               }
@@ -289,10 +297,46 @@ public final class ClientInstrumentation extends Instrumentation {
       JSONObject check = new JSONObject();
       check.put("catalog", tab[0]);
       check.put("items", count[0]);
-      check.put("passed", count[0] > 0);
+      check.put("loaded_preview_images", previews[0]);
+      check.put("passed", count[0] > 0 && (!tab[0].equals("themes") || previews[0] > 0));
       checks.put(check);
       write("catalog-acceptance.json", checks.toString(2));
     }
+  }
+
+  private int loadedPreviews(View view) {
+    int count = 0;
+    if (view instanceof ImageView && view.isShown()
+        && view.getClass().getName().endsWith("ShapeableImageView")) {
+      Drawable current = ((ImageView) view).getDrawable();
+      int id = getTargetContext().getResources().getIdentifier(
+          "homescreen_features_banner_loading", "drawable", getTargetContext().getPackageName());
+      if (current != null && id != 0) {
+        Drawable placeholder = getTargetContext().getResources().getDrawable(id, null).mutate();
+        Bitmap actual = drawablePixels(current);
+        Bitmap expected = drawablePixels(placeholder);
+        if (!actual.sameAs(expected)) count++;
+        actual.recycle();
+        expected.recycle();
+      }
+    }
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int i = 0; i < group.getChildCount(); i++) count += loadedPreviews(group.getChildAt(i));
+    }
+    return count;
+  }
+
+  private Bitmap drawablePixels(Drawable drawable) {
+    Rect previous = new Rect(drawable.getBounds());
+    Bitmap bitmap = Bitmap.createBitmap(48, 48, Bitmap.Config.ARGB_8888);
+    try {
+      drawable.setBounds(0, 0, 48, 48);
+      drawable.draw(new Canvas(bitmap));
+    } finally {
+      drawable.setBounds(previous);
+    }
+    return bitmap;
   }
 
   private boolean ownImeVisible() {
