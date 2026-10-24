@@ -97,7 +97,7 @@ public final class ClientInstrumentation extends Instrumentation {
           // The recovered UI has continuously animated views. startActivitySync
           // waits for global UI idleness indefinitely; observe resumed/focused
           // activity state instead so the test has an explicit deadline.
-          runOnMainSync(() -> getTargetContext().startActivity(intent));
+          runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
           activity = await(screen[1]);
           if (screen[0].equals("diy")) {
             long until = SystemClock.uptimeMillis() + 12000;
@@ -197,7 +197,7 @@ public final class ClientInstrumentation extends Instrumentation {
       Class<?> target = Class.forName(detailClass, true, getTargetContext().getClassLoader());
       Intent intent = new Intent(getTargetContext(), target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       intent.putExtra("themeId", id);
-      runOnMainSync(() -> getTargetContext().startActivity(intent));
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
       detail = await(detailClass);
       Activity current = detail;
       long until = SystemClock.uptimeMillis() + 20000;
@@ -247,7 +247,9 @@ public final class ClientInstrumentation extends Instrumentation {
       String editorClass = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
       Class<?> editorTarget = Class.forName(editorClass, true, getTargetContext().getClassLoader());
       Intent editorIntent = new Intent(getTargetContext(), editorTarget).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      runOnMainSync(() -> getTargetContext().startActivity(editorIntent));
+      // Apply can open its own TestKeyboardActivity. Await the newly requested
+      // activity's resume, rather than retaining an earlier same-class editor.
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(editorIntent); });
       Activity editorActivity = await(editorClass);
       int fieldId = getTargetContext().getResources().getIdentifier("etTest", "id", getTargetContext().getPackageName());
       EditText editor = editorActivity.findViewById(fieldId);
@@ -285,12 +287,15 @@ public final class ClientInstrumentation extends Instrumentation {
       String name = "com.grow.diy.presentation.diy.ui.DIYActivity";
       Class<?> target = Class.forName(name, true, getTargetContext().getClassLoader());
       Intent intent = new Intent(getTargetContext(), target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      runOnMainSync(() -> getTargetContext().startActivity(intent));
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
       diy = await(name);
       int id = getTargetContext().getResources().getIdentifier("btnSave", "id", getTargetContext().getPackageName());
       View save = diy.findViewById(id);
       long until = SystemClock.uptimeMillis() + 15000;
-      while ((save == null || !save.isShown() || !save.isClickable()) && SystemClock.uptimeMillis() < until)
+      while ((save == null || !save.isShown() || !save.isClickable()
+              || diy.getClass().getField("OooooOO").getBoolean(diy)
+              || !diyAssets(diy).optBoolean("normal_key_bitmap_loaded"))
+          && SystemClock.uptimeMillis() < until)
         SystemClock.sleep(150);
       if (save == null || !save.isShown() || !save.isClickable())
         throw new AssertionError("Original DIY Save button is unavailable");
@@ -319,7 +324,7 @@ public final class ClientInstrumentation extends Instrumentation {
       String editorClass = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
       Class<?> editorTarget = Class.forName(editorClass, true, getTargetContext().getClassLoader());
       Intent editorIntent = new Intent(getTargetContext(), editorTarget).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      runOnMainSync(() -> getTargetContext().startActivity(editorIntent));
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(editorIntent); });
       Activity editorActivity = await(editorClass);
       int fieldId = getTargetContext().getResources().getIdentifier("etTest", "id", getTargetContext().getPackageName());
       EditText editor = editorActivity.findViewById(fieldId);
@@ -736,6 +741,8 @@ public final class ClientInstrumentation extends Instrumentation {
   private void setEditor(EditText editor, int type, String value) {
     runOnMainSync(
         () -> {
+          if (!editor.isAttachedToWindow() || !editor.hasWindowFocus())
+            throw new AssertionError("Test must target the attached editor in the focused activity");
           editor.setInputType(type);
           editor.setText(value);
           editor.setSelection(editor.length());
