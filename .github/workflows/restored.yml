@@ -44,6 +44,7 @@ jobs:
           cp .restored-work/client/RESTORATION.json artifacts/RESTORATION.json
           cp .restored-work/client/PREVIEW_CACHE.json artifacts/PREVIEW_CACHE.json
           cp .restored-work/client/TEMPLATE.json artifacts/TEMPLATE.json
+          cp .restored-work/client/OFFLINE_CATALOGS.json artifacts/OFFLINE_CATALOGS.json
           python3 restored-client/qa/build.py
       - name: Enable emulator acceleration
         run: |
@@ -59,7 +60,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: |
-            python3 scripts/reference_probe.py probe --apk artifacts/LumaKeyboard-restored-offline-debug.apk --package com.lumakeys.android.restored --output restored-runtime
+            python3 scripts/reference_probe.py probe --apk artifacts/LumaKeyboard-restored-offline-debug.apk --package com.lumakeys.android.restored --output restored-runtime --steps 12
             adb -s emulator-5554 install -r .tools/client-qa-build/client-qa.apk
             python3 restored-client/qa/run.py
             python3 restored-client/qa/validate.py
@@ -73,6 +74,7 @@ jobs:
             artifacts/RESTORATION.json
             artifacts/PREVIEW_CACHE.json
             artifacts/TEMPLATE.json
+            artifacts/OFFLINE_CATALOGS.json
             artifacts/restored-runtime/
             artifacts/restored-client-qa/
             artifacts/restored-instrumentation.txt

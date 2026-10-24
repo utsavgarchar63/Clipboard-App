@@ -14,9 +14,13 @@ key_report=folder/'keyboard-acceptance.json'
 key_checks=json.loads(key_report.read_text(encoding='utf-8')) if key_report.exists() else []
 if len(key_checks)!=9:failed.append('incomplete source keyboard acceptance checks')
 failed.extend(item['check'] for item in key_checks if not item.get('passed'))
+catalog_report=folder/'catalog-acceptance.json'
+catalogs=json.loads(catalog_report.read_text(encoding='utf-8')) if catalog_report.exists() else []
+if len(catalogs)!=2:failed.append('incomplete offline catalog checks')
+failed.extend(item['catalog']+' catalog empty' for item in catalogs if not item.get('passed'))
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'failed':failed,'scope':'Eight screen openings, own IME visibility and nine source-key touch checks; not full functionality or zero-bug certification'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'failed':failed,'scope':'Eight screen openings, two populated catalogs, applied template, own IME visibility and nine source-key touch checks; not full functionality or zero-bug certification'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)

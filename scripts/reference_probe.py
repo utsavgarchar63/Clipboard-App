@@ -20,6 +20,7 @@ parser.add_argument('--serial',default='emulator-5554')
 parser.add_argument('--package',default='com.foto.ai.keyboard')
 parser.add_argument('--apk',type=Path)
 parser.add_argument('--output',default='reference-runtime')
+parser.add_argument('--steps',type=int,default=36)
 args=parser.parse_args()
 TARGET=ROOT/'.tools/reference-source'
 if args.mode=='prepare':
@@ -78,11 +79,12 @@ events=[{'action':'launch','result':launch.stdout.decode(errors='replace'),'emul
 time.sleep(35)
 visited=set()
 ime_setup_done=False
-for step in range(36):
+if not 1 <= args.steps <= 60:raise SystemExit('Observation steps must be between 1 and 60.')
+for step in range(args.steps):
     nodes=capture(step)
     labels=[n.get('text') or n.get('content-desc') for n in nodes if n.get('text') or n.get('content-desc')]
     events.append({'step':step,'visible_labels':labels})
-    choices=['continue','next','get started','start','skip','done','english (english)','not now']
+    choices=['leave','continue','next','get started','start','skip','done','english (english)','not now']
     candidate=None
     for name in ['conNext','ivNext']:
         candidate=next((n for n in nodes if n.get('resource-id')==args.package+':id/'+name and n.get('enabled')=='true'),None)

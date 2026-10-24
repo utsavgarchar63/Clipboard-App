@@ -109,6 +109,7 @@ public final class ClientInstrumentation extends Instrumentation {
           }
           SystemClock.sleep(1800);
           capture(screen[0]);
+          if (screen[0].equals("home")) inspectCatalogs(activity);
           if (screen[0].equals("keyboard")) {
             String imePackage = "";
             for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
@@ -183,6 +184,54 @@ public final class ClientInstrumentation extends Instrumentation {
       }
     }
     return state;
+  }
+
+  private void inspectCatalogs(Activity activity) throws Exception {
+    JSONArray checks = new JSONArray();
+    String[][] tabs = {
+      {"home", "navigation_home", "recycler_view"},
+      {"themes", "navigation_themes", "rvThemes"}
+    };
+    for (String[] tab : tabs) {
+      runOnMainSync(
+          () -> {
+            int id =
+                getTargetContext()
+                    .getResources()
+                    .getIdentifier(tab[1], "id", getTargetContext().getPackageName());
+            View navigation = activity.findViewById(id);
+            if (navigation != null) navigation.performClick();
+          });
+      int[] count = {0};
+      long until = SystemClock.uptimeMillis() + 12000;
+      while (count[0] <= 0 && SystemClock.uptimeMillis() < until) {
+        runOnMainSync(
+            () -> {
+              try {
+                int id =
+                    getTargetContext()
+                        .getResources()
+                        .getIdentifier(tab[2], "id", getTargetContext().getPackageName());
+                View recycler = activity.findViewById(id);
+                if (recycler == null || !recycler.isShown()) return;
+                Object adapter = recycler.getClass().getMethod("getAdapter").invoke(recycler);
+                if (adapter != null)
+                  count[0] = (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+              } catch (ReflectiveOperationException error) {
+                android.util.Log.e("ClientQA", "Catalog inspection failed", error);
+              }
+            });
+        SystemClock.sleep(150);
+      }
+      SystemClock.sleep(1000);
+      capture("catalog-" + tab[0]);
+      JSONObject check = new JSONObject();
+      check.put("catalog", tab[0]);
+      check.put("items", count[0]);
+      check.put("passed", count[0] > 0);
+      checks.put(check);
+      write("catalog-acceptance.json", checks.toString(2));
+    }
   }
 
   private boolean ownImeVisible() {
