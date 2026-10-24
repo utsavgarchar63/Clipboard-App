@@ -739,10 +739,11 @@ public final class ClientInstrumentation extends Instrumentation {
   }
 
   private void setEditor(EditText editor, int type, String value) {
+    boolean[] focused = new boolean[1];
+    runOnMainSync(() -> focused[0] = editor.isAttachedToWindow() && editor.hasWindowFocus());
+    if (!focused[0]) throw new AssertionError("Test must target the attached editor in the focused activity");
     runOnMainSync(
         () -> {
-          if (!editor.isAttachedToWindow() || !editor.hasWindowFocus())
-            throw new AssertionError("Test must target the attached editor in the focused activity");
           editor.setInputType(type);
           editor.setText(value);
           editor.setSelection(editor.length());
