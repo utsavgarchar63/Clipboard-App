@@ -514,7 +514,8 @@ public final class ClientInstrumentation extends Instrumentation {
   }
 
   private int visibleCatalogItems(View view) {
-    if (!view.isShown()) return 0;
+    Rect visible = new Rect();
+    if (!view.isShown() || !view.getGlobalVisibleRect(visible) || visible.isEmpty()) return 0;
     int count = 0;
     // ViewPager2's internal adapter is not content. Only recovered resource-ID
     // RecyclerViews qualify, preventing an empty tab from passing on page count.
