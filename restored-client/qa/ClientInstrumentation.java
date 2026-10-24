@@ -481,15 +481,19 @@ public final class ClientInstrumentation extends Instrumentation {
     JSONArray result = new JSONArray();
     int pagerId = getTargetContext().getResources().getIdentifier("viewPager2", "id", getTargetContext().getPackageName());
     View pager = activity.findViewById(pagerId);
+    Method select = pager.getClass().getMethod("setCurrentItem", int.class);
     Object adapter = pager.getClass().getMethod("getAdapter").invoke(pager);
     int count = (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
     for (int index = 0; index < count; index++) {
       int selected = index;
+      Throwable[] problem = new Throwable[1];
       runOnMainSync(() -> {
         try {
-          pager.getClass().getMethod("setCurrentItem", int.class, boolean.class).invoke(pager, selected, false);
-        } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+          select.invoke(pager, selected);
+        } catch (ReflectiveOperationException error) { problem[0] = error; }
       });
+      if (problem[0] != null) throw new Exception("Could not select DIY tab " + index, problem[0]);
+      SystemClock.sleep(800);
       int[] items = {0};
       long until = SystemClock.uptimeMillis() + 12000;
       while (items[0] <= 0 && SystemClock.uptimeMillis() < until) {
@@ -505,10 +509,12 @@ public final class ClientInstrumentation extends Instrumentation {
       result.put(tab);
       write("diy-tabs.json", result.toString(2));
     }
+    Throwable[] problem = new Throwable[1];
     runOnMainSync(() -> {
-      try { pager.getClass().getMethod("setCurrentItem", int.class, boolean.class).invoke(pager, 0, false); }
-      catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+      try { select.invoke(pager, 0); }
+      catch (ReflectiveOperationException error) { problem[0] = error; }
     });
+    if (problem[0] != null) throw new Exception("Could not restore DIY background tab", problem[0]);
     SystemClock.sleep(600);
     return result;
   }
@@ -668,7 +674,12 @@ public final class ClientInstrumentation extends Instrumentation {
 
   private void expect(EditText editor, String expected) {
     String[] actual = new String[1];
-    runOnMainSync(() -> actual[0] = editor.getText().toString());
+    long until = SystemClock.uptimeMillis() + 2500;
+    do {
+      runOnMainSync(() -> actual[0] = editor.getText().toString());
+      if (expected.equals(actual[0])) return;
+      SystemClock.sleep(50);
+    } while (SystemClock.uptimeMillis() < until);
     if (!expected.equals(actual[0]))
       throw new AssertionError("Expected " + expected + "; received " + actual[0]);
   }
