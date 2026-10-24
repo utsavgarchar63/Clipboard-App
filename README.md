@@ -1,8 +1,41 @@
-# Luma Keys
+# Luma Keyboard
 
-Android app source for the `Clipboard-App` repository.
+Android app work for the `Clipboard-App` repository. The current target is the
+authorized reference client's UI and features, plus a complete bundled keyboard
+template. The earlier independently written Gradle app below is a development
+control; it is not the reference-parity implementation.
 
-An original, native Android keyboard with a companion theme studio. This first edition implements the offline foundation of the FotoAI-inspired product plan without using its decompiled code, branding, assets, credentials, or backend.
+## Active recovered client
+
+Use [`restored-client/`](restored-client/README.md). Its reproducible build recipe
+uses the supplied 2.5.5 smali, XML, artwork, layouts, dictionaries, and feature
+routing under the separate package `com.lumakeys.android.restored`. It preserves
+the local reference workspace. The encrypted Actions fixture is authenticated
+before decoding; original SDK configuration is not committed as plaintext.
+
+The reconstruction now includes **Luma Classic**, a complete 82-file template
+using the real engine's archive format. It retains the reference default
+appearance, supplies portrait and landscape key assets, and corrects three
+asset mappings. Home and Themes use the recovered bundled catalog loaders in
+the offline candidate. That does not implement remote downloads or providers.
+
+The manual **Rebuild recovered client** workflow produces the installable
+research APK, template/caching receipts, and device evidence. Checks cover
+eight screen openings, Home/Themes populated adapters and real theme thumbnails, selected template files,
+the visible input method and nine actual key-touch cases. Only completed checks
+count as passing; see [`reference/PARITY.md`](reference/PARITY.md) for remaining
+feature acceptance work. A successful build alone is not full functionality.
+
+This candidate has network access disabled and only the supplied ARMv7 native
+libraries. AI, GIF services, accounts, billing, remote catalog operations and
+Play publishing still require owned integrations and release verification.
+Listing copy and graphics in [`store/`](store/ASO_RESEARCH.md) remain drafts.
+
+## Earlier native development control
+
+The root `app` module is an independently written native keyboard and companion
+theme studio. It implements the offline foundation described below. Running
+that module in Android Studio opens the earlier design.
 
 ## Implemented
 

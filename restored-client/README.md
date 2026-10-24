@@ -5,10 +5,64 @@ The root Gradle app is the earlier independently written MVP. It does **not** me
 This directory restores the supplied client's actual smali, XML geometry, artwork, keyboards, dictionaries, and feature routing. The input is the local `reverse_engineering/` workspace, not guessed replacement screens. The generated project stays in `.restored-work/` because it contains original SDK configuration and executable dependencies. The public repository records the reproducible recipe and input provenance; the encrypted fixture is only for isolated Actions observations.
 
 ```powershell
-python restored-client/prepare.py --reference-root ../reverse_engineering
-java -Xmx1536m -jar ../reverse_engineering/tools/apktool_3.0.3.jar b .restored-work/client -o artifacts/LumaKeyboard-restored-unsigned.apk
+python restored-client/prepare.py --reference-root ../reverse_engineering --output .restored-work/client-review
+python restored-client/cache_previews.py --project .restored-work/client-review
+# Use the same framework directory when decoding and rebuilding the supplied splits.
+java -Xmx2048m -jar ../reverse_engineering/tools/apktool_3.0.3.jar b .restored-work/client-review -p .tools/framework -j 2 -o .tools/restored-unsigned.apk
+python restored-client/bootstrap/build.py --apk .tools/restored-unsigned.apk
 ```
 
+The resulting unsigned APK still needs `zipalign` and signing. The manual
+`Rebuild recovered client` workflow contains the complete pinned build, alignment,
+signature and device-check sequence. It uses separate build/device runners so
+decoded files do not consume emulator storage. Local `bootstrap/build.py` requires
+`JAVA_HOME` and `ANDROID_HOME`; `sign_preview.py` uses the ignored persistent key.
+Choose a new generated-source directory on each preparation run.
+
 The initial research application ID is `com.lumakeys.android.restored`, so it can be installed beside the reference and the MVP. The recipe changes the package, authorities, launcher branding, and icon, merges the supplied density/native splits, and disables network access for the reconstructed research candidate. It leaves the reference workspace untouched and refuses to overwrite a generated project.
+
+The default archive is generated as **Luma Classic** using `build_template.py`
+and `templates/luma-classic.json`. All 82 original template components remain;
+period-key, convenient-toolbar and settings-icon mappings are corrected. The
+archive remains identified as `Default` to match the source bootstrap contract.
+`TEMPLATE.json` records its hash. Format validation is separate from the device
+check that confirms the selected model and extracted portrait/landscape keys.
+
+`offline_catalogs.py` changes the Home/Themes fragments and render observers to execute
+their existing bundled JSON loaders without a network prerequisite. It suppresses
+the corresponding remote refresh calls. It does not change global connectivity,
+purchase status, authentication, or provider responses. `OFFLINE_CATALOGS.json`
+records exact before/after hashes. `cache_previews.py` caches public catalog
+artwork for these screens; cached previews are not downloaded theme packages.
+The shared image loader accepts only hash-named files inside the bundled
+`offline_previews` asset directory. Fast local Home results can bind the inflated
+view before it becomes visible, with the source's lifecycle guards retained.
+
+Device inspection is a separate, same-signature APK. It has a six-minute deadline
+and preserves partial results, activity state and crash logs on failure. The
+production client has no exported test activity or instrumentation hooks.
+
+The private `BootstrapProvider` installs the three verified default DIY packs
+before screens load. Its 244 files are recovered from the supplied archives, with
+checksums; saved user themes are outside its destination. See `bootstrap/README.md`.
+
+Offline HTTP requests fail before DNS/network IO through the normal
+`UnknownHostException` path. This prevents a missing-permission dispatcher crash
+without granting access to inherited service accounts. It returns no simulated
+successes. `OFFLINE_TRANSPORT.json` records the single library method changed.
+
+The app label remains a string resource because the recovered keyboard resolves
+its resource package from `ApplicationInfo.labelRes`. A literal label caused a
+reproducible input-method startup crash. `qa/verify_apk.py` checks this requirement
+in the compiled APK. [`KEYBOARD_ACCEPTANCE.md`](../reference/KEYBOARD_ACCEPTANCE.md) records the reference
+platform contract used for decomposed accents.
+
+The complete generated local source for this review is
+`.restored-work/client-3d4b760/`. It includes the later Home/preview fixes and
+their receipts, all supplied smali/resources, the 244 default DIY files, and 499
+cached previews. Bootstrap Java source remains here and is compiled separately
+into `classes5.dex`; the generated folder alone is not an Android Studio Gradle
+project. Its name records the original preparation baseline, not the final code
+revision. Use the recipe above for a new clean reconstruction.
 
 This is an offline candidate. The recovered package does not contain server implementation or provider accounts, and its supplied native libraries are only ARMv7. It must not be uploaded as a completed Play release. Exact runtime parity, startup after disabling SDK network access, native feature behavior, and all lifecycle paths require testing. Decompilation is not equivalent to the original Android Studio source project.

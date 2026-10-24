@@ -24,7 +24,7 @@ Use `listing/en-US/` as the editable draft. Title/short/full description lengths
 
 The generated icon is an ivory keyboard and photo card on dark navy, with a yellow accent key. The feature graphic repeats the same visual mark and the headline “Luma Keyboard — Make every tap yours.” Export the icon at 512×512 and the feature graphic at 1024×500, following [icon specifications](https://developer.android.com/distribute/google-play/resources/icon-design-specifications) and [preview asset requirements](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en).
 
-Phone screenshot order: actual keyboard, theme browser, photo/DIY editor, fonts, emoji/creative tools, saved customization. Use 1080×1920 RGB PNG exports. Keep the actual UI prominent and the headline below 20% of the canvas. Original-app captures are research evidence and must not be uploaded as screenshots of a replacement that has not passed parity testing.
+The current draft screenshot order is actual keyboard, theme browser, DIY editor, typing preferences, languages and Home. Export only successful replacement-client captures through `export_screenshots.py`, with the source APK/run and image hashes recorded. These exports preserve the real UI without invented screens or added feature claims. Use 1080×1920 RGB PNG exports. Later fonts, emoji and saved-theme screenshots require separate functional acceptance. Original-app captures are research evidence and must not be uploaded as screenshots of a replacement.
 
 ## Measurement plan
 

@@ -39,6 +39,9 @@
     "billing_products_configured",
     "full_ui_parity_verified",
     "all_features_verified",
+    "native_64bit_verified",
+    "native_16kb_verified",
+    "physical_device_verified",
     "at least two verified replacement-app screenshots"
   ],
   "note": "Asset format validation is separate from app functionality, native ABI, signing, policy, and Play account verification."

@@ -11,6 +11,10 @@
   "billing_products_configured": false,
   "full_ui_parity_verified": false,
   "all_features_verified": false,
+  "native_64bit_verified": false,
+  "native_16kb_verified": false,
+  "physical_device_verified": false,
+  "upload_key_created_locally": true,
   "zero_bug_guarantee": false,
   "uploaded_to_play": false
 }

@@ -1,0 +1,66 @@
+"""Normalize real replacement-app captures for a draft Play listing.
+
+No generated UI, reference-app captures, cropping, or visual retouching. Each
+export retains a provenance link to the exact APK and successful core QA run.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+from PIL import Image, ImageCms
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--evidence', type=Path, required=True)
+parser.add_argument('--apk', type=Path, required=True)
+parser.add_argument('--run-url', required=True)
+args = parser.parse_args()
+folder = args.evidence.resolve()
+if not args.run_url.startswith('https://github.com/utsavgarchar63/Clipboard-App/actions/runs/'):
+    raise SystemExit('Expected a repository Actions evidence URL')
+screens = json.loads((folder / 'screens.json').read_text(encoding='utf-8'))
+if len(screens) != 8 or any(not screen.get('opened') for screen in screens):
+    raise SystemExit('Eight client screen openings must pass before listing export')
+keyboard = next(screen for screen in screens if screen['screen'] == 'keyboard')
+diy = next(screen for screen in screens if screen['screen'] == 'diy')
+if not diy.get('diy_assets', {}).get('normal_key_bitmap_loaded') or not diy.get('diy_assets', {}).get('bundled_diy_complete'):
+    raise SystemExit('DIY key artwork must be loaded before its listing screenshot is exported')
+if not keyboard.get('own_keyboard_visible') or not keyboard.get('template', {}).get('selected_model_found'):
+    raise SystemExit('Applied template and actual input-method window must be verified')
+keys = json.loads((folder / 'keyboard-acceptance.json').read_text(encoding='utf-8'))
+catalogs = json.loads((folder / 'catalog-acceptance.json').read_text(encoding='utf-8'))
+if len(keys) != 9 or len(catalogs) != 2 or any(not item.get('passed') for item in keys + catalogs):
+    raise SystemExit('Keyboard and catalog acceptance checks must pass before listing export')
+if not any(item['catalog'] == 'themes' and item.get('loaded_preview_images', 0) > 0 for item in catalogs):
+    raise SystemExit('Actual theme thumbnails must be loaded before listing export')
+out = ROOT / 'store/screenshots/phone'
+out.mkdir(parents=True, exist_ok=True)
+profile = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+exports = []
+for source_name, target_name in [
+    ('keyboard.png', '01-keyboard.png'),
+    ('catalog-themes.png', '02-themes.png'),
+    ('diy.png', '03-customization.png'),
+    ('typing.png', '04-typing-settings.png'),
+    ('languages.png', '05-languages.png'),
+    ('catalog-home.png', '06-home.png'),
+]:
+    source = folder / source_name
+    target = out / target_name
+    with Image.open(source) as screenshot:
+        if screenshot.size != (1080, 1920):
+            raise ValueError('Unexpected device capture dimensions: ' + source_name)
+        if 'A' in screenshot.getbands() and screenshot.getchannel('A').getextrema() != (255, 255):
+            raise ValueError('Transparent screenshot must be inspected: ' + source_name)
+        screenshot.convert('RGB').save(target, icc_profile=profile, optimize=True)
+    exports.append({'file': target.relative_to(ROOT).as_posix(),
+                    'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+                    'source_capture': source_name,
+                    'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                    'processing': 'RGB/sRGB PNG normalization only; UI pixels preserved'})
+receipt = {'application_id': 'com.lumakeys.android.restored', 'evidence_run': args.run_url,
+           'apk_sha256': hashlib.sha256(args.apk.read_bytes()).hexdigest(),
+           'exports': exports, 'release_ready': False,
+           'scope': 'Real client captures after core QA; not complete feature/parity or Play acceptance'}
+(ROOT / 'store/screenshots/provenance.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
+print(json.dumps(receipt, indent=2))

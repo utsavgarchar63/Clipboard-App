@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import zipfile
@@ -19,13 +20,15 @@ parser.add_argument('--apk',type=Path,required=True)
 parser.add_argument('--aapt2',type=Path,required=True)
 parser.add_argument('--bundletool',type=Path,required=True)
 parser.add_argument('--output',type=Path,default=ROOT/'artifacts/LumaKeyboard-restored-DRAFT.aab')
+parser.add_argument('--work-root',type=Path,default=Path(tempfile.gettempdir())/'luma-bundle-work')
 args=parser.parse_args()
 apk=args.apk.resolve();aapt=args.aapt2.resolve();bundletool=args.bundletool.resolve();output=args.output.resolve()
 if output.exists():raise SystemExit('Output exists; choose a versioned output instead of replacing a prior bundle.')
 if not output.is_relative_to((ROOT/'artifacts').resolve()):raise SystemExit('Bundle output must stay under artifacts.')
 credentials=json.loads((ROOT/'.signing/credentials.json').read_text(encoding='utf-8'))
 java=Path(os.environ['JAVA_HOME'])/'bin';suffix='.exe' if os.name=='nt' else ''
-work=Path(tempfile.mkdtemp(prefix='bundle-',dir=ROOT/'.tools'))
+args.work_root.mkdir(parents=True,exist_ok=True)
+work=Path(tempfile.mkdtemp(prefix='bundle-',dir=args.work_root.resolve()))
 def run(*command,environment=None):
     result=subprocess.run(list(map(str,command)),capture_output=True,text=True,env=environment)
     if result.returncode:
@@ -46,11 +49,13 @@ with zipfile.ZipFile(proto) as source,zipfile.ZipFile(module,'w',compression=zip
         else:dest='root/'+name
         if name.startswith('lib/') and name.endswith('.so'):abis.add(name.split('/')[1])
         target.writestr(dest,source.read(item))
-run(java/('java'+suffix),'-jar',bundletool,'build-bundle','--modules='+str(module),'--output='+str(output))
+staged_bundle=work/'LumaKeyboard-DRAFT.aab'
+run(java/('java'+suffix),'-jar',bundletool,'build-bundle','--modules='+str(module),'--output='+str(staged_bundle))
 environment=dict(os.environ,LUMA_STORE_PASSWORD=credentials['store_password'],LUMA_KEY_PASSWORD=credentials['key_password'])
-run(java/('jarsigner'+suffix),'-keystore',credentials['store_file'],'-storetype','PKCS12','-storepass:env','LUMA_STORE_PASSWORD','-keypass:env','LUMA_KEY_PASSWORD','-sigalg','SHA256withRSA','-digestalg','SHA-256',output,credentials['alias'],environment=environment)
-verification=run(java/('jarsigner'+suffix),'-verify',output)
-validation=run(java/('java'+suffix),'-jar',bundletool,'validate','--bundle='+str(output))
+run(java/('jarsigner'+suffix),'-keystore',credentials['store_file'],'-storetype','PKCS12','-storepass:env','LUMA_STORE_PASSWORD','-keypass:env','LUMA_KEY_PASSWORD','-sigalg','SHA256withRSA','-digestalg','SHA-256',staged_bundle,credentials['alias'],environment=environment)
+verification=run(java/('jarsigner'+suffix),'-verify',staged_bundle)
+validation=run(java/('java'+suffix),'-jar',bundletool,'validate','--bundle='+str(staged_bundle))
+shutil.copyfile(staged_bundle,output)
 summary={'file':output.name,'bytes':output.stat().st_size,'sha256':hashlib.sha256(output.read_bytes()).hexdigest(),
  'source_apk_sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'native_abis':sorted(abis),
  'bundletool_structural_validation':'passed','jar_signature_validation':'passed' if 'jar verified' in verification else verification.strip(),

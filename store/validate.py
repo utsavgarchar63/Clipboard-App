@@ -25,7 +25,7 @@ for path in screenshots:
     with Image.open(path) as image:
         if image.size!=(1080,1920) or image.mode!='RGB':errors.append(path.name+' screenshot format')
 state=json.loads((ROOT/'store/RELEASE_STATUS.json').read_text())
-blockers=[key for key in ['play_console_access','support_email','privacy_policy_url','owned_backend_configured','ai_provider_configured','gif_provider_configured','billing_products_configured','full_ui_parity_verified','all_features_verified'] if not state.get(key)]
+blockers=[key for key in ['play_console_access','support_email','privacy_policy_url','owned_backend_configured','ai_provider_configured','gif_provider_configured','billing_products_configured','full_ui_parity_verified','all_features_verified','native_64bit_verified','native_16kb_verified','physical_device_verified'] if not state.get(key)]
 if len(screenshots)<2:blockers.append('at least two verified replacement-app screenshots')
 result={'listing_lengths':counts,'asset_checks_passed':not errors,'asset_errors':errors,'assets':assets,
         'phone_screenshots':len(screenshots),'release_ready':not errors and not blockers,'release_blockers':blockers,

@@ -8,8 +8,10 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 from build_template import build as build_template
 from offline_catalogs import apply as apply_offline_catalogs
@@ -29,11 +31,19 @@ if not out.is_relative_to((ROOT/'.restored-work').resolve()):raise SystemExit('G
 source=reference/'apktool/base'
 print('Copying recovered source into an isolated build directory...',flush=True)
 out.mkdir(parents=True)
-for entry in source.iterdir():
-    if entry.name in ['build','dist','original']:continue
-    target=out/entry.name
-    if entry.is_dir():shutil.copytree(entry,target)
-    else:shutil.copyfile(entry,target)
+if os.name=='nt':
+    # Use bounded parallel native copying for the 35,000 recovered files. This
+    # copies into the new output; it neither mirrors/deletes nor links originals.
+    copied=subprocess.run(['robocopy',str(source),str(out),'/E','/MT:16','/R:1','/W:0',
+        '/XJ','/NFL','/NDL','/NJH','/NJS','/XD',*[str(source/name) for name in ['build','dist','original']]],
+        capture_output=True,text=True,errors='replace')
+    if copied.returncode>=8:raise RuntimeError('Recovered source copy failed: '+copied.stdout[-3000:])
+else:
+    for entry in source.iterdir():
+        if entry.name in ['build','dist','original']:continue
+        target=out/entry.name
+        if entry.is_dir():shutil.copytree(entry,target)
+        else:shutil.copyfile(entry,target)
 settings=out/'apktool.yml'
 settings_text=settings.read_text(encoding='utf-8')
 if '\n- so\n' not in settings_text:

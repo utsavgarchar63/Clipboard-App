@@ -19,3 +19,8 @@ recovered loader available to retry; it does not deliberately crash startup.
 unsigned four-DEX client before alignment and signing. The final provider and
 all original client code are loaded by Android's API 26+ multidex support.
 `BOOTSTRAP.json` and `BOOTSTRAP_DEX.json` record the data and code provenance.
+
+The same owned class exposes `isBundledPreview`, a strict URI check for hash-named
+image files under `file:///android_asset/offline_previews/`. This allows the
+recovered image pipeline to load real bundled artwork while offline. It does not
+report network connectivity or authorize remote downloads.
