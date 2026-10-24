@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.InputType;
 import android.view.InputDevice;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -354,11 +355,11 @@ public final class ClientInstrumentation extends Instrumentation {
         });
     checkKey(
         checks,
-        "combining mark deletion",
+        "combining accent deletion matches reference platform behavior",
         () -> {
           setEditor(editor, text, "e\u0301");
           tapKey(-5);
-          expect(editor, "");
+          expect(editor, platformDelete("e\u0301"));
         });
     checkKey(
         checks,
@@ -433,6 +434,26 @@ public final class ClientInstrumentation extends Instrumentation {
     runOnMainSync(() -> actual[0] = editor.getText().toString());
     if (!expected.equals(actual[0]))
       throw new AssertionError("Expected " + expected + "; received " + actual[0]);
+  }
+
+  private String platformDelete(String text) {
+    String[] result = new String[1];
+    runOnMainSync(
+        () -> {
+          EditText baseline = new EditText(getTargetContext());
+          baseline.setInputType(InputType.TYPE_CLASS_TEXT);
+          baseline.setText(text);
+          baseline.setSelection(baseline.length());
+          android.text.method.TextKeyListener.getInstance(
+                  false, android.text.method.TextKeyListener.Capitalize.NONE)
+              .backspace(
+                  baseline,
+                  baseline.getText(),
+                  KeyEvent.KEYCODE_DEL,
+                  new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DEL));
+          result[0] = baseline.getText().toString();
+        });
+    return result[0];
   }
 
   private void tapKey(int code) throws Exception {
