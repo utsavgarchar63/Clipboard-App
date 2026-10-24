@@ -1,0 +1,24 @@
+{
+  "generated_project": ".restored-work/client-fixed",
+  "preparation_complete": true,
+  "recipe_payload_revision": "1e049814d4d04ee3e27ee163d4d5a4ff242118cc",
+  "source_build_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40079165807",
+  "patched_source_matches_ci_receipts": true,
+  "patched_files": [
+    "smali_classes3/com/grow/fotoaikeyboard/o0ooOO0O.9/o00OO000.smali",
+    "smali_classes3/com/grow/fotoaikeyboard/o0ooooo.17/oOo000o0.smali",
+    "smali_classes3/com/grow/fotoaikeyboard/o0ooOO0O.9/o00O0OOO.smali",
+    "smali_classes3/com/grow/fotoaikeyboard/o0ooooo.17/oO0OO00o.smali",
+    "smali/com/grow/fotoaikeyboard/o00oooo0.9/o00O.smali",
+    "smali_classes3/com/grow/fotoaikeyboard/o/SJowARcXwM.smali",
+    "smali_classes3/com/grow/fotoaikeyboard/o/DxDJysLV5r.smali",
+    "smali_classes3/com/grow/fotoaikeyboard/o/R7N8DF4OVS.smali",
+    "smali_classes3/com/grow/fotoaikeyboard/o0oOOoo.9/o0OOO0.smali",
+    "smali/com/grow/fotoaikeyboard/OooOoOO.3/o0000oo.smali",
+    "smali_classes4/okhttp3/Dns$Companion$DnsSystem.smali"
+  ],
+  "cached_previews": 568,
+  "cached_preview_bytes": 61660520,
+  "bootstrap_java": "restored-client/bootstrap/BootstrapProvider.java",
+  "build_format": "Complete Apktool smali/resources plus separately compiled bootstrap DEX; not a Gradle Android Studio project"
+}

@@ -1,0 +1,7 @@
+{
+  "class": "com.lumakeys.bootstrap.BootstrapProvider",
+  "dex": "classes5.dex",
+  "sha256": "07639e6fca37641eb0c5d0d0961dac3714b392b8c8f72965a8925847108d76d4",
+  "scope": "Prepare verified immutable default DIY files; no network, account, or purchase changes",
+  "scope_note": "The CI receipt retained an outdated scope label. The verified DEX also supplies named bundled catalog/detail operations and public asset DNS/image helpers. This note does not change the recorded DEX hash."
+}

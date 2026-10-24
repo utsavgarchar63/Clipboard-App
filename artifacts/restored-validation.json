@@ -1,0 +1,22 @@
+{
+  "application_id": "com.lumakeys.android.restored",
+  "evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40086865185",
+  "device_checks_passed": true,
+  "client_crashes_observed": 0,
+  "tested_apk_sha256": "6b75138813eb79c0b53eb9a9eb3eb6e3ef6e1d9a024f9be8466e9ccbcaa29fad",
+  "delivered_apk_sha256": "e3030101965afec07485cffb7427be00f57f26bc3f546b28568edb7eddf4bb08",
+  "tested_and_delivered_application_payload_hashes_identical": true,
+  "delivery_signature_verified": true,
+  "delivery_zipalign_16kb_check_passed": true,
+  "draft_bundle_validation": "artifacts/bundle-summary.json",
+  "test_details": "artifacts/fixed-client-evidence/summary.json",
+  "release_ready": false,
+  "full_feature_parity_verified": false,
+  "zero_bug_guarantee": false,
+  "remaining": [
+    "Owned AI/GIF/auth/billing integrations",
+    "Physical ARM64 and 16 KB runtime",
+    "Full language/editor/lifecycle/UI acceptance",
+    "Play Console and release setup"
+  ]
+}

@@ -1,4 +1,4 @@
-"""Sign a reviewed offline APK with the persistent local key, without exposing passwords."""
+"""Sign a reviewed client APK with the persistent local key, without exposing passwords."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -7,6 +7,7 @@ import os
 import subprocess
 import re
 import zipfile
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
@@ -18,8 +19,10 @@ source = args.apk.resolve()
 target = args.output.resolve()
 if target.exists():
     raise SystemExit('Preview output exists; choose a versioned filename to retain prior builds')
-if not target.is_relative_to((ROOT / 'artifacts').resolve()):
-    raise SystemExit('Delivery APK must stay under artifacts')
+delivery = (Path(tempfile.gettempdir()) / 'luma-delivery-artifacts').resolve()
+if not any(target.is_relative_to(folder) for folder in [(ROOT / 'artifacts').resolve(), delivery]):
+    raise SystemExit('Delivery APK must stay under artifacts or the isolated luma-delivery-artifacts temp directory')
+target.parent.mkdir(parents=True, exist_ok=True)
 credentials = json.loads((ROOT / '.signing/credentials.json').read_text(encoding='utf-8'))
 sdk = Path(os.environ['ANDROID_HOME'])
 signer = sdk / 'build-tools/35.0.0' / ('apksigner.bat' if os.name == 'nt' else 'apksigner')
@@ -53,6 +56,6 @@ receipt = {'file': target.name, 'bytes': target.stat().st_size,
            'signing': 'Persistent local upload key; passwords retained only in ignored local storage',
            'signature_verified': True, 'all_application_payload_hashes_unchanged': True,
            'release_ready': False,
-           'scope': 'Offline development preview; online providers, ARM64 runtime and full parity remain unverified'}
+           'scope': 'Bundled catalogs and public asset downloads; owned providers, physical ARM64/16 KB runtime and full parity remain unverified'}
 (target.with_suffix('.json')).write_text(json.dumps(receipt, indent=2), encoding='utf-8')
 print(json.dumps(receipt, indent=2))

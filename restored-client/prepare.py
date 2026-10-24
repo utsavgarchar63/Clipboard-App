@@ -1,8 +1,8 @@
-"""Prepare a source-faithful offline client from the user's authorized decoded app.
+"""Prepare a source-faithful client from the user's authorized decoded app.
 
 Generated smali, original SDK configuration and binaries stay outside Git. The recipe,
-input hashes and modifications are reviewable. This is an offline research build,
-not a claim to have recovered a backend or 64-bit native sources.
+input hashes and modifications are reviewable. Bundled catalogs and the public
+asset host are available; backend implementation and native source are not recovered.
 """
 from pathlib import Path
 import argparse
@@ -153,4 +153,4 @@ receipt={'application_id':args.application_id,'network_permission':True,
  'release_ready':False,'missing':['Owned backend and provider configuration','ARM64 / 16 KB runtime acceptance','Play Console account and release verification']}
 (out/'RESTORATION.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
 print('Prepared:',out,flush=True)
-print('Build with the pinned Apktool 3.0.3. Offline research candidate; not a Play release.',flush=True)
+print('Build with the pinned Apktool 3.0.3. Public asset downloads enabled; not a Play release.',flush=True)

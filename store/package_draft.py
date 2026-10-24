@@ -1,0 +1,31 @@
+"""Package reviewed listing files; never include app configuration or private keys."""
+from pathlib import Path
+import hashlib
+import json
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+store = ROOT / 'store'
+validation = json.loads((store / 'validation.json').read_text(encoding='utf-8'))
+provenance = json.loads((store / 'screenshots/provenance.json').read_text(encoding='utf-8'))
+if not validation['asset_checks_passed'] or validation['phone_screenshots'] != 8:
+    raise SystemExit('Validate all eight reviewed screenshots and artwork before packaging')
+files = [store / name for name in ['STORE_KIT.md', 'ASO_RESEARCH.md', 'RELEASE_STATUS.json',
+                                  'validation.json', 'screenshots/provenance.json']]
+files += [store / 'listing/en-US' / (name + '.txt')
+          for name in ['title', 'short-description', 'full-description']]
+for item in validation['assets'] + provenance['exports']:
+    path = (ROOT / item['file']).resolve()
+    if not path.is_relative_to(store.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']:
+        raise ValueError('Reviewed asset changed: ' + item['file'])
+    files.append(path)
+target = ROOT / 'artifacts/LumaKeyboard-store-DRAFT.zip'
+with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+    for path in files:
+        archive.write(path, path.relative_to(store).as_posix())
+report = {'file': target.name, 'bytes': target.stat().st_size,
+          'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+          'files': len(files), 'screenshots': 8, 'release_ready': False,
+          'scope': 'Listing draft only; APK, AAB, credentials and private keys excluded'}
+(ROOT / 'artifacts/store-kit-summary.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+print(json.dumps(report, indent=2))

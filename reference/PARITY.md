@@ -36,9 +36,24 @@ The reference declares 87 activities, 22 services, 23 receivers and nine provide
 | UI parity | Actual XML/artwork/font resources available | Does not match reference | Side-by-side runtime comparison is required; no invented replacement screens |
 | Release stability | Original SDK/native/permission inventory | Nine unit tests and a ten-check device runner | Lifecycle, backgrounding, low memory, landscape, 64-bit, accessibility and physical devices remain required |
 
+## Completed regression evidence — 24 October 2026
+
+[Device run 40086865185](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40086865185)
+passes all named core checks: eight screen openings, Home/Themes populated
+catalogs and real artwork, four visible DIY tabs, original default DIY assets,
+Luma Classic selection, nine source-key touch cases, actual theme
+download/extract/Apply/typing, and original DIY Save followed by saved-theme
+typing/deletion. Its client crash log is empty. The theme and saved-theme tests
+read the newly resumed editor after the original Apply flow's own navigation.
+
+This closes the reported empty DIY/catalog and theme download/Apply regression
+within that tested scope. The matrix above continues to list broader acceptance
+work; it is not a claim that every recovered screen, item, language or integration
+has been exhaustively tested.
+
 ## Build and service status
 
-`restored-client/prepare.py` reconstructs the actual recovered client under a new application ID. It preserves smali and resource IDs, merges supplied splits, changes launcher branding and disables network access for isolated research. This avoids shipping inherited production service access as a new application's integration. It is an offline candidate, not a completed replacement backend.
+`restored-client/prepare.py` reconstructs the actual recovered client under a new application ID. It preserves smali and resource IDs, merges supplied splits and changes launcher branding. Bundled Home/Themes/DIY catalogs execute locally. HTTPS assets on the exact public `s3.growsolutions.tech` host are permitted for the retained package download/extraction/apply flow; other inherited service hosts are blocked. This does not supply a replacement backend.
 
 The user's Play account, backend project and provider credentials are not available. A new persistent local upload key has been generated, but it cannot substitute for Play enrollment, AI/GIF accounts, purchase products or server deployment. Matching ARM64 counterparts were recovered from the same signed 2.5.5 variant after validating byte-identical DEX code. Their hashes and static 16 KB ELF checks are recorded in `restored-client/native/provenance.json`; ARM64/16 KB runtime acceptance remains pending.
 

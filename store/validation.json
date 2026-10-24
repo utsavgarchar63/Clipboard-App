@@ -27,7 +27,7 @@
       "sha256": "3e2945b79283c354243606405fd61e781181e835f610634691ad3a524d99d4d3"
     }
   ],
-  "phone_screenshots": 0,
+  "phone_screenshots": 8,
   "release_ready": false,
   "release_blockers": [
     "play_console_access",
@@ -41,8 +41,7 @@
     "all_features_verified",
     "native_64bit_verified",
     "native_16kb_verified",
-    "physical_device_verified",
-    "at least two verified replacement-app screenshots"
+    "physical_device_verified"
   ],
   "note": "Asset format validation is separate from app functionality, native ABI, signing, policy, and Play account verification."
 }

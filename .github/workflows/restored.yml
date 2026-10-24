@@ -34,7 +34,7 @@ jobs:
           java -Xmx512m -jar .tools/apktool.jar d .tools/reference-source/config.armeabi_v7a.apk -o .tools/restoration-reference/apktool/config.armeabi_v7a -p .tools/framework -j 2
           python3 restored-client/prepare.py --reference-root .tools/restoration-reference
           python3 restored-client/cache_previews.py --project .restored-work/client
-      - name: Build and sign offline research APK
+      - name: Build and sign recovered client APK
         run: |
           mkdir -p artifacts
           java -Xmx2048m -jar .tools/apktool.jar b .restored-work/client -p .tools/framework -j 2 -o .tools/restored-unsigned.apk

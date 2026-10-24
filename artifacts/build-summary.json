@@ -23,5 +23,7 @@
   ],
   "lint_errors": 0,
   "lint_warnings": 0,
-  "runtime_validation": "Pending GitHub Actions Android 15 device checks; local emulator blocked by startup/disk capacity"
+  "runtime_validation": "Separate Android 15 CI run 39932816542 passed ten device checks",
+  "scope": "Earlier independent MVP com.lumakeys.android; not the recovered client",
+  "runtime_evidence": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/39932816542"
 }

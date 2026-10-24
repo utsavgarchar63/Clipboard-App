@@ -16,21 +16,30 @@ before decoding; original SDK configuration is not committed as plaintext.
 The reconstruction now includes **Luma Classic**, a complete 82-file template
 using the real engine's archive format. It retains the reference default
 appearance, supplies portrait and landscape key assets, and corrects three
-asset mappings. Home and Themes use the recovered bundled catalog loaders in
-the offline candidate. That does not implement remote downloads or providers.
+asset mappings. Home, Themes and DIY use the recovered bundled catalog loaders.
+Theme details resolve the selected bundled record. Public theme and DIY packages
+download from the original asset host through the retained download/extraction
+pipeline; private backend services require owned replacements.
 
 The manual **Rebuild recovered client** workflow produces the installable
 research APK, template/caching receipts, and device evidence. Checks cover
-eight screen openings, Home/Themes populated adapters and real theme thumbnails, selected template files,
-the visible input method and nine actual key-touch cases. Only completed checks
+eight screen openings, Home/Themes populated adapters and real theme thumbnails,
+all four visible DIY tabs, selected template files, the visible input method,
+nine actual key-touch cases, public theme download/Apply/typing and DIY Save/typing. Only completed checks
 count as passing; see [`reference/PARITY.md`](reference/PARITY.md) for remaining
 feature acceptance work. A successful build alone is not full functionality.
 
-This candidate has network access disabled. It includes the supplied ARMv7 native
+This candidate permits HTTPS public assets from `s3.growsolutions.tech` and blocks
+other inherited OkHttp hosts. It includes the supplied ARMv7 native
 libraries and verified ARM64 counterparts from the same signed client version;
-ARM64/16 KB runtime acceptance remains pending. AI, GIF services, accounts, billing, remote catalog operations and
+Physical ARM64/16 KB runtime acceptance remains pending. AI, GIF services, accounts, billing, remote catalog updates and
 Play publishing still require owned integrations and release verification.
 Listing copy and graphics in [`store/`](store/ASO_RESEARCH.md) remain drafts.
+
+Current local delivery: `artifacts/LumaKeyboard-fixed-preview.apk`. The signed
+draft bundle is `artifacts/LumaKeyboard-fixed-DRAFT.aab`; it is not for Play upload.
+The [successful device run](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40086865185)
+and [`artifacts/VALIDATION.md`](artifacts/VALIDATION.md) describe the verified scope.
 
 ## Earlier native development control
 

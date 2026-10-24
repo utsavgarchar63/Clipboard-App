@@ -14,5 +14,7 @@ application DEX files and the embedded ad DEX are byte-identical across variants
 headers and 16 KB load-segment alignment/congruence before copying. This avoids
 relabeling ARM32 binaries or mixing libraries from another client version.
 
-All ARM64 libraries pass those static checks. An ARM64 device and 16 KB runtime
-have not yet been tested; these files alone do not certify release readiness.
+All ARM64 libraries pass those static checks. The API 30 x86_64 QA emulator runs
+the app as an ARM64 process through ARM translation, with a 4 KB page size. A
+physical ARM64 device and 16 KB runtime have not yet been tested. The draft bundle
+also requests 16 KB ZIP alignment; these checks do not certify release readiness.

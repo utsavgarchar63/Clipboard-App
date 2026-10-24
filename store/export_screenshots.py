@@ -8,14 +8,25 @@ import argparse
 import hashlib
 import json
 from PIL import Image, ImageCms
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--evidence', type=Path, required=True)
 parser.add_argument('--apk', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
+parser.add_argument('--theme-capture', type=Path,
+                    help='Optional fully loaded Themes capture from the same run\'s restored-runtime folder')
 args = parser.parse_args()
 folder = args.evidence.resolve()
+theme_capture = args.theme_capture.resolve() if args.theme_capture else None
+if theme_capture:
+    if not theme_capture.is_relative_to((folder.parent / 'restored-runtime').resolve()):
+        raise SystemExit('Alternate Themes capture must belong to this same client evidence run')
+    tree = ET.fromstring(theme_capture.with_suffix('.xml').read_bytes())
+    if not any(node.get('resource-id') == 'com.lumakeys.android.restored:id/navigation_themes'
+               and node.get('selected') == 'true' for node in tree.iter('node')):
+        raise SystemExit('Alternate capture must show the replacement client Themes tab selected')
 if not args.run_url.startswith('https://github.com/utsavgarchar63/Clipboard-App/actions/runs/'):
     raise SystemExit('Expected a repository Actions evidence URL')
 screens = json.loads((folder / 'screens.json').read_text(encoding='utf-8'))
@@ -56,6 +67,8 @@ for source_name, target_name in [
     ('saved-diy-keyboard.png', '08-saved-customization.png'),
 ]:
     source = folder / source_name
+    if source_name == 'catalog-themes.png' and theme_capture:
+        source = theme_capture
     target = out / target_name
     with Image.open(source) as screenshot:
         if screenshot.size != (1080, 1920):
@@ -65,7 +78,7 @@ for source_name, target_name in [
         screenshot.convert('RGB').save(target, icc_profile=profile, optimize=True)
     exports.append({'file': target.relative_to(ROOT).as_posix(),
                     'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
-                    'source_capture': source_name,
+                    'source_capture': source.relative_to(folder.parent).as_posix(),
                     'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                     'processing': 'RGB/sRGB PNG normalization only; UI pixels preserved'})
 receipt = {'application_id': 'com.lumakeys.android.restored', 'evidence_run': args.run_url,

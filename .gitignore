@@ -17,3 +17,6 @@ artifacts/*.aab
 artifacts/reference-runtime/
 **/__pycache__/
 artifacts/LumaClassic-template.zip
+artifacts/LumaClassic-fixed-template.zip
+artifacts/*-DRAFT.zip
+artifacts/*.apk.idsig

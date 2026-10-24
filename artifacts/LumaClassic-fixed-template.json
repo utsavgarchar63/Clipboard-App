@@ -1,0 +1,8 @@
+{
+  "file": "LumaClassic-fixed-template.zip",
+  "sha256": "a1754e3aefae17a5e5249e4fe25d762d551c22954e585774e6ed543e8adf6850",
+  "source_apk_sha256": "e3030101965afec07485cffb7427be00f57f26bc3f546b28568edb7eddf4bb08",
+  "files": 82,
+  "uncompressed_content_matches_local_reconstruction": true,
+  "scope": "Exact template from delivered APK; portrait and landscape files present, default selection verified in core QA"
+}

@@ -1,0 +1,11 @@
+{
+  "apk_sha256": "e3030101965afec07485cffb7427be00f57f26bc3f546b28568edb7eddf4bb08",
+  "application_resource_references": {
+    "label": "0x7f1400dd",
+    "icon": "0x7f080442",
+    "networkSecurityConfig": "0x7f170178"
+  },
+  "network_permission": true,
+  "network_policy": "Public S3 assets allowed; other OkHttp hosts rejected; platform TLS trust scoped by networkSecurityConfig",
+  "checks": "Nonzero label/icon resource references in compiled manifest; not runtime acceptance"
+}

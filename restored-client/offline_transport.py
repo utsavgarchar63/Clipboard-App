@@ -1,8 +1,9 @@
-"""Reject research-build HTTP requests through OkHttp's normal offline error path.
+"""Restrict client HTTP transport to the public asset host.
 
 Removing INTERNET permission alone can raise an uncaught SecurityException in
 OkHttp's dispatcher. UnknownHostException is the IOException contract already
-handled by the recovered client. No DNS lookup, connection or fake success occurs.
+handled by the recovered client. Other hosts fail before DNS/network IO. The
+allowed host uses normal DNS and system HTTPS trust; no simulated success occurs.
 """
 from pathlib import Path
 import hashlib

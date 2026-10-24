@@ -1,0 +1,65 @@
+{
+  "application_id": "com.lumakeys.android.restored",
+  "evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40086865185",
+  "apk_sha256": "6b75138813eb79c0b53eb9a9eb3eb6e3ef6e1d9a024f9be8466e9ccbcaa29fad",
+  "exports": [
+    {
+      "file": "store/screenshots/phone/01-keyboard.png",
+      "sha256": "777220f26563db7fa8d3e852ec0df11e81a8d56719c8080cbe25dc506f6e068a",
+      "source_capture": "restored-client-qa/applied-theme-keyboard.png",
+      "source_sha256": "d2011c51bcc4614c6d10fa91c35fe5f5ad6b746cf2ac521453c0cedb99b5a4c5",
+      "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
+    },
+    {
+      "file": "store/screenshots/phone/02-themes.png",
+      "sha256": "6e4549e00bb5c32e073b3c38e460cbc59268538f0427404b28d0849429d41087",
+      "source_capture": "restored-runtime/09.png",
+      "source_sha256": "e605517ccc864aa21e0bc7c0ed70a7d6e185818fc4d643a2286f3e082b273a9a",
+      "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
+    },
+    {
+      "file": "store/screenshots/phone/03-customization.png",
+      "sha256": "e8b7e14347b54da2ce35676f7fb76dd874dfa473e7612b6653fd1b19d2c2b91a",
+      "source_capture": "restored-client-qa/diy.png",
+      "source_sha256": "60a32746d550fb370662a334db7d2e149b363d6f30e56e88982fe843513ba369",
+      "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
+    },
+    {
+      "file": "store/screenshots/phone/04-typing-settings.png",
+      "sha256": "8c6f119b7e565db0fb6428257add0ace3d712e401650b6166f4bda7028080c9e",
+      "source_capture": "restored-client-qa/typing.png",
+      "source_sha256": "eb0026199ed2af36800e3e780c03fae08008feb0a4269f891908fc8804393869",
+      "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
+    },
+    {
+      "file": "store/screenshots/phone/05-languages.png",
+      "sha256": "0b01f783f53c64c4e8ee20edb19a124221b1a79bb0921847113ec7b070ee082a",
+      "source_capture": "restored-client-qa/languages.png",
+      "source_sha256": "e11b9936689f86e3b507cf825347cb395f14c2abeb6a61935ab7b67ec170fcde",
+      "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
+    },
+    {
+      "file": "store/screenshots/phone/06-home.png",
+      "sha256": "1a726731cf25e2b8c5ae2961ddbd669196136f44f1cf053a39faa396570a8563",
+      "source_capture": "restored-client-qa/catalog-home.png",
+      "source_sha256": "f79683c5b5c725012c98a8e81b61a0b320ff9a465b7dfd250319b172791d4336",
+      "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
+    },
+    {
+      "file": "store/screenshots/phone/07-luma-classic.png",
+      "sha256": "c6a89a8f675aafe0a9b8b4dceec7a2f778511d4d6c6c11de4002e337159d6f0b",
+      "source_capture": "restored-client-qa/keyboard.png",
+      "source_sha256": "fb91842fb7d316f2f3e1b6e1d79d0de13e4aeeba82b7277e3de05ba6a24f7348",
+      "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
+    },
+    {
+      "file": "store/screenshots/phone/08-saved-customization.png",
+      "sha256": "bef3ebd381f3bfb3e2d77f3a1799b9a025aed04d4c4accac010d8cd72e94956e",
+      "source_capture": "restored-client-qa/saved-diy-keyboard.png",
+      "source_sha256": "3c7435c22b1c00b020c7ca9bf7e579fdcdfe1dc2fded5f6e389782ea2ff355f3",
+      "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
+    }
+  ],
+  "release_ready": false,
+  "scope": "Real client captures after core QA; not complete feature/parity or Play acceptance"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "check": "plain email insertion",
+    "passed": true
+  },
+  {
+    "check": "delete inserted letter",
+    "passed": true
+  },
+  {
+    "check": "supplementary emoji deletion",
+    "passed": true
+  },
+  {
+    "check": "ZWJ emoji deletion",
+    "passed": true
+  },
+  {
+    "check": "combining accent deletion matches reference platform behavior",
+    "passed": true
+  },
+  {
+    "check": "selection replacement",
+    "passed": true
+  },
+  {
+    "check": "password plain insertion",
+    "passed": true
+  },
+  {
+    "check": "numeric insertion",
+    "passed": true
+  },
+  {
+    "check": "phone insertion",
+    "passed": true
+  }
+]

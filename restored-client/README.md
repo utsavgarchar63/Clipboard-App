@@ -18,8 +18,10 @@ signature and device-check sequence. It uses separate build/device runners so
 decoded files do not consume emulator storage. Local `bootstrap/build.py` requires
 `JAVA_HOME` and `ANDROID_HOME`; `sign_preview.py` uses the ignored persistent key.
 Choose a new generated-source directory on each preparation run.
+The CI artifact/APK names retain the earlier `offline` suffix for compatibility;
+the current client permits the scoped public HTTPS downloads described below.
 
-The initial research application ID is `com.lumakeys.android.restored`, so it can be installed beside the reference and the MVP. The recipe changes the package, authorities, launcher branding, and icon, merges the supplied density/native splits, and disables network access for the reconstructed research candidate. It leaves the reference workspace untouched and refuses to overwrite a generated project.
+The application ID is `com.lumakeys.android.restored`, so it can be installed beside the reference and the MVP. The recipe changes the package, authorities, launcher branding, and icon and merges the supplied density/native splits. HTTPS public assets are allowed on `s3.growsolutions.tech`; other inherited service hosts are blocked. It leaves the reference workspace untouched and refuses to overwrite a generated project.
 
 The default archive is generated as **Luma Classic** using `build_template.py`
 and `templates/luma-classic.json`. All 82 original template components remain;
@@ -34,8 +36,9 @@ the corresponding remote refresh calls. It does not change global connectivity,
 purchase status, authentication, or provider responses. `OFFLINE_CATALOGS.json`
 records exact before/after hashes. `cache_previews.py` caches public catalog
 artwork for these screens; cached previews are not downloaded theme packages.
-The shared image loader accepts only hash-named files inside the bundled
-`offline_previews` asset directory. Fast local Home results can bind the inflated
+The shared image loader accepts hash-named files inside the bundled
+`offline_previews` asset directory and HTTPS images on the exact public asset host.
+Fast local Home results can bind the inflated
 view before it becomes visible, with the source's lifecycle guards retained.
 
 Device inspection is a separate, same-signature APK. It has a six-minute deadline
@@ -46,10 +49,13 @@ The private `BootstrapProvider` installs the three verified default DIY packs
 before screens load. Its 244 files are recovered from the supplied archives, with
 checksums; saved user themes are outside its destination. See `bootstrap/README.md`.
 
-Offline HTTP requests fail before DNS/network IO through the normal
-`UnknownHostException` path. This prevents a missing-permission dispatcher crash
-without granting access to inherited service accounts. It returns no simulated
-successes. `OFFLINE_TRANSPORT.json` records the single library method changed.
+Other OkHttp hosts fail before DNS/network IO through the normal
+`UnknownHostException` path. The public asset host uses ordinary DNS and system
+TLS trust. `offline_diy.py` retains all seven original bundled loaders, suppresses
+remote refresh overwrites, bypasses the account prerequisite only for the named
+local operations, and resolves theme details from the actual bundled catalog.
+The original package download, extraction, Room registration and Apply callbacks
+remain intact. `OFFLINE_DIY.json` and `OFFLINE_TRANSPORT.json` record the patches.
 
 The app label remains a string resource because the recovered keyboard resolves
 its resource package from `ApplicationInfo.labelRes`. A literal label caused a
@@ -57,14 +63,18 @@ reproducible input-method startup crash. `qa/verify_apk.py` checks this requirem
 in the compiled APK. [`KEYBOARD_ACCEPTANCE.md`](../reference/KEYBOARD_ACCEPTANCE.md) records the reference
 platform contract used for decomposed accents.
 
-The complete generated local source for this review is
-`.restored-work/client-3d4b760/`. It includes the later Home/preview fixes and
-their receipts, all supplied smali/resources, the 244 default DIY files, and 499
-cached previews. Bootstrap Java source remains here and is compiled separately
+Fresh generated source is prepared with the command above; `RESTORATION.json`
+marks completed preparation. Earlier directories can contain older network
+policies and must not be substituted for the current recipe. The output contains
+all supplied smali/resources and 244 default DIY files; `cache_previews.py` adds
+the public preview cache. Bootstrap Java source remains here and is compiled separately
 into `classes5.dex`; the generated folder alone is not an Android Studio Gradle
-project. Its name records the original preparation baseline, not the final code
-revision. It also includes the matching ARM64 native counterparts described
+project. It also includes the matching ARM64 native counterparts described
 below. Use the recipe above for a new clean reconstruction.
+
+The current complete local reconstruction is `.restored-work/client-fixed/`.
+It contains the current DIY/detail/transport patches and all 568 verified public
+previews (61,660,520 bytes) reused from the exact CI APK, with `PREVIEW_CACHE.json`.
 
 The supplied archive contains ARMv7 libraries. The matching signed 2.5.5 ARM64
 variant has byte-identical DEX code and provides eleven counterparts, recorded
@@ -72,4 +82,8 @@ in [`native/`](native/README.md). `native_support.py` verifies their hashes,
 architecture, counterpart coverage and static 16 KB load-segment alignment.
 ARM64 and 16 KB runtime acceptance remain separate checks.
 
-This is an offline candidate. The recovered package does not contain server implementation or provider accounts. It must not be uploaded as a completed Play release. Exact runtime parity, native feature behavior, and all lifecycle paths require testing. Decompilation is not equivalent to the original Android Studio source project.
+This is a development candidate with bundled content and public asset downloads.
+The recovered package does not contain server implementation or provider accounts.
+It must not be uploaded as a completed Play release. Exact runtime parity, native
+feature behavior, and all lifecycle paths require testing. Decompilation is not
+equivalent to the original Android Studio source project.

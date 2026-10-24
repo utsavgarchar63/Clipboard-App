@@ -20,7 +20,15 @@ unsigned four-DEX client before alignment and signing. The final provider and
 all original client code are loaded by Android's API 26+ multidex support.
 `BOOTSTRAP.json` and `BOOTSTRAP_DEX.json` record the data and code provenance.
 
-The same owned class exposes `isBundledPreview`, a strict URI check for hash-named
-image files under `file:///android_asset/offline_previews/`. This allows the
-recovered image pipeline to load real bundled artwork while offline. It does not
-report network connectivity or authorize remote downloads.
+The same owned class exposes `isBundledPreview`: hash-named images under
+`file:///android_asset/offline_previews/` and HTTPS images on the exact public
+asset host `s3.growsolutions.tech` are accepted. The legacy method name is retained.
+`resolveAllowedHost` permits that host for actual theme and DIY package downloads;
+other OkHttp hosts fail with `UnknownHostException`. Android network security also
+restricts system TLS trust to that exact host and forbids cleartext traffic.
+
+`useBundledOperation` lets the seven specific DIY catalog operations and the
+theme-detail lookup run without the original account/token scheduler. The
+existing bundled loaders and callbacks are retained. `themeDetails` resolves the
+selected actual theme record from the bundled catalog; unknown IDs remain empty.
+Account, billing, reactions and premium entitlement checks are unchanged.

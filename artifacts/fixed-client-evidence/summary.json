@@ -1,0 +1,71 @@
+{
+  "screen_open_checks": 8,
+  "keyboard_checks": 9,
+  "catalog_checks": [
+    {
+      "catalog": "home",
+      "items": 11,
+      "loaded_preview_images": 17,
+      "passed": true
+    },
+    {
+      "catalog": "themes",
+      "items": 229,
+      "loaded_preview_images": 7,
+      "passed": true
+    }
+  ],
+  "diy_tabs": [
+    {
+      "index": 0,
+      "visible_catalog_items": 5,
+      "passed": true
+    },
+    {
+      "index": 1,
+      "visible_catalog_items": 8,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "visible_catalog_items": 6,
+      "passed": true
+    },
+    {
+      "index": 3,
+      "visible_catalog_items": 21,
+      "passed": true
+    }
+  ],
+  "theme_flow_checks": [
+    {
+      "check": "selected theme metadata loaded",
+      "passed": true
+    },
+    {
+      "check": "real theme package downloaded and extracted",
+      "passed": true
+    },
+    {
+      "check": "original apply flow selected downloaded theme",
+      "passed": true
+    },
+    {
+      "check": "typing and deletion work after theme application",
+      "passed": true
+    }
+  ],
+  "diy_save_checks": [
+    {
+      "check": "original DIY Save persisted and selected a usable theme",
+      "passed": true,
+      "theme_path": "/data/user/0/com.lumakeys.android.restored/files/SavedThemes/Theme 1/key/drawable"
+    },
+    {
+      "check": "typing and deletion work after DIY Save",
+      "passed": true
+    }
+  ],
+  "failed": [],
+  "scope": "Eight screen openings, real catalog artwork, DIY tab data and Save/apply/typing, applied template, nine source-key touch checks and real public theme download/apply/typing; not full functionality or zero-bug certification"
+}
