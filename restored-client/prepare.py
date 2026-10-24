@@ -52,7 +52,6 @@ template_source_hash=hashlib.sha256(template_path.read_bytes()).hexdigest()
 template_receipt=build_template(template_path,template_path)
 template_receipt['source_sha256']=template_source_hash
 (out/'TEMPLATE.json').write_text(json.dumps(template_receipt,indent=2),encoding='utf-8')
-apply_offline_catalogs(out)
 changes=['assets/DefaultTheme/Default.zip']
 for folder in [out/'res',*out.glob('smali*')]:
     for file in folder.rglob('*'):
@@ -63,6 +62,8 @@ for folder in [out/'res',*out.glob('smali*')]:
         if text!=updated:
             file.write_text(updated,encoding='utf-8')
             changes.append(file.relative_to(out).as_posix())
+catalog_receipt=apply_offline_catalogs(out)
+changes.extend(item['path'] for item in catalog_receipt['changes'] if item['path'] not in changes)
 ET.register_namespace('android','http://schemas.android.com/apk/res/android')
 android='{http://schemas.android.com/apk/res/android}'
 manifest=out/'AndroidManifest.xml'

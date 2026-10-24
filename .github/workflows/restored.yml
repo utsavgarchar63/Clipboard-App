@@ -58,6 +58,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
+          disk-size: 2048M
+          emulator-boot-timeout: 300
           disable-animations: true
           script: |
             python3 scripts/reference_probe.py probe --apk artifacts/LumaKeyboard-restored-offline-debug.apk --package com.lumakeys.android.restored --output restored-runtime --steps 12
