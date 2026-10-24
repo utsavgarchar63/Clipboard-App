@@ -23,15 +23,16 @@ for line in lines[start + 1:]:
     attributes.append(line)
 attributes = '\n'.join(attributes)
 references = {}
-for name in ['label', 'icon']:
+for name in ['label', 'icon', 'networkSecurityConfig']:
     match = re.search(r'A: android:' + name + r'\([^)]*\)=@(0x[0-9a-fA-F]+)', attributes)
     if not match or int(match[1], 16) == 0:
         raise SystemExit(f'Application {name} must be a nonzero resource reference; the keyboard relies on labelRes')
     references[name] = match[1]
-if 'android.permission.INTERNET' in result.stdout:
-    raise SystemExit('Offline preview unexpectedly requests Internet access')
+if 'android.permission.INTERNET' not in result.stdout:
+    raise SystemExit('Public theme/DIY package downloads need Internet permission')
 receipt = {'apk_sha256': hashlib.sha256(args.apk.read_bytes()).hexdigest(),
-           'application_resource_references': references, 'network_permission': False,
+           'application_resource_references': references, 'network_permission': True,
+           'network_policy': 'Public S3 assets allowed; other OkHttp hosts rejected; platform TLS trust scoped by networkSecurityConfig',
            'checks': 'Nonzero label/icon resource references in compiled manifest; not runtime acceptance'}
 out = ROOT / 'artifacts/APK_STRUCTURE.json'
 out.parent.mkdir(exist_ok=True)

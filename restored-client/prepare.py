@@ -96,10 +96,25 @@ for attribute in ['requiredSplitTypes','splitTypes']:root.attrib.pop(android+att
 for child in list(root):
     if child.tag=='uses-split':root.remove(child)
     if child.tag=='uses-permission' and child.get(android+'name') in [
-        'android.permission.INTERNET','android.permission.CHANGE_NETWORK_STATE',
+        'android.permission.CHANGE_NETWORK_STATE',
         'android.permission.CHANGE_WIFI_STATE']:
         root.remove(child)
 application=root.find('application')
+if not any(child.get(android+'name')=='android.permission.INTERNET' for child in root.findall('uses-permission')):
+    ET.SubElement(root,'uses-permission',{android+'name':'android.permission.INTERNET'})
+application.set(android+'networkSecurityConfig','@xml/luma_network_security')
+application.set(android+'usesCleartextTraffic','false')
+network=out/'res/xml/luma_network_security.xml';network.parent.mkdir(exist_ok=True)
+network.write_text('''<network-security-config>
+<base-config cleartextTrafficPermitted="false"><trust-anchors><certificates src="@raw/luma_deny_anchor" /></trust-anchors></base-config>
+<domain-config cleartextTrafficPermitted="false"><domain includeSubdomains="false">s3.growsolutions.tech</domain><trust-anchors><certificates src="system" /></trust-anchors></domain-config>
+</network-security-config>''',encoding='utf-8')
+anchor=out/'res/raw/luma_deny_anchor.pem';anchor.parent.mkdir(exist_ok=True)
+shutil.copyfile(ROOT/'restored-client/network/deny-anchor.pem',anchor)
+for name in ['firebase_analytics_collection_enabled','firebase_crashlytics_collection_enabled','firebase_messaging_auto_init_enabled','google_analytics_adid_collection_enabled','com.facebook.sdk.AutoInitEnabled','com.facebook.sdk.AutoLogAppEventsEnabled','com.facebook.sdk.AdvertiserIDCollectionEnabled']:
+    previous=next((m for m in application.findall('meta-data') if m.get(android+'name')==name),None)
+    if previous is None:previous=ET.SubElement(application,'meta-data',{android+'name':name})
+    previous.set(android+'value','false');previous.attrib.pop(android+'resource',None)
 ET.SubElement(application,'provider',{
     android+'name':'com.lumakeys.bootstrap.BootstrapProvider',
     android+'authorities':args.application_id+'.bundled_defaults',
@@ -129,7 +144,8 @@ if icon.exists():
     application.set(android+'icon','@drawable/luma_brand_icon')
     application.set(android+'roundIcon','@drawable/luma_brand_icon')
     tree.write(manifest,encoding='utf-8',xml_declaration=True)
-receipt={'application_id':args.application_id,'network_permission':False,
+receipt={'application_id':args.application_id,'network_permission':True,
+ 'allowed_public_asset_host':'s3.growsolutions.tech','cleartext_traffic':False,
  'client_source':'Recovered smali and resources; not a re-created approximate UI',
  'source_package':'com.foto.ai.keyboard','source_version':'2.5.5',
  'native_abis':['armeabi-v7a','arm64-v8a'],'changed_files':changes,

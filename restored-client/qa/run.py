@@ -9,6 +9,12 @@ if not adb:
     raise SystemExit('adb is required')
 prefix = [adb, '-s', 'emulator-5554']
 out = ROOT / 'artifacts'
+# Content downloads are exercised against the specifically allowed public asset
+# host. Initial onboarding observation still runs with radio/network disabled.
+for command in [['shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'],
+                ['shell', 'settings', 'put', 'global', 'airplane_mode_on', '0'],
+                ['shell', 'svc', 'wifi', 'enable'], ['shell', 'svc', 'data', 'enable']]:
+    subprocess.run(prefix + command, capture_output=True, timeout=20, check=False)
 timed_out = False
 with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
     try:

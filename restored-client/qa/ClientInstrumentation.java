@@ -162,6 +162,7 @@ public final class ClientInstrumentation extends Instrumentation {
         checks.put(check);
         write("screens.json", checks.toString(2));
       }
+      themeFlow();
       result.putString(
           "stream",
           "Client screen inspection saved to " + output + "\n" + checks.toString(2) + "\n");
@@ -183,6 +184,104 @@ public final class ClientInstrumentation extends Instrumentation {
       SystemClock.sleep(100);
     }
     throw new AssertionError("Activity did not gain focus: " + className);
+  }
+
+  private void themeFlow() throws Exception {
+    JSONArray checks = new JSONArray();
+    Activity detail = null;
+    try {
+      String id = "67985da8e78891c5389666a4";
+      String detailClass = "com.grow.fotoaikeyboard.presentation.theme_details.views.ThemeDetailsActivity";
+      Class<?> target = Class.forName(detailClass, true, getTargetContext().getClassLoader());
+      Intent intent = new Intent(getTargetContext(), target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      intent.putExtra("themeId", id);
+      runOnMainSync(() -> getTargetContext().startActivity(intent));
+      detail = await(detailClass);
+      Activity current = detail;
+      long until = SystemClock.uptimeMillis() + 20000;
+      while (SystemClock.uptimeMillis() < until && detail.getClass().getField("Oooo00o").get(detail) == null)
+        SystemClock.sleep(150);
+      Object metadata = detail.getClass().getField("Oooo00o").get(detail);
+      if (metadata == null) throw new AssertionError("Theme details did not load from the bundled catalog");
+      addFlowCheck(checks, "selected theme metadata loaded", true);
+      capture("theme-detail");
+      Object binding = detail.getClass().getField("OooOo0o").get(detail);
+      Object downloadBinding = binding.getClass().getField("OyIbF7L6XB").get(binding);
+      View download = (View) downloadBinding.getClass().getField("eyd3OXAZgV").get(downloadBinding);
+      until = SystemClock.uptimeMillis() + 15000;
+      while (!download.isShown() && SystemClock.uptimeMillis() < until) SystemClock.sleep(150);
+      if (!download.isShown()) throw new AssertionError("Original download button is not visible");
+      runOnMainSync(download::performClick);
+      until = SystemClock.uptimeMillis() + 60000;
+      Object downloaded = null;
+      while (SystemClock.uptimeMillis() < until) {
+        downloaded = detail.getClass().getField("Oooo0o").get(detail);
+        if (downloaded != null) break;
+        SystemClock.sleep(250);
+      }
+      if (downloaded == null) {
+        capture("theme-download-failure");
+        throw new AssertionError("Public theme package did not finish download/extraction/database registration");
+      }
+      String path = (String) downloaded.getClass().getMethod("getThemePath").invoke(downloaded);
+      if (!new File(path, "data.json").isFile()
+          || !new File(path, "key/drawable/normal_key.png").isFile())
+        throw new AssertionError("Downloaded theme has no usable model/key artwork: " + path);
+      addFlowCheck(checks, "real theme package downloaded and extracted", true);
+      binding = detail.getClass().getField("OooOo0o").get(detail);
+      Object applyBinding = binding.getClass().getField("cWbN6pumKk").get(binding);
+      View apply = (View) applyBinding.getClass().getField("eyd3OXAZgV").get(applyBinding);
+      until = SystemClock.uptimeMillis() + 10000;
+      while (!apply.isShown() && SystemClock.uptimeMillis() < until) SystemClock.sleep(150);
+      if (!apply.isShown()) throw new AssertionError("Original apply button did not appear after download");
+      runOnMainSync(apply::performClick);
+      SystemClock.sleep(2000);
+      Class<?> preferences = Class.forName("com.grow.fotoaikeyboard.o00ooo0o.o0O00O0o", true, getTargetContext().getClassLoader());
+      String selected = String.valueOf(preferences.getMethod("Wja3o2vx62", Object.class, String.class)
+          .invoke(null, "", "pref_theme_model"));
+      if (!selected.contains("ramadan_theme") || !selected.contains("theme_path"))
+        throw new AssertionError("Apply did not select the downloaded theme: " + selected);
+      addFlowCheck(checks, "original apply flow selected downloaded theme", true);
+      String editorClass = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
+      Class<?> editorTarget = Class.forName(editorClass, true, getTargetContext().getClassLoader());
+      Intent editorIntent = new Intent(getTargetContext(), editorTarget).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      runOnMainSync(() -> getTargetContext().startActivity(editorIntent));
+      Activity editorActivity = await(editorClass);
+      int fieldId = getTargetContext().getResources().getIdentifier("etTest", "id", getTargetContext().getPackageName());
+      EditText editor = editorActivity.findViewById(fieldId);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, "");
+      SystemClock.sleep(1500);
+      if (!ownImeVisible()) throw new AssertionError("Applied-theme keyboard is not visible");
+      tapKey(97);
+      expect(editor, "a");
+      tapKey(-5);
+      expect(editor, "");
+      addFlowCheck(checks, "typing and deletion work after theme application", true);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT, "Make every tap yours.");
+      capture("applied-theme-keyboard");
+      runOnMainSync(editorActivity::finish);
+    } catch (Throwable error) {
+      JSONObject failed = new JSONObject();
+      failed.put("check", "theme download/apply flow");
+      failed.put("passed", false);
+      failed.put("error", android.util.Log.getStackTraceString(error));
+      checks.put(failed);
+      capture("theme-flow-failure");
+    } finally {
+      write("theme-acceptance.json", checks.toString(2));
+      if (detail != null) {
+        Activity done = detail;
+        runOnMainSync(done::finish);
+      }
+    }
+  }
+
+  private void addFlowCheck(JSONArray checks, String name, boolean passed) throws Exception {
+    JSONObject item = new JSONObject();
+    item.put("check", name);
+    item.put("passed", passed);
+    checks.put(item);
+    write("theme-acceptance.json", checks.toString(2));
   }
 
   private JSONObject templateState() throws Exception {

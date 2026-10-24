@@ -17,12 +17,11 @@ def apply(project: Path) -> dict:
     file = files[0]
     original = file.read_text(encoding='utf-8')
     body = '''.method public lookup(Ljava/lang/String;)Ljava/util/List;
-    .locals 2
+    .locals 0
 
-    new-instance v0, Ljava/net/UnknownHostException;
-    const-string v1, "Offline preview: owned services are not configured"
-    invoke-direct {v0, v1}, Ljava/net/UnknownHostException;-><init>(Ljava/lang/String;)V
-    throw v0
+    invoke-static {p1}, Lcom/lumakeys/bootstrap/BootstrapProvider;->resolveAllowedHost(Ljava/lang/String;)Ljava/util/List;
+    move-result-object p1
+    return-object p1
 .end method'''
     updated, count = re.subn(r'^\.method public lookup\(Ljava/lang/String;\)Ljava/util/List;\n.*?^\.end method',
                              lambda _: body, original, flags=re.M | re.S)
@@ -32,8 +31,8 @@ def apply(project: Path) -> dict:
     receipt = {'path': file.relative_to(project).as_posix(),
                'before': hashlib.sha256(original.encode()).hexdigest(),
                'after': hashlib.sha256(updated.encode()).hexdigest(),
-               'behavior': 'OkHttp requests fail as UnknownHostException before DNS/network IO',
-               'network_permission': False, 'simulated_successful_responses': False,
-               'scope': 'Offline development preview only; remove when owned services are configured'}
+               'behavior': 'Only the authorized public S3 asset host resolves; other OkHttp hosts fail with UnknownHostException',
+               'network_permission': True, 'simulated_successful_responses': False,
+               'scope': 'Public image/theme/DIY downloads only; owned APIs/providers remain unconfigured'}
     (project / 'OFFLINE_TRANSPORT.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     return receipt

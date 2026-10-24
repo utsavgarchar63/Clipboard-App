@@ -16,6 +16,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -23,8 +28,70 @@ import org.json.JSONObject;
 public final class BootstrapProvider extends ContentProvider {
   /** Network is unnecessary for the explicitly bundled, hash-named previews. */
   public static boolean isBundledPreview(String address) {
-    return address != null && address.matches(
-        "file:///android_asset/offline_previews/[a-f0-9]{64}\\.(png|jpg|jpeg|webp|gif)");
+    if (address == null) return false;
+    if (address.matches("file:///android_asset/offline_previews/[a-f0-9]{64}\\.(png|jpg|jpeg|webp|gif)")) return true;
+    Uri uri = Uri.parse(address);
+    return "https".equals(uri.getScheme()) && "s3.growsolutions.tech".equals(uri.getHost())
+        && uri.getQuery() == null && uri.getPath() != null
+        && uri.getPath().toLowerCase(java.util.Locale.ROOT).matches(".*\\.(png|jpg|jpeg|webp|gif)");
+  }
+
+  public static List<InetAddress> resolveAllowedHost(String host) throws UnknownHostException {
+    if (!"s3.growsolutions.tech".equals(host))
+      throw new UnknownHostException("Owned service is not configured for this host");
+    return Arrays.asList(InetAddress.getAllByName(host));
+  }
+
+  /** Only local catalog operations bypass the inherited remote token scheduler. */
+  public static boolean useBundledOperation(Object model, Object operation) {
+    if (model == null || operation == null) return false;
+    String name = model.getClass().getName();
+    if (Arrays.asList(
+        "com.grow.fotoaikeyboard.o0oOOoo0.oOO00O",
+        "com.grow.fotoaikeyboard.o0oOOooo.o0O0O0Oo",
+        "com.grow.fotoaikeyboard.o0oOo0.o000000",
+        "com.grow.fotoaikeyboard.o0oOo00.o000O0",
+        "com.grow.fotoaikeyboard.o0oOo00O.o000O000",
+        "com.grow.fotoaikeyboard.o0oOo0O.o0O000o0",
+        "com.grow.fotoaikeyboard.o0oOooOO.oo0oO0").contains(name)) return true;
+    if (name.equals("com.grow.fotoaikeyboard.o0ooooOo.oO000o00")
+        && operation.getClass().getName().equals("com.grow.fotoaikeyboard.o.DxDJysLV5r")) {
+      try {
+        return operation.getClass().getField("OooOOo0").getInt(operation) == 5;
+      } catch (ReflectiveOperationException error) {
+        Log.e("LumaCatalog", "Cannot inspect local detail operation", error);
+      }
+    }
+    return false;
+  }
+
+  /** Reuse exact recovered metadata for the selected ID; no server/user state is invented. */
+  public static Object themeDetails(Context context, Map<?, ?> query) throws Exception {
+    JSONObject catalog;
+    try (InputStream input = context.getAssets().open("themes_static.json")) {
+      ByteArrayOutputStream data = new ByteArrayOutputStream();
+      copy(input, data);
+      catalog = new JSONObject(new String(data.toByteArray(), StandardCharsets.UTF_8));
+    }
+    JSONArray selected = new JSONArray();
+    JSONArray items = catalog.getJSONArray("data");
+    for (int i = 0; i < items.length(); i++) {
+      JSONObject item = items.getJSONObject(i);
+      String id = item.optString("_id");
+      if (!id.isEmpty() && query.containsValue(id)) {
+        selected.put(item);
+        break;
+      }
+    }
+    JSONObject response = new JSONObject();
+    response.put("status", selected.length() == 1);
+    response.put("message", selected.length() == 1 ? "Bundled theme metadata" : "Theme is not in the bundled catalog");
+    response.put("data", selected);
+    ClassLoader loader = context.getClassLoader();
+    Class<?> gson = Class.forName("com.grow.fotoaikeyboard.o0o000OO.o00Oo0", true, loader);
+    Class<?> result = Class.forName("com.example.basemodule.di.apiModels.ThemeDetailsResponse", true, loader);
+    return gson.getMethod("R7N8DF4OVS", Class.class, String.class)
+        .invoke(gson.getDeclaredConstructor().newInstance(), result, response.toString());
   }
 
   @Override
