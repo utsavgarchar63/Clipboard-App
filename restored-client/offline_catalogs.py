@@ -1,6 +1,6 @@
 """Route Home/Themes through their existing bundled-data loaders in offline builds.
 
-Patches are confined to two client fragments. Network availability, entitlements,
+Patches are confined to two client fragments and their render callbacks. Network availability, entitlements,
 and provider results are never falsified globally. Remote-only screens keep their
 normal unavailable/error behavior until owned services are implemented.
 """
@@ -32,13 +32,13 @@ def apply(project: Path) -> dict:
             raise ValueError('Expected one source method: ' + signature)
         return updated
 
-    def allow_bundled_data(body):
+    def allow_bundled_data(body, expected=1):
         pattern = (r'    invoke-static \{[vp]\d+\}, Lcom/facebook/appevents/OyIbF7L6XB;'
                    r'->OooOOo\(Landroid/content/Context;\)Z\n'
                    r'(?:\s*\.line \d+\n|\s*\n)*    move-result ([vp]\d+)')
         updated, count = re.subn(pattern, r'    const/4 \1, 0x1', body)
-        if count != 1:
-            raise ValueError('Expected one fragment connectivity gate')
+        if count != expected:
+            raise ValueError(f'Expected {expected} catalog connectivity gates, found {count}')
         return updated
 
     def suppress_remote_call(body, expected):
@@ -72,6 +72,19 @@ def apply(project: Path) -> dict:
                     'before': hashlib.sha256(original.encode()).hexdigest(),
                     'after': hashlib.sha256(updated.encode()).hexdigest(),
                     'behavior': 'Existing bundled category/filter/search/theme loaders; no remote refresh'})
+    # Both original observers also reject a successful bundled response when
+    # offline. Allow those catalog-only rendering paths to consume real data.
+    for descriptor, filename, count in [
+        ('Lcom/grow/fotoaikeyboard/o0ooOO0O/o00O0OOO;', 'o00O0OOO.smali', 1),
+        ('Lcom/grow/fotoaikeyboard/o0ooooo/oO0OO00o;', 'oO0OO00o.smali', 3),
+    ]:
+        file, original = find(descriptor, filename)
+        updated = allow_bundled_data(original, count)
+        file.write_text(updated, encoding='utf-8')
+        changes.append({'path': file.relative_to(project).as_posix(),
+                        'before': hashlib.sha256(original.encode()).hexdigest(),
+                        'after': hashlib.sha256(updated.encode()).hexdigest(),
+                        'behavior': 'Render successful bundled catalog results without requiring network'})
     receipt = {'scope': 'Home and Themes bundled catalog browsing only', 'changes': changes,
                'does_not_implement': ['Remote theme downloads', 'AI', 'Accounts', 'GIF provider', 'Billing'],
                'runtime_verified': False}
