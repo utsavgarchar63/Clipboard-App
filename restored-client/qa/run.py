@@ -19,10 +19,17 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
         timed_out = True
         log.write('\nQA TIMEOUT: six-minute inspection deadline exceeded.\n')
     finally:
+        # API 30 scoped storage prevents the shell user from reading another
+        # UID's Android/data directory. Only this disposable google_apis emulator
+        # is rooted, after tests, to retrieve the test APK's own evidence.
+        root = subprocess.run(prefix + ['root'], capture_output=True, text=True, timeout=30)
+        print(root.stdout.strip(), flush=True)
+        subprocess.run(prefix + ['wait-for-device'], timeout=30, check=True)
         subprocess.run(prefix + ['pull', '/sdcard/Android/data/com.lumakeys.android.restored/files/client-qa',
             str(out / 'restored-client-qa')], timeout=60, check=False)
         for name, command in [('restored-client-crashes.txt', ['logcat', '-b', 'crash', '-d']),
                               ('restored-activity-state.txt', ['shell', 'dumpsys', 'activity', 'activities']),
+                              ('restored-template-files.txt', ['shell', 'find', '/data/user/0/com.lumakeys.android.restored/files', '-maxdepth', '6', '-type', 'f']),
                               ('restored-client-logcat.txt', ['logcat', '-d', '-t', '1500'])]:
             with (out / name).open('w', encoding='utf-8') as diagnostic:
                 subprocess.run(prefix + command, stdout=diagnostic, stderr=subprocess.STDOUT,
