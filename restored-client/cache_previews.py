@@ -16,7 +16,7 @@ parser=argparse.ArgumentParser();parser.add_argument('--project',type=Path,requi
 args=parser.parse_args();project=args.project.resolve()
 if not project.is_relative_to((ROOT/'.restored-work').resolve()):raise SystemExit('Only a generated client project may be modified.')
 assets=project/'assets';folder=assets/'offline_previews';folder.mkdir(exist_ok=True)
-fields={'smallimg','smallpreview','functionalityicon','sectionicon','sectionbannerpreview','thumbnail','icon','preview'}
+fields={'smallimg','smallpreview','functionalityicon','sectionicon','sectionbannerpreview','thumbnail','icon','preview','previewimg','bigpreviewimg','previewsound'}
 documents={};addresses=[]
 def collect(value):
     if isinstance(value,dict):

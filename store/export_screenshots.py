@@ -25,6 +25,8 @@ keyboard = next(screen for screen in screens if screen['screen'] == 'keyboard')
 diy = next(screen for screen in screens if screen['screen'] == 'diy')
 if not diy.get('diy_assets', {}).get('normal_key_bitmap_loaded') or not diy.get('diy_assets', {}).get('bundled_diy_complete'):
     raise SystemExit('DIY key artwork must be loaded before its listing screenshot is exported')
+if not diy.get('diy_catalog', {}).get('passed'):
+    raise SystemExit('DIY background catalog and real previews must load before listing export')
 if not keyboard.get('own_keyboard_visible') or not keyboard.get('template', {}).get('selected_model_found'):
     raise SystemExit('Applied template and actual input-method window must be verified')
 keys = json.loads((folder / 'keyboard-acceptance.json').read_text(encoding='utf-8'))

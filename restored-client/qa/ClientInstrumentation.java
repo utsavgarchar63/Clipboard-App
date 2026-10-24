@@ -55,6 +55,13 @@ public final class ClientInstrumentation extends Instrumentation {
       output = new File(getTargetContext().getExternalFilesDir(null), "client-qa");
       if (!output.isDirectory() && !output.mkdirs())
         throw new IllegalStateException("Could not create test evidence directory");
+      JSONObject device = new JSONObject();
+      device.put("sdk", android.os.Build.VERSION.SDK_INT);
+      device.put("supported_abis", new JSONArray(java.util.Arrays.asList(android.os.Build.SUPPORTED_ABIS)));
+      device.put("process_64bit", android.os.Process.is64Bit());
+      device.put("native_library_directory", getTargetContext().getApplicationInfo().nativeLibraryDir);
+      device.put("page_size", android.system.Os.sysconf(android.system.OsConstants._SC_PAGESIZE));
+      write("device-context.json", device.toString(2));
       AccessibilityServiceInfo info = getUiAutomation().getServiceInfo();
       info.flags |=
           AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
@@ -102,6 +109,7 @@ public final class ClientInstrumentation extends Instrumentation {
               state = diyAssets(activity);
             }
             check.put("diy_assets", state);
+            check.put("diy_catalog", inspectDiyCatalog(activity));
           }
           if (screen[0].equals("keyboard")) {
             check.put("template", templateState());
@@ -306,8 +314,10 @@ public final class ClientInstrumentation extends Instrumentation {
 
   private int loadedPreviews(View view) {
     int count = 0;
+    int diyImage = getTargetContext().getResources().getIdentifier(
+        "set_photo", "id", getTargetContext().getPackageName());
     if (view instanceof ImageView && view.isShown()
-        && view.getClass().getName().endsWith("ShapeableImageView")) {
+        && (view.getClass().getName().endsWith("ShapeableImageView") || view.getId() == diyImage)) {
       Drawable current = ((ImageView) view).getDrawable();
       int id = getTargetContext().getResources().getIdentifier(
           "homescreen_features_banner_loading", "drawable", getTargetContext().getPackageName());
@@ -337,6 +347,34 @@ public final class ClientInstrumentation extends Instrumentation {
       drawable.setBounds(previous);
     }
     return bitmap;
+  }
+
+  private JSONObject inspectDiyCatalog(Activity activity) throws Exception {
+    int[] state = {0, 0};
+    long until = SystemClock.uptimeMillis() + 12000;
+    while ((state[0] <= 0 || state[1] <= 0) && SystemClock.uptimeMillis() < until) {
+      runOnMainSync(() -> {
+        int id = getTargetContext().getResources().getIdentifier(
+            "rvCollection", "id", getTargetContext().getPackageName());
+        View recycler = activity.findViewById(id);
+        if (recycler == null || !recycler.isShown()) return;
+        try {
+          Object adapter = recycler.getClass().getMethod("getAdapter").invoke(recycler);
+          if (adapter != null)
+            state[0] = (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+          state[1] = loadedPreviews(recycler);
+        } catch (ReflectiveOperationException error) {
+          android.util.Log.e("ClientQA", "DIY catalog inspection failed", error);
+        }
+      });
+      SystemClock.sleep(150);
+    }
+    JSONObject result = new JSONObject();
+    result.put("catalog", "diy_backgrounds");
+    result.put("categories", state[0]);
+    result.put("loaded_preview_images", state[1]);
+    result.put("passed", state[0] > 0 && state[1] > 0);
+    return result;
   }
 
   private boolean ownImeVisible() {

@@ -55,7 +55,7 @@ if len(data) > 220 * 1024 * 1024:
 out = ROOT / 'artifacts'
 out.mkdir(exist_ok=True)
 allowed = {'LumaKeyboard-restored-offline-debug.apk', 'RESTORATION.json', 'TEMPLATE.json',
-           'PREVIEW_CACHE.json', 'OFFLINE_CATALOGS.json', 'APK_STRUCTURE.json', 'BOOTSTRAP.json', 'BOOTSTRAP_DEX.json', 'OFFLINE_TRANSPORT.json', 'NATIVE_SUPPORT.json'}
+           'PREVIEW_CACHE.json', 'OFFLINE_CATALOGS.json', 'APK_STRUCTURE.json', 'BOOTSTRAP.json', 'BOOTSTRAP_DEX.json', 'OFFLINE_TRANSPORT.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json'}
 with zipfile.ZipFile(io.BytesIO(data)) as archive:
     for item in archive.infolist():
         if item.filename not in allowed:
