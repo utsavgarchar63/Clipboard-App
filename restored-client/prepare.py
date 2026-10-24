@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from build_template import build as build_template
 from offline_catalogs import apply as apply_offline_catalogs
 from bootstrap.prepare_assets import prepare as prepare_bootstrap_assets
+from offline_transport import apply as apply_offline_transport
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -68,6 +69,8 @@ for folder in [out/'res',*out.glob('smali*')]:
             changes.append(file.relative_to(out).as_posix())
 catalog_receipt=apply_offline_catalogs(out)
 changes.extend(item['path'] for item in catalog_receipt['changes'] if item['path'] not in changes)
+transport_receipt=apply_offline_transport(out)
+changes.append(transport_receipt['path'])
 ET.register_namespace('android','http://schemas.android.com/apk/res/android')
 android='{http://schemas.android.com/apk/res/android}'
 manifest=out/'AndroidManifest.xml'

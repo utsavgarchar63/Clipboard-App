@@ -49,6 +49,7 @@ jobs:
           cp .restored-work/client/TEMPLATE.json artifacts/TEMPLATE.json
           cp .restored-work/client/OFFLINE_CATALOGS.json artifacts/OFFLINE_CATALOGS.json
           cp .restored-work/client/BOOTSTRAP.json artifacts/BOOTSTRAP.json
+          cp .restored-work/client/OFFLINE_TRANSPORT.json artifacts/OFFLINE_TRANSPORT.json
       - name: Save built candidate for a fresh device runner
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -62,6 +63,7 @@ jobs:
             artifacts/APK_STRUCTURE.json
             artifacts/BOOTSTRAP.json
             artifacts/BOOTSTRAP_DEX.json
+            artifacts/OFFLINE_TRANSPORT.json
           if-no-files-found: warn
           retention-days: 14
   device:
