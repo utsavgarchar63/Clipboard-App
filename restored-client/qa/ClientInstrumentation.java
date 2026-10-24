@@ -163,6 +163,7 @@ public final class ClientInstrumentation extends Instrumentation {
         checks.put(check);
         write("screens.json", checks.toString(2));
       }
+      thumbnailNavigation();
       themeFlow();
       diySaveFlow();
       result.putString(
@@ -278,6 +279,89 @@ public final class ClientInstrumentation extends Instrumentation {
         runOnMainSync(done::finish);
       }
     }
+  }
+
+  private void thumbnailNavigation() throws Exception {
+    JSONArray checks = new JSONArray();
+    for (String[] route : new String[][] {{"home-first", "navigation_home", "0"},
+        {"themes-first", "navigation_themes", "0"}, {"themes-fifth", "navigation_themes", "4"},
+        {"store-stickers", "navigation_store", "0"}}) {
+      JSONObject check = new JSONObject();
+      check.put("route", route[0]);
+      Activity home = null;
+      Activity detail = null;
+      try {
+        String name = "com.grow.fotoaikeyboard.activity.HomeActivity";
+        Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+        home = await(name);
+        Activity activity = home;
+        int navId = getTargetContext().getResources().getIdentifier(route[1], "id", getTargetContext().getPackageName());
+        runOnMainSync(() -> activity.findViewById(navId).performClick());
+        SystemClock.sleep(2500);
+        capture(route[0] + "-before");
+        if (route[0].equals("store-stickers")) {
+          int[] count = {0};
+          long until = SystemClock.uptimeMillis() + 18000;
+          do {
+            runOnMainSync(() -> count[0] = visibleCatalogItems(activity.getWindow().getDecorView()));
+            if (count[0] >= 3) break;
+            SystemClock.sleep(200);
+          } while (SystemClock.uptimeMillis() < until);
+          check.put("visible_catalog_items", count[0]);
+          if (count[0] < 3) throw new AssertionError("Store sticker content did not replace its loader");
+        } else {
+          int preview = getTargetContext().getResources().getIdentifier("imgSmallPreview", "id", getTargetContext().getPackageName());
+          java.util.ArrayList<View> targets = new java.util.ArrayList<>();
+          runOnMainSync(() -> visibleViews(activity.getWindow().getDecorView(), preview, targets));
+          int index = Integer.parseInt(route[2]);
+          if (targets.size() <= index) throw new AssertionError("Requested visible theme thumbnail is missing");
+          resumed = null;
+          tapView(targets.get(index));
+          detail = await("com.grow.fotoaikeyboard.presentation.theme_details.views.ThemeDetailsActivity");
+          check.put("theme_id_extra", detail.getIntent().getStringExtra("themeId"));
+          long until = SystemClock.uptimeMillis() + 18000;
+          while (detail.getClass().getField("Oooo00o").get(detail) == null && SystemClock.uptimeMillis() < until)
+            SystemClock.sleep(150);
+          if (detail.getClass().getField("Oooo00o").get(detail) == null)
+            throw new AssertionError("Actual thumbnail navigation did not resolve theme details");
+        }
+        capture(route[0] + "-after");
+        check.put("passed", true);
+      } catch (Throwable error) {
+        check.put("passed", false);
+        check.put("error", android.util.Log.getStackTraceString(error));
+        capture(route[0] + "-failure");
+      } finally {
+        if (detail != null) { Activity done = detail; runOnMainSync(done::finish); }
+        if (home != null) { Activity done = home; runOnMainSync(done::finish); }
+      }
+      checks.put(check);
+      write("navigation-acceptance.json", checks.toString(2));
+    }
+  }
+
+  private void visibleViews(View view, int id, java.util.List<View> result) {
+    Rect bounds = new Rect();
+    if (!view.isShown() || !view.getGlobalVisibleRect(bounds) || bounds.isEmpty()) return;
+    if (view.getId() == id) result.add(view);
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int i = 0; i < group.getChildCount(); i++) visibleViews(group.getChildAt(i), id, result);
+    }
+  }
+
+  private void tapView(View view) {
+    Rect bounds = new Rect();
+    runOnMainSync(() -> view.getGlobalVisibleRect(bounds));
+    if (bounds.isEmpty()) throw new AssertionError("Cannot tap an invisible source view");
+    long now = SystemClock.uptimeMillis();
+    MotionEvent down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, bounds.centerX(), bounds.centerY(), 0);
+    MotionEvent up = MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_UP, bounds.centerX(), bounds.centerY(), 0);
+    down.setSource(InputDevice.SOURCE_TOUCHSCREEN); up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+    getUiAutomation().injectInputEvent(down, true); getUiAutomation().injectInputEvent(up, true);
+    down.recycle(); up.recycle();
   }
 
   private void diySaveFlow() throws Exception {
