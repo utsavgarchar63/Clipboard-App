@@ -459,8 +459,8 @@ public final class ClientInstrumentation extends Instrumentation {
           });
       int[] count = {0};
       int[] previews = {0};
-      long until = SystemClock.uptimeMillis() + 12000;
-      while ((count[0] <= 0 || (tab[0].equals("themes") && previews[0] <= 0))
+      long until = SystemClock.uptimeMillis() + 18000;
+      while ((count[0] <= 0 || (tab[0].equals("themes") && previews[0] < 6))
           && SystemClock.uptimeMillis() < until) {
         runOnMainSync(
             () -> {
@@ -487,7 +487,7 @@ public final class ClientInstrumentation extends Instrumentation {
       check.put("catalog", tab[0]);
       check.put("items", count[0]);
       check.put("loaded_preview_images", previews[0]);
-      check.put("passed", count[0] > 0 && (!tab[0].equals("themes") || previews[0] > 0));
+      check.put("passed", count[0] > 0 && (!tab[0].equals("themes") || previews[0] >= 6));
       checks.put(check);
       write("catalog-acceptance.json", checks.toString(2));
     }

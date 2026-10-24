@@ -27,25 +27,33 @@ if not diy.get('diy_assets', {}).get('normal_key_bitmap_loaded') or not diy.get(
     raise SystemExit('DIY key artwork must be loaded before its listing screenshot is exported')
 if not diy.get('diy_catalog', {}).get('passed'):
     raise SystemExit('DIY background catalog and real previews must load before listing export')
+if not diy.get('diy_tabs') or any(not tab.get('passed') for tab in diy['diy_tabs']):
+    raise SystemExit('All recovered DIY tabs must have loaded content before listing export')
 if not keyboard.get('own_keyboard_visible') or not keyboard.get('template', {}).get('selected_model_found'):
     raise SystemExit('Applied template and actual input-method window must be verified')
 keys = json.loads((folder / 'keyboard-acceptance.json').read_text(encoding='utf-8'))
 catalogs = json.loads((folder / 'catalog-acceptance.json').read_text(encoding='utf-8'))
 if len(keys) != 9 or len(catalogs) != 2 or any(not item.get('passed') for item in keys + catalogs):
     raise SystemExit('Keyboard and catalog acceptance checks must pass before listing export')
-if not any(item['catalog'] == 'themes' and item.get('loaded_preview_images', 0) > 0 for item in catalogs):
-    raise SystemExit('Actual theme thumbnails must be loaded before listing export')
+if not any(item['catalog'] == 'themes' and item.get('loaded_preview_images', 0) >= 6 for item in catalogs):
+    raise SystemExit('At least six actual theme thumbnails must be loaded before listing export')
+themes = json.loads((folder / 'theme-acceptance.json').read_text(encoding='utf-8'))
+diy_save = json.loads((folder / 'diy-save-acceptance.json').read_text(encoding='utf-8'))
+if len(themes) != 4 or len(diy_save) != 2 or any(not item.get('passed') for item in themes + diy_save):
+    raise SystemExit('Actual theme download/apply/typing and DIY Save/typing must pass before listing export')
 out = ROOT / 'store/screenshots/phone'
 out.mkdir(parents=True, exist_ok=True)
 profile = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
 exports = []
 for source_name, target_name in [
-    ('keyboard.png', '01-keyboard.png'),
+    ('applied-theme-keyboard.png', '01-keyboard.png'),
     ('catalog-themes.png', '02-themes.png'),
     ('diy.png', '03-customization.png'),
     ('typing.png', '04-typing-settings.png'),
     ('languages.png', '05-languages.png'),
     ('catalog-home.png', '06-home.png'),
+    ('keyboard.png', '07-luma-classic.png'),
+    ('saved-diy-keyboard.png', '08-saved-customization.png'),
 ]:
     source = folder / source_name
     target = out / target_name
