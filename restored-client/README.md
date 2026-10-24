@@ -63,6 +63,13 @@ their receipts, all supplied smali/resources, the 244 default DIY files, and 499
 cached previews. Bootstrap Java source remains here and is compiled separately
 into `classes5.dex`; the generated folder alone is not an Android Studio Gradle
 project. Its name records the original preparation baseline, not the final code
-revision. Use the recipe above for a new clean reconstruction.
+revision. It also includes the matching ARM64 native counterparts described
+below. Use the recipe above for a new clean reconstruction.
 
-This is an offline candidate. The recovered package does not contain server implementation or provider accounts, and its supplied native libraries are only ARMv7. It must not be uploaded as a completed Play release. Exact runtime parity, startup after disabling SDK network access, native feature behavior, and all lifecycle paths require testing. Decompilation is not equivalent to the original Android Studio source project.
+The supplied archive contains ARMv7 libraries. The matching signed 2.5.5 ARM64
+variant has byte-identical DEX code and provides eleven counterparts, recorded
+in [`native/`](native/README.md). `native_support.py` verifies their hashes,
+architecture, counterpart coverage and static 16 KB load-segment alignment.
+ARM64 and 16 KB runtime acceptance remain separate checks.
+
+This is an offline candidate. The recovered package does not contain server implementation or provider accounts. It must not be uploaded as a completed Play release. Exact runtime parity, native feature behavior, and all lifecycle paths require testing. Decompilation is not equivalent to the original Android Studio source project.

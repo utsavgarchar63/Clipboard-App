@@ -1,6 +1,6 @@
 """Create and sign a structurally valid DRAFT AAB from the restored client APK.
 
-This cannot turn an offline ARMv7 research client into a release-ready product.
+This cannot turn an offline research client into a release-ready product.
 Readiness is recorded separately and this command performs no Play upload.
 """
 from pathlib import Path
@@ -60,7 +60,7 @@ summary={'file':output.name,'bytes':output.stat().st_size,'sha256':hashlib.sha25
  'source_apk_sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'native_abis':sorted(abis),
  'bundletool_structural_validation':'passed','jar_signature_validation':'passed' if 'jar verified' in verification else verification.strip(),
  'signing_key':'New local upload key, not the research debug certificate','release_ready':False,
- 'release_blockers':['Owned backend and provider integration','Play Console enrollment and app setup','Full runtime feature/parity acceptance','Matching 64-bit / 16 KB native dependencies' if 'arm64-v8a' not in abis else 'Native page alignment acceptance'],
+ 'release_blockers':['Owned backend and provider integration','Play Console enrollment and app setup','Full runtime feature/parity acceptance','Matching 64-bit / 16 KB native dependencies' if 'arm64-v8a' not in abis else 'ARM64 / 16 KB runtime acceptance'],
  'warning':'DRAFT: structural validity and an upload signature do not establish Play acceptance or working online functionality.'}
 (ROOT/'artifacts/bundle-summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
 print(json.dumps(summary,indent=2))

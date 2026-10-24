@@ -17,6 +17,7 @@ from build_template import build as build_template
 from offline_catalogs import apply as apply_offline_catalogs
 from bootstrap.prepare_assets import prepare as prepare_bootstrap_assets
 from offline_transport import apply as apply_offline_transport
+from native_support import prepare as prepare_native_support
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -59,6 +60,7 @@ for split in ['config.xhdpi','config.armeabi_v7a']:
             if not file.is_file() or (kind=='res' and file.parent.name.startswith('values')):continue
             target=out/kind/file.relative_to(source_folder)
             target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,target)
+prepare_native_support(out)
 template_path=out/'assets/DefaultTheme/Default.zip'
 template_source_hash=hashlib.sha256(template_path.read_bytes()).hexdigest()
 template_receipt=build_template(template_path,template_path)
@@ -127,9 +129,9 @@ if icon.exists():
 receipt={'application_id':args.application_id,'network_permission':False,
  'client_source':'Recovered smali and resources; not a re-created approximate UI',
  'source_package':'com.foto.ai.keyboard','source_version':'2.5.5',
- 'native_abis':['armeabi-v7a'],'changed_files':changes,
+ 'native_abis':['armeabi-v7a','arm64-v8a'],'changed_files':changes,
  'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest(),
- 'release_ready':False,'missing':['Owned backend and provider configuration','64-bit native dependencies','Play Console account and release verification']}
+ 'release_ready':False,'missing':['Owned backend and provider configuration','ARM64 / 16 KB runtime acceptance','Play Console account and release verification']}
 (out/'RESTORATION.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
 print('Prepared:',out,flush=True)
 print('Build with the pinned Apktool 3.0.3. Offline research candidate; not a Play release.',flush=True)

@@ -53,6 +53,6 @@ receipt = {'file': target.name, 'bytes': target.stat().st_size,
            'signing': 'Persistent local upload key; passwords retained only in ignored local storage',
            'signature_verified': True, 'all_application_payload_hashes_unchanged': True,
            'release_ready': False,
-           'scope': 'Offline ARMv7 development preview; online providers and full parity remain unverified'}
+           'scope': 'Offline development preview; online providers, ARM64 runtime and full parity remain unverified'}
 (target.with_suffix('.json')).write_text(json.dumps(receipt, indent=2), encoding='utf-8')
 print(json.dumps(receipt, indent=2))

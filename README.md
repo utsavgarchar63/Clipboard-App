@@ -26,8 +26,9 @@ the visible input method and nine actual key-touch cases. Only completed checks
 count as passing; see [`reference/PARITY.md`](reference/PARITY.md) for remaining
 feature acceptance work. A successful build alone is not full functionality.
 
-This candidate has network access disabled and only the supplied ARMv7 native
-libraries. AI, GIF services, accounts, billing, remote catalog operations and
+This candidate has network access disabled. It includes the supplied ARMv7 native
+libraries and verified ARM64 counterparts from the same signed client version;
+ARM64/16 KB runtime acceptance remains pending. AI, GIF services, accounts, billing, remote catalog operations and
 Play publishing still require owned integrations and release verification.
 Listing copy and graphics in [`store/`](store/ASO_RESEARCH.md) remain drafts.
 
