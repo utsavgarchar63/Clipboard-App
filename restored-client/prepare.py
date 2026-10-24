@@ -58,7 +58,9 @@ for folder in [out/'res',*out.glob('smali*')]:
         if file.suffix not in ['.xml','.smali']:continue
         text=file.read_text(encoding='utf-8')
         updated=text.replace('com.foto.ai.keyboard',args.application_id)
-        if file.name=='strings.xml':updated=updated.replace('#FotoAI Keyboard','Luma Keyboard').replace('FotoAI Keyboard','Luma Keyboard').replace('FotoAI','Luma')
+        if file.name=='strings.xml':
+            updated=updated.replace('#FotoAI Keyboard','Luma Keyboard').replace('FotoAI Keyboard','Luma Keyboard').replace('FotoAI','Luma')
+            updated=updated.replace('Enable to&lt;b&gt;','Enable &lt;b&gt;').replace('Enable to&lt;b>','Enable &lt;b>')
         if text!=updated:
             file.write_text(updated,encoding='utf-8')
             changes.append(file.relative_to(out).as_posix())

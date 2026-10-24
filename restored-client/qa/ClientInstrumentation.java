@@ -86,6 +86,16 @@ public final class ClientInstrumentation extends Instrumentation {
           // activity state instead so the test has an explicit deadline.
           runOnMainSync(() -> getTargetContext().startActivity(intent));
           activity = await(screen[1]);
+          if (screen[0].equals("diy")) {
+            long until = SystemClock.uptimeMillis() + 12000;
+            JSONObject state = diyAssets(activity);
+            while (!state.optBoolean("normal_key_bitmap_loaded")
+                && SystemClock.uptimeMillis() < until) {
+              SystemClock.sleep(200);
+              state = diyAssets(activity);
+            }
+            check.put("diy_assets", state);
+          }
           if (screen[0].equals("keyboard")) {
             check.put("template", templateState());
             Activity editorActivity = activity;
@@ -184,6 +194,43 @@ public final class ClientInstrumentation extends Instrumentation {
       }
     }
     return state;
+  }
+
+  private JSONObject diyAssets(Activity activity) throws Exception {
+    JSONObject state = new JSONObject();
+    Field bindingField = activity.getClass().getField("OooOo0O");
+    Object binding = bindingField.get(activity);
+    if (binding == null) return state;
+    Object view = binding.getClass().getField("OooO0oO").get(binding);
+    state.put("normal_key_bitmap_loaded", view.getClass().getField("OoooO00").get(view) != null);
+    for (String[] item : new String[][] {{"key_directory", "OooOo"}, {"font_path", "OooOoOO"}}) {
+      Object value = activity.getClass().getField(item[1]).get(activity);
+      String path = value == null ? "" : value.toString();
+      state.put(item[0], path);
+      state.put(item[0] + "_exists", !path.isEmpty() && new File(path).exists());
+      if (item[0].equals("key_directory"))
+        state.put("normal_key_file_exists", new File(path, "drawable/normal_key.png").isFile());
+    }
+    JSONArray files = new JSONArray();
+    templateFiles(getTargetContext().getFilesDir(), getTargetContext().getFilesDir(), files);
+    state.put("local_template_files", files);
+    return state;
+  }
+
+  private void templateFiles(File root, File folder, JSONArray files) throws Exception {
+    File[] entries = folder.listFiles();
+    if (entries == null || files.length() >= 150) return;
+    for (File file : entries) {
+      if (file.isDirectory()) templateFiles(root, file, files);
+      else if (file.getName().equals("data.json")
+          || file.getName().equals("normal_key.png")
+          || file.getName().endsWith(".ttf")) {
+        JSONObject item = new JSONObject();
+        item.put("path", root.toURI().relativize(file.toURI()).toString());
+        item.put("bytes", file.length());
+        files.put(item);
+      }
+    }
   }
 
   private void inspectCatalogs(Activity activity) throws Exception {

@@ -6,6 +6,23 @@ on:
         description: Completed rebuild run containing the client APK
         required: true
         type: string
+      artifact_name:
+        description: Candidate artifact to reuse
+        required: false
+        default: Luma-source-faithful-offline-client
+        type: choice
+        options:
+          - Luma-source-faithful-offline-client
+          - Luma-restored-build
+  workflow_call:
+    inputs:
+      build_run_id:
+        required: true
+        type: string
+      artifact_name:
+        required: false
+        default: Luma-source-faithful-offline-client
+        type: string
 permissions:
   contents: read
   actions: read
@@ -24,8 +41,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_RUN_ID: ${{ inputs.build_run_id }}
+          ARTIFACT_NAME: ${{ inputs.artifact_name }}
         run: |
-          python3 restored-client/qa/fetch_candidate.py --run-id "$BUILD_RUN_ID"
+          python3 restored-client/qa/fetch_candidate.py --run-id "$BUILD_RUN_ID" --artifact-name "$ARTIFACT_NAME"
           sdkmanager 'build-tools;35.0.0' 'platforms;android-36'
           mkdir -p .tools
           keytool -genkeypair -keystore .tools/research-debug.p12 -storetype PKCS12 -alias research -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Offline Research, O=Local Development, C=IN' -storepass android -keypass android
