@@ -164,6 +164,7 @@ public final class ClientInstrumentation extends Instrumentation {
         write("screens.json", checks.toString(2));
       }
       themeFlow();
+      diySaveFlow();
       result.putString(
           "stream",
           "Client screen inspection saved to " + output + "\n" + checks.toString(2) + "\n");
@@ -272,6 +273,81 @@ public final class ClientInstrumentation extends Instrumentation {
       write("theme-acceptance.json", checks.toString(2));
       if (detail != null) {
         Activity done = detail;
+        runOnMainSync(done::finish);
+      }
+    }
+  }
+
+  private void diySaveFlow() throws Exception {
+    JSONArray checks = new JSONArray();
+    Activity diy = null;
+    try {
+      String name = "com.grow.diy.presentation.diy.ui.DIYActivity";
+      Class<?> target = Class.forName(name, true, getTargetContext().getClassLoader());
+      Intent intent = new Intent(getTargetContext(), target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      runOnMainSync(() -> getTargetContext().startActivity(intent));
+      diy = await(name);
+      int id = getTargetContext().getResources().getIdentifier("btnSave", "id", getTargetContext().getPackageName());
+      View save = diy.findViewById(id);
+      long until = SystemClock.uptimeMillis() + 15000;
+      while ((save == null || !save.isShown() || !save.isClickable()) && SystemClock.uptimeMillis() < until)
+        SystemClock.sleep(150);
+      if (save == null || !save.isShown() || !save.isClickable())
+        throw new AssertionError("Original DIY Save button is unavailable");
+      runOnMainSync(save::performClick);
+      Class<?> preferences = Class.forName("com.grow.fotoaikeyboard.o00ooo0o.o0O00O0o", true, getTargetContext().getClassLoader());
+      Method read = preferences.getMethod("Wja3o2vx62", Object.class, String.class);
+      String selected = "";
+      until = SystemClock.uptimeMillis() + 60000;
+      while (SystemClock.uptimeMillis() < until) {
+        selected = String.valueOf(read.invoke(null, "", "pref_theme_model"));
+        if (selected.contains("SavedThemes")) break;
+        SystemClock.sleep(200);
+      }
+      if (!selected.contains("SavedThemes")) throw new AssertionError("DIY Save did not apply a saved theme");
+      JSONObject model = new JSONObject(selected);
+      File keyPath = new File(model.getString("theme_path"));
+      if (!keyPath.isDirectory() || !new File(keyPath, "normal_key.png").isFile())
+        throw new AssertionError("Saved DIY theme has no usable extracted key artwork");
+      JSONObject saved = new JSONObject();
+      saved.put("check", "original DIY Save persisted and selected a usable theme");
+      saved.put("passed", true);
+      saved.put("theme_path", keyPath.toString());
+      checks.put(saved);
+      write("diy-save-acceptance.json", checks.toString(2));
+      capture("diy-saved");
+      String editorClass = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
+      Class<?> editorTarget = Class.forName(editorClass, true, getTargetContext().getClassLoader());
+      Intent editorIntent = new Intent(getTargetContext(), editorTarget).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      runOnMainSync(() -> getTargetContext().startActivity(editorIntent));
+      Activity editorActivity = await(editorClass);
+      int fieldId = getTargetContext().getResources().getIdentifier("etTest", "id", getTargetContext().getPackageName());
+      EditText editor = editorActivity.findViewById(fieldId);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, "");
+      SystemClock.sleep(1500);
+      if (!ownImeVisible()) throw new AssertionError("Saved DIY keyboard is not visible");
+      tapKey(97);
+      expect(editor, "a");
+      tapKey(-5);
+      expect(editor, "");
+      JSONObject typed = new JSONObject();
+      typed.put("check", "typing and deletion work after DIY Save");
+      typed.put("passed", true);
+      checks.put(typed);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT, "Made with Luma Keyboard.");
+      capture("saved-diy-keyboard");
+      runOnMainSync(editorActivity::finish);
+    } catch (Throwable error) {
+      JSONObject failed = new JSONObject();
+      failed.put("check", "DIY Save/apply/typing flow");
+      failed.put("passed", false);
+      failed.put("error", android.util.Log.getStackTraceString(error));
+      checks.put(failed);
+      capture("diy-save-failure");
+    } finally {
+      write("diy-save-acceptance.json", checks.toString(2));
+      if (diy != null) {
+        Activity done = diy;
         runOnMainSync(done::finish);
       }
     }

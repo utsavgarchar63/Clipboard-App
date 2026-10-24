@@ -26,9 +26,12 @@ failed.extend(item['catalog']+' catalog empty' for item in catalogs if not item.
 theme_report=folder/'theme-acceptance.json'
 theme_checks=json.loads(theme_report.read_text(encoding='utf-8')) if theme_report.exists() else []
 if len(theme_checks)!=4 or any(not item.get('passed') for item in theme_checks):failed.append('theme detail/download/apply/typing flow incomplete')
+diy_save_report=folder/'diy-save-acceptance.json'
+diy_save=json.loads(diy_save_report.read_text(encoding='utf-8')) if diy_save_report.exists() else []
+if len(diy_save)!=2 or any(not item.get('passed') for item in diy_save):failed.append('DIY Save/apply/typing flow incomplete')
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'theme_flow_checks':theme_checks,'failed':failed,'scope':'Eight screen openings, real catalog artwork, applied template, nine source-key touch checks and real public theme download/apply/typing; not full functionality or zero-bug certification'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'failed':failed,'scope':'Eight screen openings, real catalog artwork, DIY tab data and Save/apply/typing, applied template, nine source-key touch checks and real public theme download/apply/typing; not full functionality or zero-bug certification'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)
