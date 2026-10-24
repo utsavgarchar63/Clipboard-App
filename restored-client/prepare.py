@@ -83,7 +83,9 @@ application=root.find('application')
 for child in list(application):
     if child.tag=='meta-data' and child.get(android+'name') in ['com.android.vending.splits.required','com.android.vending.splits','com.android.stamp.source','com.android.stamp.type']:
         application.remove(child)
-application.set(android+'label','Luma Keyboard')
+# The recovered keyboard resolves its resource package from ApplicationInfo.labelRes.
+# A literal label sets labelRes=0 and crashes the real IME when its layout loads.
+application.set(android+'label','@string/app_name')
 application.set(android+'allowBackup','false')
 notification=out/'res/drawable/luma_notification.xml'
 notification.parent.mkdir(exist_ok=True)
