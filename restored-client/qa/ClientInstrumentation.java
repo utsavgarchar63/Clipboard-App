@@ -110,6 +110,7 @@ public final class ClientInstrumentation extends Instrumentation {
             }
             check.put("diy_assets", state);
             check.put("diy_catalog", inspectDiyCatalog(activity));
+            check.put("diy_tabs", inspectDiyTabs(activity));
           }
           if (screen[0].equals("keyboard")) {
             check.put("template", templateState());
@@ -474,6 +475,60 @@ public final class ClientInstrumentation extends Instrumentation {
     result.put("loaded_preview_images", state[1]);
     result.put("passed", state[0] > 0 && state[1] > 0);
     return result;
+  }
+
+  private JSONArray inspectDiyTabs(Activity activity) throws Exception {
+    JSONArray result = new JSONArray();
+    int pagerId = getTargetContext().getResources().getIdentifier("viewPager2", "id", getTargetContext().getPackageName());
+    View pager = activity.findViewById(pagerId);
+    Object adapter = pager.getClass().getMethod("getAdapter").invoke(pager);
+    int count = (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+    for (int index = 0; index < count; index++) {
+      int selected = index;
+      runOnMainSync(() -> {
+        try {
+          pager.getClass().getMethod("setCurrentItem", int.class, boolean.class).invoke(pager, selected, false);
+        } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+      });
+      int[] items = {0};
+      long until = SystemClock.uptimeMillis() + 12000;
+      while (items[0] <= 0 && SystemClock.uptimeMillis() < until) {
+        runOnMainSync(() -> items[0] = visibleCatalogItems(activity.getWindow().getDecorView()));
+        SystemClock.sleep(150);
+      }
+      SystemClock.sleep(500);
+      capture("diy-tab-" + index);
+      JSONObject tab = new JSONObject();
+      tab.put("index", index);
+      tab.put("visible_catalog_items", items[0]);
+      tab.put("passed", items[0] > 0);
+      result.put(tab);
+      write("diy-tabs.json", result.toString(2));
+    }
+    runOnMainSync(() -> {
+      try { pager.getClass().getMethod("setCurrentItem", int.class, boolean.class).invoke(pager, 0, false); }
+      catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+    });
+    SystemClock.sleep(600);
+    return result;
+  }
+
+  private int visibleCatalogItems(View view) {
+    if (!view.isShown()) return 0;
+    int count = 0;
+    // ViewPager2's internal adapter is not content. Only recovered resource-ID
+    // RecyclerViews qualify, preventing an empty tab from passing on page count.
+    if (view.getId() >= 0x7f000000 && view.getClass().getName().equals("androidx.recyclerview.widget.RecyclerView")) {
+      try {
+        Object adapter = view.getClass().getMethod("getAdapter").invoke(view);
+        if (adapter != null) count = (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+      } catch (ReflectiveOperationException error) { android.util.Log.e("ClientQA", "DIY tab read failed", error); }
+    }
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int i = 0; i < group.getChildCount(); i++) count = Math.max(count, visibleCatalogItems(group.getChildAt(i)));
+    }
+    return count;
   }
 
   private boolean ownImeVisible() {
