@@ -38,14 +38,17 @@ jobs:
         run: |
           mkdir -p artifacts
           java -Xmx2048m -jar .tools/apktool.jar b .restored-work/client -p .tools/framework -j 2 -o .tools/restored-unsigned.apk
+          python3 restored-client/bootstrap/build.py --apk .tools/restored-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -P 16 -f 4 .tools/restored-unsigned.apk .tools/restored-aligned.apk
           keytool -genkeypair -keystore .tools/research-debug.p12 -storetype PKCS12 -alias research -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Offline Research, O=Local Development, C=IN' -storepass android -keypass android
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks .tools/research-debug.p12 --ks-key-alias research --ks-pass pass:android --key-pass pass:android --out artifacts/LumaKeyboard-restored-offline-debug.apk .tools/restored-aligned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/LumaKeyboard-restored-offline-debug.apk
+          python3 restored-client/qa/verify_apk.py --apk artifacts/LumaKeyboard-restored-offline-debug.apk --aapt "$ANDROID_HOME/build-tools/35.0.0/aapt"
           cp .restored-work/client/RESTORATION.json artifacts/RESTORATION.json
           cp .restored-work/client/PREVIEW_CACHE.json artifacts/PREVIEW_CACHE.json
           cp .restored-work/client/TEMPLATE.json artifacts/TEMPLATE.json
           cp .restored-work/client/OFFLINE_CATALOGS.json artifacts/OFFLINE_CATALOGS.json
+          cp .restored-work/client/BOOTSTRAP.json artifacts/BOOTSTRAP.json
       - name: Save built candidate for a fresh device runner
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -56,6 +59,9 @@ jobs:
             artifacts/PREVIEW_CACHE.json
             artifacts/TEMPLATE.json
             artifacts/OFFLINE_CATALOGS.json
+            artifacts/APK_STRUCTURE.json
+            artifacts/BOOTSTRAP.json
+            artifacts/BOOTSTRAP_DEX.json
           if-no-files-found: warn
           retention-days: 14
   device:

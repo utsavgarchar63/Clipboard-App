@@ -13,6 +13,7 @@ import shutil
 import xml.etree.ElementTree as ET
 from build_template import build as build_template
 from offline_catalogs import apply as apply_offline_catalogs
+from bootstrap.prepare_assets import prepare as prepare_bootstrap_assets
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -52,6 +53,7 @@ template_source_hash=hashlib.sha256(template_path.read_bytes()).hexdigest()
 template_receipt=build_template(template_path,template_path)
 template_receipt['source_sha256']=template_source_hash
 (out/'TEMPLATE.json').write_text(json.dumps(template_receipt,indent=2),encoding='utf-8')
+prepare_bootstrap_assets(out)
 changes=['assets/DefaultTheme/Default.zip']
 for folder in [out/'res',*out.glob('smali*')]:
     for file in folder.rglob('*'):
@@ -80,6 +82,10 @@ for child in list(root):
         'android.permission.CHANGE_WIFI_STATE']:
         root.remove(child)
 application=root.find('application')
+ET.SubElement(application,'provider',{
+    android+'name':'com.lumakeys.bootstrap.BootstrapProvider',
+    android+'authorities':args.application_id+'.bundled_defaults',
+    android+'exported':'false',android+'initOrder':'100'})
 for child in list(application):
     if child.tag=='meta-data' and child.get(android+'name') in ['com.android.vending.splits.required','com.android.vending.splits','com.android.stamp.source','com.android.stamp.type']:
         application.remove(child)

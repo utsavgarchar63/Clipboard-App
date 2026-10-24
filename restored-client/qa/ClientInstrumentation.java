@@ -89,7 +89,8 @@ public final class ClientInstrumentation extends Instrumentation {
           if (screen[0].equals("diy")) {
             long until = SystemClock.uptimeMillis() + 12000;
             JSONObject state = diyAssets(activity);
-            while (!state.optBoolean("normal_key_bitmap_loaded")
+            while ((!state.optBoolean("normal_key_bitmap_loaded")
+                    || !state.optBoolean("bundled_diy_complete"))
                 && SystemClock.uptimeMillis() < until) {
               SystemClock.sleep(200);
               state = diyAssets(activity);
@@ -198,6 +199,18 @@ public final class ClientInstrumentation extends Instrumentation {
 
   private JSONObject diyAssets(Activity activity) throws Exception {
     JSONObject state = new JSONObject();
+    File defaults = new File(getTargetContext().getFilesDir(), "DIY/DefaultData");
+    boolean complete = true;
+    for (String name :
+        new String[] {
+          "default_key/data.json",
+          "default_key/drawable/normal_key.png",
+          "diy_default/data.json",
+          "diy_love/data.json",
+          "diy_love/Radhistone.ttf",
+          "diy_love/key/drawable/normal_key.png"
+        }) complete &= new File(defaults, name).isFile();
+    state.put("bundled_diy_complete", complete);
     Field bindingField = activity.getClass().getField("OooOo0O");
     Object binding = bindingField.get(activity);
     if (binding == null) return state;
