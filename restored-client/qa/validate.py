@@ -9,6 +9,7 @@ failed=[s['screen'] for s in screens if not s.get('opened')]
 if len(screens)!=8:failed.append('incomplete screen inspection')
 keyboard=next((s for s in screens if s['screen']=='keyboard'),{})
 if not keyboard.get('own_keyboard_visible'):failed.append('rebuilt input method not visible')
+if not keyboard.get('template',{}).get('selected_model_found'):failed.append('Luma Classic template was not selected and extracted')
 key_report=folder/'keyboard-acceptance.json'
 key_checks=json.loads(key_report.read_text(encoding='utf-8')) if key_report.exists() else []
 if len(key_checks)!=9:failed.append('incomplete source keyboard acceptance checks')

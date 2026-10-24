@@ -1,0 +1,13 @@
+{
+  "theme_name": "Luma Classic",
+  "keyboard_key_data": {
+    "dot_key_normal": "dot_key_normal.png",
+    "dot_key_hover": "dot_key_hover.png"
+  },
+  "keyboard_topbar_data": {
+    "convienent_topbar_bg": "convienent_topbar_bg_.jpg"
+  },
+  "key_icon_replacements": {
+    "key_icon_settings": "key_icon_settings.png"
+  }
+}

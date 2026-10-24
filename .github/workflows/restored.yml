@@ -43,6 +43,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/LumaKeyboard-restored-offline-debug.apk
           cp .restored-work/client/RESTORATION.json artifacts/RESTORATION.json
           cp .restored-work/client/PREVIEW_CACHE.json artifacts/PREVIEW_CACHE.json
+          cp .restored-work/client/TEMPLATE.json artifacts/TEMPLATE.json
           python3 restored-client/qa/build.py
       - name: Enable emulator acceleration
         run: |
@@ -60,9 +61,7 @@ jobs:
           script: |
             python3 scripts/reference_probe.py probe --apk artifacts/LumaKeyboard-restored-offline-debug.apk --package com.lumakeys.android.restored --output restored-runtime
             adb -s emulator-5554 install -r .tools/client-qa-build/client-qa.apk
-            adb -s emulator-5554 shell am instrument -w -r com.lumakeys.android.restored.test/com.lumakeys.qa.ClientInstrumentation > artifacts/restored-instrumentation.txt
-            adb -s emulator-5554 pull /sdcard/Android/data/com.lumakeys.android.restored/files/client-qa artifacts/restored-client-qa
-            adb -s emulator-5554 logcat -b crash -d > artifacts/restored-client-crashes.txt
+            python3 restored-client/qa/run.py
             python3 restored-client/qa/validate.py
       - name: Upload research client and evidence
         if: always()
@@ -73,10 +72,13 @@ jobs:
             artifacts/LumaKeyboard-restored-offline-debug.apk
             artifacts/RESTORATION.json
             artifacts/PREVIEW_CACHE.json
+            artifacts/TEMPLATE.json
             artifacts/restored-runtime/
             artifacts/restored-client-qa/
             artifacts/restored-instrumentation.txt
             artifacts/restored-client-crashes.txt
+            artifacts/restored-activity-state.txt
+            artifacts/restored-client-logcat.txt
             artifacts/restored-screen-summary.json
           if-no-files-found: warn
           retention-days: 14

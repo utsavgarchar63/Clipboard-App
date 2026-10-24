@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import xml.etree.ElementTree as ET
+from build_template import build as build_template
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -45,7 +46,12 @@ for split in ['config.xhdpi','config.armeabi_v7a']:
             if not file.is_file() or (kind=='res' and file.parent.name.startswith('values')):continue
             target=out/kind/file.relative_to(source_folder)
             target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,target)
-changes=[]
+template_path=out/'assets/DefaultTheme/Default.zip'
+template_source_hash=hashlib.sha256(template_path.read_bytes()).hexdigest()
+template_receipt=build_template(template_path,template_path)
+template_receipt['source_sha256']=template_source_hash
+(out/'TEMPLATE.json').write_text(json.dumps(template_receipt,indent=2),encoding='utf-8')
+changes=['assets/DefaultTheme/Default.zip']
 for folder in [out/'res',*out.glob('smali*')]:
     for file in folder.rglob('*'):
         if file.suffix not in ['.xml','.smali']:continue

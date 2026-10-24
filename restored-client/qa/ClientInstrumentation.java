@@ -81,9 +81,13 @@ public final class ClientInstrumentation extends Instrumentation {
           Class<?> target = Class.forName(screen[1], true, getTargetContext().getClassLoader());
           Intent intent =
               new Intent(getTargetContext(), target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-          startActivitySync(intent);
+          // The recovered UI has continuously animated views. startActivitySync
+          // waits for global UI idleness indefinitely; observe resumed/focused
+          // activity state instead so the test has an explicit deadline.
+          runOnMainSync(() -> getTargetContext().startActivity(intent));
           activity = await(screen[1]);
           if (screen[0].equals("keyboard")) {
+            check.put("template", templateState());
             Activity editorActivity = activity;
             runOnMainSync(
                 () -> {
@@ -153,6 +157,32 @@ public final class ClientInstrumentation extends Instrumentation {
       SystemClock.sleep(100);
     }
     throw new AssertionError("Activity did not gain focus: " + className);
+  }
+
+  private JSONObject templateState() throws Exception {
+    JSONObject state = new JSONObject();
+    state.put("expected_name", "Luma Classic");
+    state.put("selected_model_found", false);
+    File directory = new File(getTargetContext().getApplicationInfo().dataDir, "shared_prefs");
+    File[] preferences = directory.listFiles();
+    if (preferences == null) return state;
+    for (File file : preferences) {
+      if (!file.getName().endsWith(".xml")) continue;
+      String name = file.getName().substring(0, file.getName().length() - 4);
+      for (Object value : getTargetContext().getSharedPreferences(name, 0).getAll().values()) {
+        if (!(value instanceof String)) continue;
+        String text = (String) value;
+        if (!text.contains("\"theme_name\"") || !text.contains("Luma Classic")) continue;
+        JSONObject model = new JSONObject(text);
+        if (!model.has("theme_path")) continue;
+        File portrait = new File(model.getString("theme_path"), "normal_key.png");
+        File landscape = new File(model.optString("land_theme_path"), "normal_key.png");
+        state.put("selected_model_found", portrait.isFile() && landscape.isFile());
+        state.put("portrait_key_present", portrait.isFile());
+        state.put("landscape_key_present", landscape.isFile());
+      }
+    }
+    return state;
   }
 
   private boolean ownImeVisible() {
@@ -286,7 +316,6 @@ public final class ClientInstrumentation extends Instrumentation {
           manager.restartInput(editor);
           manager.showSoftInput(editor, InputMethodManager.SHOW_IMPLICIT);
         });
-    waitForIdleSync();
     SystemClock.sleep(750);
   }
 
@@ -355,7 +384,6 @@ public final class ClientInstrumentation extends Instrumentation {
     getUiAutomation().injectInputEvent(up, true);
     down.recycle();
     up.recycle();
-    waitForIdleSync();
     SystemClock.sleep(220);
   }
 

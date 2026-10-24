@@ -15,3 +15,5 @@ artifacts/photo-import-fixture.png
 *.keystore
 artifacts/*.aab
 artifacts/reference-runtime/
+**/__pycache__/
+artifacts/LumaClassic-template.zip
