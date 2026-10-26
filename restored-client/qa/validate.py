@@ -43,6 +43,8 @@ if not stickers.get('passed'):failed.append('Sticker detail/preview/Add flow fai
 panels_report=folder/'keyboard-panels-acceptance.json'
 panels=json.loads(panels_report.read_text(encoding='utf-8')) if panels_report.exists() else []
 if len(panels)!=2 or any(not item.get('passed') for item in panels):failed.append('Clipboard or Emoji touch/insertion flow failed')
+emoji=next((item for item in panels if item.get('unicode_nonempty_verified')), {})
+if not emoji.get('settled_inserted_text_verified') or not emoji.get('unicode_codepoints'):failed.append('nonempty settled Emoji text insertion is unverified')
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
 result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'failed':failed,'scope':'Core keyboard, catalog and DIY checks; actual online/offline thumbnail and Store routes; Sticker preview/Add; Clipboard paste and Emoji insertion; Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}

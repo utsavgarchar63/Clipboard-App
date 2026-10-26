@@ -31,6 +31,10 @@ if payload(tested) != payload(delivery):
 summary = json.loads((source / 'restored-screen-summary.json').read_text(encoding='utf-8'))
 if summary['failed']:
     raise SystemExit('Cannot export a passing delivery from failed device checks')
+emoji = next((item for item in summary.get('keyboard_panels', [])
+              if item.get('unicode_nonempty_verified')), {})
+if not emoji.get('unicode_codepoints') or not emoji.get('settled_inserted_text_verified'):
+    raise SystemExit('Nonempty, settled Emoji insertion must be verified before delivery export')
 if (source / 'restored-client-crashes.txt').read_text(encoding='utf-8').strip():
     raise SystemExit('Inspect the nonempty crash record before exporting delivery')
 device = json.loads((source / 'restored-client-qa/device-context.json').read_text(encoding='utf-8'))

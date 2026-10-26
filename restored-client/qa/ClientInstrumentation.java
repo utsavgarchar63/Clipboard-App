@@ -716,11 +716,19 @@ public final class ClientInstrumentation extends Instrumentation {
       Object sourceEmoji = cell.getClass().getMethod("getEmoji").invoke(cell);
       if (sourceEmoji == null) throw new AssertionError("Emoji cell has no source model");
       String expected = sourceEmoji.toString();
+      if (expected.isEmpty()) throw new AssertionError("Visible Emoji model has empty Unicode; insertion cannot be certified");
       tapView(cell);
+      expect(editor, expected);
+      SystemClock.sleep(300);
       expect(editor, expected);
       JSONObject inserted = new JSONObject();
       inserted.put("check", "Original Emoji picker cell touch inserts its actual source Unicode into external editor");
       inserted.put("passed", true); checks.put(inserted);
+      JSONArray points = new JSONArray();
+      expected.codePoints().forEach(points::put);
+      inserted.put("unicode_codepoints", points);
+      inserted.put("unicode_nonempty_verified", true);
+      inserted.put("settled_inserted_text_verified", true);
       capture("keyboard-emoji");
     } catch (Throwable error) {
       JSONObject failure = new JSONObject(); failure.put("check", "Clipboard/Emoji keyboard panels");
