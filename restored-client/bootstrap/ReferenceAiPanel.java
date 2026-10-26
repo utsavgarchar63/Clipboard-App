@@ -17,6 +17,8 @@ public final class ReferenceAiPanel {
   private final View root;
   private final InputMethodService ime;
   private View composer;
+  private View composerContainer;
+  private int previousContainerMinimumHeight;
 
   private ReferenceAiPanel(View root, InputMethodService ime) {
     this.root = root;
@@ -54,11 +56,20 @@ public final class ReferenceAiPanel {
         guideline.getClass().getMethod("setGuidelinePercent", float.class).invoke(guideline, 1f / 7f);
       slot.setVisibility(View.VISIBLE);
       button.setContentDescription(text(root, "ask_ai", "Composer"));
-      button.setOnClickListener(view -> panel.open());
+      View.OnClickListener open = view -> {
+        Log.i("LumaAi", "Reference Composer control clicked");
+        panel.open();
+      };
+      slot.setOnClickListener(open);
+      button.setOnClickListener(open);
+      slot.bringToFront();
       root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
         // Source theme/menu rebinding can reset this otherwise hidden slot.
         if (slot.getVisibility() != View.VISIBLE) slot.setVisibility(View.VISIBLE);
         if (button.getVisibility() != View.VISIBLE) button.setVisibility(View.VISIBLE);
+        // Keep the icon and its complete source slot actionable after menu rebinding.
+        slot.setOnClickListener(open);
+        button.setOnClickListener(open);
         if (slot.getWidth() == 0 && guideline != null) {
           try { guideline.getClass().getMethod("setGuidelinePercent", float.class).invoke(guideline, 1f / 7f); }
           catch (ReflectiveOperationException ignored) { }
@@ -105,7 +116,10 @@ public final class ReferenceAiPanel {
 
   private void open() {
     try {
-      if (sensitiveEditor()) return;
+      if (sensitiveEditor()) {
+        Log.i("LumaAi", "Reference Composer excluded for sensitive or unavailable editor");
+        return;
+      }
       composer = view("layComposerSection");
       if (composer == null) {
         View stub = view("vsLayAskAi");
@@ -118,6 +132,21 @@ public final class ReferenceAiPanel {
         // The source shell sits in a wrap-content IME container. Preserve its
         // actual keyboard width when hiding the keyboard beneath the panel.
         composer.getLayoutParams().width = keyboard.getWidth();
+        composer.requestLayout();
+      }
+      // The include overrides the source shell's fixed height with wrap_content,
+      // and its lower anchor is the keyboard that is hidden below. Preserve the
+      // original _260sdp shell height so that wrap-content ancestors do not collapse.
+      int heightId = root.getContext().getResources().getIdentifier(
+          "_260sdp", "dimen", root.getContext().getPackageName());
+      if (heightId != 0 && composer.getParent() instanceof View) {
+        int height = root.getContext().getResources().getDimensionPixelSize(heightId);
+        if (composerContainer == null) {
+          composerContainer = (View) composer.getParent();
+          previousContainerMinimumHeight = composerContainer.getMinimumHeight();
+        }
+        composer.getLayoutParams().height = height;
+        composerContainer.setMinimumHeight(height);
         composer.requestLayout();
       }
       visible("clLayKeyboard", false);
@@ -137,6 +166,8 @@ public final class ReferenceAiPanel {
       // No provider/account is configured. In particular, no original service
       // credential, canned result, invented quota or purchase state is used.
       click("tv_composer_insert", v -> insertResult());
+      composer.post(() -> Log.i("LumaAi", "Reference Composer layout shown=" + composer.isShown()
+          + " size=" + composer.getWidth() + "x" + composer.getHeight()));
     } catch (Exception error) {
       Log.e("LumaAi", "Could not open the recovered Composer panel", error);
       close();
@@ -180,6 +211,10 @@ public final class ReferenceAiPanel {
 
   private void close() {
     if (composer != null) composer.setVisibility(View.GONE);
+    if (composerContainer != null) {
+      composerContainer.setMinimumHeight(previousContainerMinimumHeight);
+      composerContainer = null;
+    }
     visible("clLayKeyboard", true);
     root.requestLayout();
   }
