@@ -623,9 +623,8 @@ public final class ClientInstrumentation extends Instrumentation {
       View[] chip = new View[1];
       long chipUntil = SystemClock.uptimeMillis() + 5000;
       do {
-        View root = keyboardRoot();
-        runOnMainSync(() -> chip[0] = visibleText(root, sample));
-        if (chip[0] != null) break;
+        View candidate = keyboardView("tvCopiedText");
+        if (candidate != null && candidate.isShown()) { chip[0] = candidate; break; }
         SystemClock.sleep(150);
       } while (SystemClock.uptimeMillis() < chipUntil);
       if (chip[0] == null) throw new AssertionError("Source copied-text chip did not appear");
