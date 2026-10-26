@@ -94,6 +94,11 @@ The new checks inspect all four Store tabs online and offline and test actual Ad
 and excludes password editors. No AI provider is configured, so Generate displays
 an explicit unavailable state and sends no text. UI checks never certify generation.
 
+`clipboard_features.py` fixes the recovered Turn On Clipboard button's missing
+preference write. The change happens only after that explicit action. Its regression
+disables history, taps Turn On, copies text, uses the copied-text chip, then reopens
+history and pastes the saved row. `CLIPBOARD_FEATURES.json` records the source patch.
+
 The supplied archive contains ARMv7 libraries. The matching signed 2.5.5 ARM64
 variant has byte-identical DEX code and provides eleven counterparts, recorded
 in [`native/`](native/README.md). `native_support.py` verifies their hashes,

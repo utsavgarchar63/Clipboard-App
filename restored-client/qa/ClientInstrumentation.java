@@ -604,8 +604,17 @@ public final class ClientInstrumentation extends Instrumentation {
       SystemClock.sleep(1000);
       tapView(keyboardView("ivClipboard"));
       SystemClock.sleep(700);
+      View historySwitch = keyboardView("switch_turn_on_clipboard");
+      if (!(historySwitch instanceof android.widget.CompoundButton))
+        throw new AssertionError("Original Clipboard opt-in switch is missing");
+      if (((android.widget.CompoundButton) historySwitch).isChecked()) {
+        tapView(historySwitch);
+        SystemClock.sleep(400);
+      }
       View enable = keyboardView("bn_turn_on_clipboard");
-      if (enable != null && enable.isShown()) { tapView(enable); SystemClock.sleep(500); }
+      if (enable == null || !enable.isShown()) throw new AssertionError("Clipboard Turn On action did not appear after disabling history");
+      tapView(enable);
+      SystemClock.sleep(500);
       String sample = "Luma clipboard acceptance";
       runOnMainSync(() -> ((android.content.ClipboardManager) getTargetContext().getSystemService(
           android.content.Context.CLIPBOARD_SERVICE)).setPrimaryClip(android.content.ClipData.newPlainText("QA", sample)));
@@ -638,7 +647,7 @@ public final class ClientInstrumentation extends Instrumentation {
       tapView(clip[0]);
       expect(editor, sample);
       JSONObject clipboard = new JSONObject();
-      clipboard.put("check", "Clipboard opt-in, inline chip paste, history reopen and actual history-row paste into external editor");
+      clipboard.put("check", "Clipboard disabled then explicitly re-enabled, inline chip paste, history reopen and actual history-row paste into external editor");
       clipboard.put("passed", true); checks.put(clipboard);
       capture("keyboard-clipboard");
       tapView(keyboardView("img_clipboard_back"));

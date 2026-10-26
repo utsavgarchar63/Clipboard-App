@@ -57,6 +57,7 @@ jobs:
           cp .restored-work/client/OFFLINE_THEME_DETAILS.json artifacts/OFFLINE_THEME_DETAILS.json
           cp .restored-work/client/STICKER_CACHE.json artifacts/STICKER_CACHE.json
           cp .restored-work/client/KEYBOARD_FEATURES.json artifacts/KEYBOARD_FEATURES.json
+          cp .restored-work/client/CLIPBOARD_FEATURES.json artifacts/CLIPBOARD_FEATURES.json
       - name: Save built candidate for a fresh device runner
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -77,6 +78,7 @@ jobs:
             artifacts/OFFLINE_THEME_DETAILS.json
             artifacts/STICKER_CACHE.json
             artifacts/KEYBOARD_FEATURES.json
+            artifacts/CLIPBOARD_FEATURES.json
           if-no-files-found: warn
           retention-days: 14
   device:

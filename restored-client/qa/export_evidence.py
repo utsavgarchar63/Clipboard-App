@@ -45,7 +45,7 @@ for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.jso
              'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json']:
     shutil.copyfile(source / 'restored-client-qa' / name, output / name)
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
-             'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json',
+             'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',
              'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json']:
     shutil.copyfile(source / name, output / name)
 shutil.copyfile(source / 'restored-screen-summary.json', output / 'summary.json')

@@ -1,11 +1,20 @@
 """Package reviewed listing files; never include app configuration or private keys."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 store = ROOT / 'store'
+parser = argparse.ArgumentParser()
+parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/LumaKeyboard-store-DRAFT.zip')
+args = parser.parse_args()
+target = args.output.resolve()
+if not target.is_relative_to((ROOT / 'artifacts').resolve()) or target.suffix != '.zip':
+    raise SystemExit('The draft ZIP must stay inside artifacts')
+if target.exists():
+    raise SystemExit('Choose a new versioned draft ZIP to preserve previous deliveries')
 validation = json.loads((store / 'validation.json').read_text(encoding='utf-8'))
 provenance = json.loads((store / 'screenshots/provenance.json').read_text(encoding='utf-8'))
 if not validation['asset_checks_passed'] or validation['phone_screenshots'] != 8:
@@ -19,7 +28,6 @@ for item in validation['assets'] + provenance['exports']:
     if not path.is_relative_to(store.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']:
         raise ValueError('Reviewed asset changed: ' + item['file'])
     files.append(path)
-target = ROOT / 'artifacts/LumaKeyboard-store-DRAFT.zip'
 with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
     for path in files:
         archive.write(path, path.relative_to(store).as_posix())

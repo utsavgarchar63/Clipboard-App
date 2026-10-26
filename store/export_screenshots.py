@@ -19,6 +19,9 @@ parser.add_argument('--theme-capture', type=Path,
                     help='Optional fully loaded Themes capture from the same run\'s restored-runtime folder')
 args = parser.parse_args()
 folder = args.evidence.resolve()
+summary = json.loads((folder.parent / 'restored-screen-summary.json').read_text(encoding='utf-8'))
+if summary.get('failed') != []:
+    raise SystemExit('Resolve the current device-suite failures before exporting listing screenshots')
 theme_capture = args.theme_capture.resolve() if args.theme_capture else None
 if theme_capture:
     if not theme_capture.is_relative_to((folder.parent / 'restored-runtime').resolve()):

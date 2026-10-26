@@ -22,6 +22,7 @@ from offline_diy import apply as apply_offline_diy
 from offline_store import apply as apply_offline_store
 from offline_theme_details import apply as apply_offline_theme_details
 from keyboard_features import apply as apply_keyboard_features
+from clipboard_features import apply as apply_clipboard_features
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -98,6 +99,8 @@ store_receipt=apply_offline_store(out)
 changes.extend(item['path'] for item in store_receipt['changes'] if item['path'] not in changes)
 keyboard_receipt=apply_keyboard_features(out)
 changes.append(keyboard_receipt['path'])
+clipboard_receipt=apply_clipboard_features(out)
+changes.extend(item['path'] for item in clipboard_receipt['changes'] if item['path'] not in changes)
 transport_receipt=apply_offline_transport(out)
 changes.append(transport_receipt['path'])
 ET.register_namespace('android','http://schemas.android.com/apk/res/android')
