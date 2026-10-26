@@ -653,16 +653,23 @@ public final class ClientInstrumentation extends Instrumentation {
       if (enable == null || !enable.isShown()) throw new AssertionError("Clipboard Turn On action did not appear after disabling history");
       tapView(enable);
       SystemClock.sleep(500);
+      if (!((android.widget.CompoundButton) historySwitch).isChecked())
+        throw new AssertionError("Turn On did not restore the Clipboard switch");
+      // Copy normally happens outside this panel. Return to the keys before
+      // exercising the source's separate inline copied-text chip.
+      tapView(keyboardView("img_clipboard_back"));
+      SystemClock.sleep(400);
       String sample = "Luma clipboard acceptance";
       runOnMainSync(() -> ((android.content.ClipboardManager) getTargetContext().getSystemService(
           android.content.Context.CLIPBOARD_SERVICE)).setPrimaryClip(android.content.ClipData.newPlainText("QA", sample)));
-      // The source deliberately switches to its inline copied-text chip when
-      // clipboard content changes. Exercise that real path before reopening history.
+      // The source shortens the chip label; insertion must retain the full text.
       View[] chip = new View[1];
       long chipUntil = SystemClock.uptimeMillis() + 5000;
       do {
         View candidate = keyboardView("tvCopiedText");
-        if (candidate != null && candidate.isShown()) { chip[0] = candidate; break; }
+        Rect visible = new Rect();
+        if (candidate != null && candidate.isShown() && candidate.getGlobalVisibleRect(visible)
+            && !visible.isEmpty()) { chip[0] = candidate; break; }
         SystemClock.sleep(150);
       } while (SystemClock.uptimeMillis() < chipUntil);
       if (chip[0] == null) throw new AssertionError("Source copied-text chip did not appear");
