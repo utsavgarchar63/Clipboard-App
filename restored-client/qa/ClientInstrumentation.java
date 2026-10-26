@@ -436,7 +436,15 @@ public final class ClientInstrumentation extends Instrumentation {
         for (Method method : switcher.getMethods())
           if (method.getParameterCount() == 0 && main.isAssignableFrom(method.getReturnType())) {
             View keyboard = (View) method.invoke(manager);
-            if (keyboard != null && keyboard.isShown()) { root[0] = keyboard.getRootView(); break; }
+            // Source panels can hide the key grid while retaining its attached
+            // input-view window. Inspect that actual window, including its panels.
+            if (keyboard != null && keyboard.isAttachedToWindow()) {
+              View window = keyboard.getRootView();
+              if (window.isShown() && window.getWindowVisibility() == View.VISIBLE) {
+                root[0] = window;
+                break;
+              }
+            }
           }
       } catch (Throwable error) { problem[0] = error; }
     });
@@ -739,7 +747,19 @@ public final class ClientInstrumentation extends Instrumentation {
 
   private void tapView(View view) {
     Rect bounds = new Rect();
-    runOnMainSync(() -> view.getGlobalVisibleRect(bounds));
+    runOnMainSync(() -> {
+      if (view == null || !view.isShown() || !view.getGlobalVisibleRect(bounds)) return;
+      // View's global rectangle is in its root/window coordinate space. The
+      // IME window can start partway down the screen after a panel resize.
+      int[] screen = new int[2];
+      int[] window = new int[2];
+      view.getLocationOnScreen(screen);
+      view.getLocationInWindow(window);
+      bounds.offset(screen[0] - window[0], screen[1] - window[1]);
+      android.util.Log.i("ClientQA", "Tap view=" + Integer.toHexString(view.getId())
+          + " screenBounds=" + bounds.toShortString() + " windowOffset="
+          + (screen[0] - window[0]) + "," + (screen[1] - window[1]));
+    });
     if (bounds.isEmpty()) throw new AssertionError("Cannot tap an invisible source view");
     tapPoint(bounds.centerX(), bounds.centerY());
   }
@@ -1226,7 +1246,7 @@ public final class ClientInstrumentation extends Instrumentation {
           manager.restartInput(editor);
           manager.showSoftInput(editor, InputMethodManager.SHOW_IMPLICIT);
         });
-    SystemClock.sleep(750);
+    SystemClock.sleep(1000);
   }
 
   private void expect(EditText editor, String expected) {
