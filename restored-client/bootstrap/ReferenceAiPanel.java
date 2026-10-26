@@ -35,7 +35,14 @@ public final class ReferenceAiPanel {
         if (next == context) break;
         context = next;
       }
-      if (service == null) return;
+      if (service == null) {
+        Class<?> controller = Class.forName("com.grow.fotoaikeyboard.o0oo0Ooo.oO00O0o", true,
+                                            root.getContext().getClassLoader());
+        Object owner = controller.getField("Ooooooo").get(null);
+        Object sourceService = controller.getField("BsUTWEAMAI").get(owner);
+        if (sourceService instanceof InputMethodService) service = (InputMethodService) sourceService;
+      }
+      if (service == null) { Log.w("LumaAi", "Source IME service is not attached"); return; }
       int marker = id(root, "flAskAiSlot");
       View button = root.findViewById(id(root, "ivAskAi"));
       View slot = root.findViewById(marker);
@@ -49,6 +56,13 @@ public final class ReferenceAiPanel {
       button.setContentDescription(text(root, "ask_ai", "Composer"));
       button.setOnClickListener(view -> panel.open());
       root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+        // Source theme/menu rebinding can reset this otherwise hidden slot.
+        if (slot.getVisibility() != View.VISIBLE) slot.setVisibility(View.VISIBLE);
+        if (button.getVisibility() != View.VISIBLE) button.setVisibility(View.VISIBLE);
+        if (slot.getWidth() == 0 && guideline != null) {
+          try { guideline.getClass().getMethod("setGuidelinePercent", float.class).invoke(guideline, 1f / 7f); }
+          catch (ReflectiveOperationException ignored) { }
+        }
         boolean allowed = !panel.sensitiveEditor();
         if (button.isEnabled() != allowed) {
           button.setEnabled(allowed);
@@ -60,6 +74,7 @@ public final class ReferenceAiPanel {
           panel.close();
         }
       });
+      Log.i("LumaAi", "Reference Composer attached to source IME");
     } catch (Exception error) {
       Log.e("LumaAi", "Could not attach the reference Composer control", error);
     }

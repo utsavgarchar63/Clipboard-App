@@ -1,0 +1,66 @@
+"""Export passing device evidence only when delivery has the identical app payload."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import zipfile
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--source-dir', type=Path, required=True)
+parser.add_argument('--delivered-apk', type=Path, required=True)
+parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--run-url', required=True)
+args = parser.parse_args()
+source = args.source_dir.resolve()
+delivery = args.delivered_apk.resolve()
+output = args.output.resolve()
+
+
+def payload(path):
+    with zipfile.ZipFile(path) as archive:
+        return {item.filename: hashlib.sha256(archive.read(item)).hexdigest()
+                for item in archive.infolist() if not item.is_dir()
+                and not re.fullmatch(r'META-INF/[^/]+\.(?:SF|RSA|DSA|EC|MF)', item.filename, re.I)}
+
+
+tested = source / 'LumaKeyboard-restored-offline-debug.apk'
+if payload(tested) != payload(delivery):
+    raise SystemExit('Device-tested and delivered application payloads differ')
+summary = json.loads((source / 'restored-screen-summary.json').read_text(encoding='utf-8'))
+if summary['failed']:
+    raise SystemExit('Cannot export a passing delivery from failed device checks')
+if (source / 'restored-client-crashes.txt').read_text(encoding='utf-8').strip():
+    raise SystemExit('Inspect the nonempty crash record before exporting delivery')
+device = json.loads((source / 'restored-client-qa/device-context.json').read_text(encoding='utf-8'))
+if device.get('version_code') != 97 or device.get('version_name') != '2.5.5-luma.1':
+    raise SystemExit('Expected evidence for the new build 97')
+if output.exists():
+    raise SystemExit('Choose a new evidence folder to preserve previous deliveries')
+output.mkdir(parents=True)
+for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.json',
+             'theme-acceptance.json', 'diy-tabs.json', 'diy-save-acceptance.json',
+             'device-context.json', 'navigation-acceptance.json', 'keyboard-ai-acceptance.json',
+             'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json']:
+    shutil.copyfile(source / 'restored-client-qa' / name, output / name)
+for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
+             'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json',
+             'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json']:
+    shutil.copyfile(source / name, output / name)
+shutil.copyfile(source / 'restored-screen-summary.json', output / 'summary.json')
+report = {
+    'application_id': 'com.lumakeys.android.restored',
+    'version_code': device['version_code'], 'version_name': device['version_name'],
+    'evidence_run': args.run_url, 'device_checks_passed': True, 'client_crashes_observed': 0,
+    'tested_apk_sha256': hashlib.sha256(tested.read_bytes()).hexdigest(),
+    'delivered_apk': delivery.name, 'delivered_apk_sha256': hashlib.sha256(delivery.read_bytes()).hexdigest(),
+    'tested_and_delivered_application_payload_hashes_identical': True,
+    'test_details': str(output / 'summary.json'),
+    'ai_generation_verified': False, 'full_feature_parity_verified': False,
+    'release_ready': False, 'zero_bug_guarantee': False,
+    'remaining': ['Owned AI/translation/GIF/auth/billing services and accounts',
+                  'Physical ARM64 and 16 KB runtime checks',
+                  'Complete editor/language/lifecycle/UI acceptance', 'Play Console release setup']}
+(output / 'delivery-validation.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+print(json.dumps(report, indent=2))

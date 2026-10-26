@@ -51,6 +51,25 @@ def apply(project: Path) -> dict:
     changes.append({'path': file.relative_to(project).as_posix(), 'before': hashlib.sha256(original.encode()).hexdigest(),
                     'after': hashlib.sha256(updated.encode()).hexdigest(),
                     'scope': 'Allow original Glide pipeline to render bundled full-size preview while offline'})
+    file = project / 'smali_classes3/com/grow/fotoaikeyboard/presentation/theme_details/views/ThemeDetailsActivity.smali'
+    original = file.read_text(encoding='utf-8')
+    entry = '.method public final OooOo(ZLjava/lang/Throwable;)V\n    .locals 3\n'
+    if original.count(entry) != 1:
+        raise ValueError('Expected one original theme no-data state method')
+    guard = '''
+    # A comments/recommendation failure must not erase valid primary theme data.
+    if-eqz p1, :luma_original_no_data
+    iget-object v0, p0, Lcom/grow/fotoaikeyboard/presentation/theme_details/views/ThemeDetailsActivity;->Oooo00o:Lcom/example/basemodule/di/apiModels/ThemeDetailsDataResponse;
+    if-eqz v0, :luma_original_no_data
+    invoke-virtual {p0}, Lcom/grow/fotoaikeyboard/presentation/theme_details/views/ThemeDetailsActivity;->Oooo0o0()V
+    const/4 p1, 0x0
+    :luma_original_no_data
+'''
+    updated = original.replace(entry, entry + guard)
+    file.write_text(updated, encoding='utf-8')
+    changes.append({'path': file.relative_to(project).as_posix(), 'before': hashlib.sha256(original.encode()).hexdigest(),
+                    'after': hashlib.sha256(updated.encode()).hexdigest(),
+                    'scope': 'Retain valid primary theme UI when a secondary private request fails; missing primary IDs still show no-data'})
     receipt = {'changes': changes, 'runtime_verified': False,
                'scope': 'Theme detail loading and real catalog recommendations; no generated user/server state'}
     (project / 'OFFLINE_THEME_DETAILS.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')

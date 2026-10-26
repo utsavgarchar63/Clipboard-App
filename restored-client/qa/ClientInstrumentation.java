@@ -532,14 +532,36 @@ public final class ClientInstrumentation extends Instrumentation {
       capture("sticker-pack-detail");
       Activity current = detail;
       View[] add = new View[1];
-      runOnMainSync(() -> add[0] = visibleText(current.getWindow().getDecorView(), "ADD"));
-      if (add[0] == null) throw new AssertionError("Original Sticker Add button did not appear");
+      runOnMainSync(() -> {
+        add[0] = visibleText(current.getWindow().getDecorView(), "ADD");
+        if (add[0] == null) add[0] = visibleText(current.getWindow().getDecorView(), "Unlock");
+      });
+      if (add[0] == null) throw new AssertionError("Original Sticker Add/Unlock button did not appear");
+      boolean unlock = add[0] instanceof android.widget.TextView
+          && "Unlock".equalsIgnoreCase(((android.widget.TextView) add[0]).getText().toString());
       tapView(add[0]);
+      if (unlock) {
+        AccessibilityNodeInfo choice = null;
+        until = SystemClock.uptimeMillis() + 10000;
+        do {
+          for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
+            choice = nodeWithText(window.getRoot(), "Free Unlock", "Download");
+            if (choice != null) break;
+          }
+          if (choice != null) break;
+          SystemClock.sleep(200);
+        } while (SystemClock.uptimeMillis() < until);
+        if (choice == null) throw new AssertionError("Original free-pack unlock/download dialog did not appear");
+        Rect bounds = new Rect(); choice.getBoundsInScreen(bounds);
+        tapPoint(bounds.centerX(), bounds.centerY());
+        check.put("source_free_unlock_dialog_used", true);
+      }
       Class<?> database = Class.forName("com.example.basemodule.room.RoomAppSingleton", true, getTargetContext().getClassLoader());
       Object companion = database.getField("OooO0Oo").get(null);
       Object db = companion.getClass().getMethod("OooO0oO", android.content.Context.class).invoke(companion, getTargetContext());
       Object dao = database.getMethod("OooOO0").invoke(db);
       Method downloaded = dao.getClass().getMethod("OooO0o0", String.class);
+      downloaded.setAccessible(true);
       until = SystemClock.uptimeMillis() + 60000;
       boolean installed = false;
       while (SystemClock.uptimeMillis() < until) {
@@ -647,13 +669,28 @@ public final class ClientInstrumentation extends Instrumentation {
     }
   }
 
+  private AccessibilityNodeInfo nodeWithText(AccessibilityNodeInfo node, String... expected) {
+    if (node == null || !node.isVisibleToUser()) return null;
+    if (node.getText() != null) for (String text : expected)
+      if (text.equalsIgnoreCase(node.getText().toString().trim())) return node;
+    for (int index = 0; index < node.getChildCount(); index++) {
+      AccessibilityNodeInfo found = nodeWithText(node.getChild(index), expected);
+      if (found != null) return found;
+    }
+    return null;
+  }
+
   private void tapView(View view) {
     Rect bounds = new Rect();
     runOnMainSync(() -> view.getGlobalVisibleRect(bounds));
     if (bounds.isEmpty()) throw new AssertionError("Cannot tap an invisible source view");
+    tapPoint(bounds.centerX(), bounds.centerY());
+  }
+
+  private void tapPoint(float x, float y) {
     long now = SystemClock.uptimeMillis();
-    MotionEvent down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, bounds.centerX(), bounds.centerY(), 0);
-    MotionEvent up = MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_UP, bounds.centerX(), bounds.centerY(), 0);
+    MotionEvent down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, x, y, 0);
+    MotionEvent up = MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_UP, x, y, 0);
     down.setSource(InputDevice.SOURCE_TOUCHSCREEN); up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
     getUiAutomation().injectInputEvent(down, true); getUiAutomation().injectInputEvent(up, true);
     down.recycle(); up.recycle();
