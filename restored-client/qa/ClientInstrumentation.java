@@ -701,12 +701,13 @@ public final class ClientInstrumentation extends Instrumentation {
       SystemClock.sleep(700);
       View emojiTab = keyboardView("imageViewEmoji");
       if (emojiTab != null && emojiTab.isShown()) tapView(emojiTab);
-      int emojiId = getTargetContext().getResources().getIdentifier("emoji_image", "id", getTargetContext().getPackageName());
+      View picker = keyboardView("emoji_picker");
+      if (picker == null) throw new AssertionError("Original Emoji picker is missing");
+      View grid = (View) picker.getClass().getMethod("getRecyclerView").invoke(picker);
       java.util.ArrayList<View> emoji = new java.util.ArrayList<>();
       until = SystemClock.uptimeMillis() + 10000;
       do {
-        View root = keyboardRoot();
-        runOnMainSync(() -> { emoji.clear(); visibleViews(root, emojiId, emoji); });
+        runOnMainSync(() -> { emoji.clear(); visibleEmojiCells(grid, emoji); });
         if (!emoji.isEmpty()) break;
         SystemClock.sleep(200);
       } while (SystemClock.uptimeMillis() < until);
@@ -738,6 +739,21 @@ public final class ClientInstrumentation extends Instrumentation {
     if (view instanceof ViewGroup) {
       ViewGroup group = (ViewGroup) view;
       for (int i = 0; i < group.getChildCount(); i++) visibleViews(group.getChildAt(i), id, result);
+    }
+  }
+
+  private void visibleEmojiCells(View view, java.util.List<View> result) {
+    Rect bounds = new Rect();
+    if (view == null || !view.isShown() || !view.getGlobalVisibleRect(bounds) || bounds.isEmpty()) return;
+    // The source adapter constructs these cells in Java, without the optional
+    // emoji_item.xml ID. Limit inspection to the picker's real RecyclerView.
+    if (view.getClass().getName().equals("com.grow.emoji.emojiview.view.AXEmojiImageView")) {
+      try { if (view.getClass().getMethod("getEmoji").invoke(view) != null) result.add(view); }
+      catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+    }
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int index = 0; index < group.getChildCount(); index++) visibleEmojiCells(group.getChildAt(index), result);
     }
   }
 
