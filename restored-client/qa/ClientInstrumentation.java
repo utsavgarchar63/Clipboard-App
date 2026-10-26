@@ -464,25 +464,55 @@ public final class ClientInstrumentation extends Instrumentation {
       int buttonId = getTargetContext().getResources().getIdentifier("ivAskAi", "id", getTargetContext().getPackageName());
       View ai = root.findViewById(buttonId);
       if (ai == null || !ai.isShown() || !ai.isEnabled()) throw new AssertionError("Composer toolbar control is hidden");
+      check.put("control_visible", true);
       tapView(ai);
       SystemClock.sleep(1000);
       View input = root.findViewById(getTargetContext().getResources().getIdentifier("et_composer_input", "id", getTargetContext().getPackageName()));
       if (!(input instanceof EditText) || !input.isShown()) throw new AssertionError("Original Composer layout did not open");
       expect((EditText) input, selected);
+      check.put("source_layout_and_selected_text_verified", true);
       capture("keyboard-composer");
       View generate = root.findViewById(getTargetContext().getResources().getIdentifier("btn_composer_generate", "id", getTargetContext().getPackageName()));
       tapView(generate);
       SystemClock.sleep(500);
       View failure = root.findViewById(getTargetContext().getResources().getIdentifier("con_composer_error_state", "id", getTargetContext().getPackageName()));
       if (failure == null || !failure.isShown()) throw new AssertionError("Unconfigured AI must settle into a bounded error state");
+      check.put("bounded_unavailable_state_verified", true);
       capture("keyboard-composer-unavailable");
       View back = root.findViewById(getTargetContext().getResources().getIdentifier("iv_composer_back", "id", getTargetContext().getPackageName()));
       tapView(back);
-      SystemClock.sleep(400);
+      View keyboard = root.findViewById(getTargetContext().getResources().getIdentifier("clLayKeyboard", "id", getTargetContext().getPackageName()));
+      long closeUntil = SystemClock.uptimeMillis() + 5000;
+      boolean[] restored = {false};
+      do {
+        runOnMainSync(() -> {
+          Rect bounds = new Rect();
+          restored[0] = keyboard != null && keyboard.isShown() && keyboard.getWidth() > 0
+              && keyboard.getHeight() > 0 && keyboard.getGlobalVisibleRect(bounds) && !bounds.isEmpty();
+        });
+        if (restored[0]) break;
+        SystemClock.sleep(100);
+      } while (SystemClock.uptimeMillis() < closeUntil);
+      if (!restored[0]) throw new AssertionError("Composer Back did not restore visible keyboard bounds");
+      check.put("back_restored_keyboard", true);
+      capture("keyboard-composer-closed");
       setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD, "private");
-      SystemClock.sleep(500);
+      // Restarting the same editor's input type can dismiss the IME. A real
+      // password-field tap requests it again after that lifecycle transition.
+      tapView(editor);
+      long visibleUntil = SystemClock.uptimeMillis() + 5000;
+      while (!ownImeVisible() && SystemClock.uptimeMillis() < visibleUntil) SystemClock.sleep(100);
+      if (!ownImeVisible()) throw new AssertionError("Password editor tap did not display the source keyboard");
+      SystemClock.sleep(300);
       View sensitiveButton = keyboardRoot().findViewById(buttonId);
       if (sensitiveButton != null && sensitiveButton.isEnabled()) throw new AssertionError("Composer must not collect password editor text");
+      check.put("password_control_disabled", true);
+      runOnMainSync(() -> editor.setSelection(editor.length()));
+      tapKey(97);
+      expect(editor, "privatea");
+      tapKey(-5);
+      expect(editor, "private");
+      check.put("password_typing_after_composer_verified", true);
       check.put("passed", true);
       check.put("checks", "Visible source toolbar control, original Composer layout, selected-text transfer, bounded unconfigured-provider state, back navigation and password restriction");
     } catch (Throwable error) {
