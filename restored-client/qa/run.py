@@ -20,10 +20,10 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
     try:
         subprocess.run(prefix + ['shell', 'am', 'instrument', '-w', '-r',
             'com.lumakeys.android.restored.test/com.lumakeys.qa.ClientInstrumentation'],
-            stdout=log, stderr=subprocess.STDOUT, timeout=360, check=True)
+            stdout=log, stderr=subprocess.STDOUT, timeout=480, check=True)
     except subprocess.TimeoutExpired:
         timed_out = True
-        log.write('\nQA TIMEOUT: six-minute inspection deadline exceeded.\n')
+        log.write('\nQA TIMEOUT: eight-minute inspection deadline exceeded.\n')
     finally:
         # API 30 scoped storage prevents the shell user from reading another
         # UID's Android/data directory. Only this disposable google_apis emulator

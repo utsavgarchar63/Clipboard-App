@@ -46,6 +46,8 @@ public final class BootstrapProvider extends ContentProvider {
   public static boolean useBundledOperation(Object model, Object operation) {
     if (model == null || operation == null) return false;
     String name = model.getClass().getName();
+    if (name.equals("com.grow.fotoaikeyboard.o0oooOo.oO0OOO00")
+        && operation.getClass().getName().equals("com.grow.fotoaikeyboard.o0oooOo.oO00o00")) return true;
     if (Arrays.asList(
         "com.grow.fotoaikeyboard.o0oOOoo0.oOO00O",
         "com.grow.fotoaikeyboard.o0oOOooo.o0O0O0Oo",
@@ -90,6 +92,31 @@ public final class BootstrapProvider extends ContentProvider {
     ClassLoader loader = context.getClassLoader();
     Class<?> gson = Class.forName("com.grow.fotoaikeyboard.o0o000OO.o00Oo0", true, loader);
     Class<?> result = Class.forName("com.example.basemodule.di.apiModels.ThemeDetailsResponse", true, loader);
+    return gson.getMethod("R7N8DF4OVS", Class.class, String.class)
+        .invoke(gson.getDeclaredConstructor().newInstance(), result, response.toString());
+  }
+
+  /** Actual free-pack images and catalog fields recovered from their public ZIPs. */
+  public static Object stickerDetails(Context context, Map<?, ?> query) throws Exception {
+    JSONObject catalog;
+    try (InputStream input = context.getAssets().open("luma_sticker_details.json")) {
+      ByteArrayOutputStream data = new ByteArrayOutputStream();
+      copy(input, data);
+      catalog = new JSONObject(new String(data.toByteArray(), StandardCharsets.UTF_8));
+    }
+    JSONObject selected = null;
+    java.util.Iterator<String> ids = catalog.keys();
+    while (ids.hasNext()) {
+      String id = ids.next();
+      if (query.containsValue(id)) { selected = catalog.getJSONObject(id); break; }
+    }
+    JSONObject response = new JSONObject();
+    response.put("status", selected != null);
+    response.put("message", selected != null ? "Bundled sticker metadata" : "Sticker is not in the bundled catalog");
+    response.put("data", selected != null ? selected : JSONObject.NULL);
+    ClassLoader loader = context.getClassLoader();
+    Class<?> gson = Class.forName("com.grow.fotoaikeyboard.o0o000OO.o00Oo0", true, loader);
+    Class<?> result = Class.forName("com.example.basemodule.di.apiModels.ItemStickerDetailsResponse", true, loader);
     return gson.getMethod("R7N8DF4OVS", Class.class, String.class)
         .invoke(gson.getDeclaredConstructor().newInstance(), result, response.toString());
   }

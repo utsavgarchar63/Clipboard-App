@@ -34,6 +34,7 @@ jobs:
           java -Xmx512m -jar .tools/apktool.jar d .tools/reference-source/config.armeabi_v7a.apk -o .tools/restoration-reference/apktool/config.armeabi_v7a -p .tools/framework -j 2
           python3 restored-client/prepare.py --reference-root .tools/restoration-reference
           python3 restored-client/cache_previews.py --project .restored-work/client
+          python3 restored-client/cache_stickers.py --project .restored-work/client
       - name: Build and sign recovered client APK
         run: |
           mkdir -p artifacts
@@ -52,6 +53,9 @@ jobs:
           cp .restored-work/client/OFFLINE_TRANSPORT.json artifacts/OFFLINE_TRANSPORT.json
           cp .restored-work/client/NATIVE_SUPPORT.json artifacts/NATIVE_SUPPORT.json
           cp .restored-work/client/OFFLINE_DIY.json artifacts/OFFLINE_DIY.json
+          cp .restored-work/client/OFFLINE_STORE.json artifacts/OFFLINE_STORE.json
+          cp .restored-work/client/STICKER_CACHE.json artifacts/STICKER_CACHE.json
+          cp .restored-work/client/KEYBOARD_FEATURES.json artifacts/KEYBOARD_FEATURES.json
       - name: Save built candidate for a fresh device runner
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -68,6 +72,9 @@ jobs:
             artifacts/OFFLINE_TRANSPORT.json
             artifacts/NATIVE_SUPPORT.json
             artifacts/OFFLINE_DIY.json
+            artifacts/OFFLINE_STORE.json
+            artifacts/STICKER_CACHE.json
+            artifacts/KEYBOARD_FEATURES.json
           if-no-files-found: warn
           retention-days: 14
   device:

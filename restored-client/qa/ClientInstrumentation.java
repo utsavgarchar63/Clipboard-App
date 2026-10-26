@@ -166,6 +166,8 @@ public final class ClientInstrumentation extends Instrumentation {
       thumbnailNavigation();
       themeFlow();
       diySaveFlow();
+      keyboardAiPanel();
+      stickerPackFlow();
       result.putString(
           "stream",
           "Client screen inspection saved to " + output + "\n" + checks.toString(2) + "\n");
@@ -283,11 +285,18 @@ public final class ClientInstrumentation extends Instrumentation {
 
   private void thumbnailNavigation() throws Exception {
     JSONArray checks = new JSONArray();
+    for (boolean offline : new boolean[] {false, true}) {
+    shell("cmd connectivity airplane-mode " + (offline ? "enable" : "disable"));
+    shell("svc wifi " + (offline ? "disable" : "enable"));
+    shell("svc data " + (offline ? "disable" : "enable"));
+    SystemClock.sleep(1500);
     for (String[] route : new String[][] {{"home-first", "navigation_home", "0"},
         {"themes-first", "navigation_themes", "0"}, {"themes-fifth", "navigation_themes", "4"},
         {"store-stickers", "navigation_store", "0"}}) {
       JSONObject check = new JSONObject();
       check.put("route", route[0]);
+      check.put("offline", offline);
+      String captureName = (offline ? "offline-" : "online-") + route[0];
       Activity home = null;
       Activity detail = null;
       try {
@@ -300,7 +309,7 @@ public final class ClientInstrumentation extends Instrumentation {
         int navId = getTargetContext().getResources().getIdentifier(route[1], "id", getTargetContext().getPackageName());
         runOnMainSync(() -> activity.findViewById(navId).performClick());
         SystemClock.sleep(2500);
-        capture(route[0] + "-before");
+        capture(captureName + "-before");
         if (route[0].equals("store-stickers")) {
           int[] count = {0};
           long until = SystemClock.uptimeMillis() + 18000;
@@ -311,6 +320,7 @@ public final class ClientInstrumentation extends Instrumentation {
           } while (SystemClock.uptimeMillis() < until);
           check.put("visible_catalog_items", count[0]);
           if (count[0] < 3) throw new AssertionError("Store sticker content did not replace its loader");
+          check.put("tabs", inspectStoreTabs(activity, offline));
         } else {
           int preview = getTargetContext().getResources().getIdentifier("imgSmallPreview", "id", getTargetContext().getPackageName());
           java.util.ArrayList<View> targets = new java.util.ArrayList<>();
@@ -327,18 +337,200 @@ public final class ClientInstrumentation extends Instrumentation {
           if (detail.getClass().getField("Oooo00o").get(detail) == null)
             throw new AssertionError("Actual thumbnail navigation did not resolve theme details");
         }
-        capture(route[0] + "-after");
+        capture(captureName + "-after");
         check.put("passed", true);
       } catch (Throwable error) {
         check.put("passed", false);
         check.put("error", android.util.Log.getStackTraceString(error));
-        capture(route[0] + "-failure");
+        capture(captureName + "-failure");
       } finally {
         if (detail != null) { Activity done = detail; runOnMainSync(done::finish); }
         if (home != null) { Activity done = home; runOnMainSync(done::finish); }
       }
       checks.put(check);
       write("navigation-acceptance.json", checks.toString(2));
+    }
+    }
+    shell("cmd connectivity airplane-mode disable");
+    shell("svc wifi enable");
+    shell("svc data enable");
+    SystemClock.sleep(2000);
+  }
+
+  private void shell(String command) throws Exception {
+    try (java.io.InputStream input = new android.os.ParcelFileDescriptor.AutoCloseInputStream(
+        getUiAutomation().executeShellCommand(command))) {
+      byte[] buffer = new byte[1024];
+      while (input.read(buffer) >= 0) { }
+    }
+  }
+
+  private JSONArray inspectStoreTabs(Activity activity, boolean offline) throws Exception {
+    int id = getTargetContext().getResources().getIdentifier("fragment_view_pager_2", "id", getTargetContext().getPackageName());
+    View pager = activity.findViewById(id);
+    if (pager == null) throw new AssertionError("Original Store pager is missing");
+    Method select = pager.getClass().getMethod("setCurrentItem", int.class);
+    JSONArray result = new JSONArray();
+    String[] names = {"Sticker", "Insta Fonts", "Text Arts", "Kaomoji"};
+    for (int index = 0; index < 4; index++) {
+      final int target = index;
+      Throwable[] error = new Throwable[1];
+      runOnMainSync(() -> { try { select.invoke(pager, target); } catch (ReflectiveOperationException e) { error[0] = e; } });
+      if (error[0] != null) throw new Exception("Cannot select Store tab", error[0]);
+      SystemClock.sleep(1000);
+      int[] items = {0};
+      long until = SystemClock.uptimeMillis() + 15000;
+      do {
+        runOnMainSync(() -> items[0] = visibleCatalogItems(activity.getWindow().getDecorView()));
+        if (items[0] > 0) break;
+        SystemClock.sleep(200);
+      } while (SystemClock.uptimeMillis() < until);
+      JSONObject tab = new JSONObject();
+      tab.put("tab", names[index]); tab.put("items", items[0]); tab.put("passed", items[0] > 0);
+      result.put(tab);
+      capture((offline ? "offline" : "online") + "-store-tab-" + index);
+    }
+    return result;
+  }
+
+  private View keyboardRoot() throws Exception {
+    View[] root = new View[1];
+    Throwable[] problem = new Throwable[1];
+    runOnMainSync(() -> {
+      try {
+        Class<?> main = Class.forName("com.grow.fotoaikeyboard.keyboardBase.keyboard.MainKeyboardView", true,
+                                     getTargetContext().getClassLoader());
+        Class<?> switcher = main.getDeclaredField("o00000o0").getType();
+        Object manager = null;
+        for (Field field : switcher.getDeclaredFields())
+          if (Modifier.isStatic(field.getModifiers()) && field.getType() == switcher) {
+            field.setAccessible(true); manager = field.get(null); break;
+          }
+        for (Method method : switcher.getMethods())
+          if (method.getParameterCount() == 0 && main.isAssignableFrom(method.getReturnType())) {
+            View keyboard = (View) method.invoke(manager);
+            if (keyboard != null && keyboard.isShown()) { root[0] = keyboard.getRootView(); break; }
+          }
+      } catch (Throwable error) { problem[0] = error; }
+    });
+    if (problem[0] != null) throw new Exception("Cannot inspect actual IME view", problem[0]);
+    if (root[0] == null) throw new AssertionError("Actual IME view is unavailable");
+    return root[0];
+  }
+
+  private void keyboardAiPanel() throws Exception {
+    JSONObject check = new JSONObject();
+    Activity editorActivity = null;
+    try {
+      String name = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
+      Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+      editorActivity = await(name);
+      int fieldId = getTargetContext().getResources().getIdentifier("etTest", "id", getTargetContext().getPackageName());
+      EditText editor = editorActivity.findViewById(fieldId);
+      String selected = "Please make this friendly.";
+      setEditor(editor, InputType.TYPE_CLASS_TEXT, selected);
+      runOnMainSync(() -> editor.selectAll());
+      SystemClock.sleep(1000);
+      View root = keyboardRoot();
+      int buttonId = getTargetContext().getResources().getIdentifier("ivAskAi", "id", getTargetContext().getPackageName());
+      View ai = root.findViewById(buttonId);
+      if (ai == null || !ai.isShown() || !ai.isEnabled()) throw new AssertionError("Composer toolbar control is hidden");
+      tapView(ai);
+      SystemClock.sleep(1000);
+      View input = root.findViewById(getTargetContext().getResources().getIdentifier("et_composer_input", "id", getTargetContext().getPackageName()));
+      if (!(input instanceof EditText) || !input.isShown()) throw new AssertionError("Original Composer layout did not open");
+      expect((EditText) input, selected);
+      capture("keyboard-composer");
+      View generate = root.findViewById(getTargetContext().getResources().getIdentifier("btn_composer_generate", "id", getTargetContext().getPackageName()));
+      tapView(generate);
+      SystemClock.sleep(500);
+      View failure = root.findViewById(getTargetContext().getResources().getIdentifier("con_composer_error_state", "id", getTargetContext().getPackageName()));
+      if (failure == null || !failure.isShown()) throw new AssertionError("Unconfigured AI must settle into a bounded error state");
+      capture("keyboard-composer-unavailable");
+      View back = root.findViewById(getTargetContext().getResources().getIdentifier("iv_composer_back", "id", getTargetContext().getPackageName()));
+      tapView(back);
+      SystemClock.sleep(400);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD, "private");
+      SystemClock.sleep(500);
+      View sensitiveButton = keyboardRoot().findViewById(buttonId);
+      if (sensitiveButton != null && sensitiveButton.isEnabled()) throw new AssertionError("Composer must not collect password editor text");
+      check.put("passed", true);
+      check.put("checks", "Visible source toolbar control, original Composer layout, selected-text transfer, bounded unconfigured-provider state, back navigation and password restriction");
+    } catch (Throwable error) {
+      check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
+      capture("keyboard-composer-failure");
+    } finally {
+      check.put("generation_provider_configured", false);
+      check.put("generation_verified", false);
+      write("keyboard-ai-acceptance.json", check.toString(2));
+      if (editorActivity != null) { Activity done = editorActivity; runOnMainSync(done::finish); }
+    }
+  }
+
+  private View visibleText(View view, String value) {
+    Rect bounds = new Rect();
+    if (!view.isShown() || !view.getGlobalVisibleRect(bounds) || bounds.isEmpty()) return null;
+    if (view instanceof android.widget.TextView
+        && value.equalsIgnoreCase(((android.widget.TextView) view).getText().toString().trim())) return view;
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int index = 0; index < group.getChildCount(); index++) {
+        View found = visibleText(group.getChildAt(index), value);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
+  private void stickerPackFlow() throws Exception {
+    JSONObject check = new JSONObject();
+    Activity detail = null;
+    try {
+      String packId = "67cea17f84bf7a4b6215545c";
+      String name = "com.grow.fotoaikeyboard.presentation.sticker.activity.StickerDetailActivity";
+      Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      intent.putExtra(getTargetContext().getString(2132018245), packId);
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+      detail = await(name);
+      long until = SystemClock.uptimeMillis() + 18000;
+      while (detail.getClass().getField("OooOoO").get(detail) == null && SystemClock.uptimeMillis() < until)
+        SystemClock.sleep(150);
+      Object metadata = detail.getClass().getField("OooOoO").get(detail);
+      if (metadata == null) throw new AssertionError("Original Sticker detail did not resolve the pack metadata");
+      int count = ((java.util.List<?>) metadata.getClass().getMethod("getPreview").invoke(metadata)).size();
+      if (count != 18) throw new AssertionError("Actual pack preview images are missing: " + count);
+      check.put("actual_preview_files", count);
+      capture("sticker-pack-detail");
+      Activity current = detail;
+      View[] add = new View[1];
+      runOnMainSync(() -> add[0] = visibleText(current.getWindow().getDecorView(), "ADD"));
+      if (add[0] == null) throw new AssertionError("Original Sticker Add button did not appear");
+      tapView(add[0]);
+      Class<?> database = Class.forName("com.example.basemodule.room.RoomAppSingleton", true, getTargetContext().getClassLoader());
+      Object companion = database.getField("OooO0Oo").get(null);
+      Object db = companion.getClass().getMethod("OooO0oO", android.content.Context.class).invoke(companion, getTargetContext());
+      Object dao = database.getMethod("OooOO0").invoke(db);
+      Method downloaded = dao.getClass().getMethod("OooO0o0", String.class);
+      until = SystemClock.uptimeMillis() + 60000;
+      boolean installed = false;
+      while (SystemClock.uptimeMillis() < until) {
+        installed = Boolean.TRUE.equals(downloaded.invoke(dao, packId));
+        if (installed) break;
+        SystemClock.sleep(250);
+      }
+      if (!installed) throw new AssertionError("Original Sticker Add did not download/extract/register the real pack");
+      check.put("downloaded_pack_registered", true);
+      check.put("passed", true);
+      capture("sticker-pack-added");
+    } catch (Throwable error) {
+      check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
+      capture("sticker-pack-failure");
+    } finally {
+      write("sticker-pack-acceptance.json", check.toString(2));
+      if (detail != null) { Activity done = detail; runOnMainSync(done::finish); }
     }
   }
 

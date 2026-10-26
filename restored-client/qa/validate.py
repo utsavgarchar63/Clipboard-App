@@ -29,9 +29,20 @@ if len(theme_checks)!=4 or any(not item.get('passed') for item in theme_checks):
 diy_save_report=folder/'diy-save-acceptance.json'
 diy_save=json.loads(diy_save_report.read_text(encoding='utf-8')) if diy_save_report.exists() else []
 if len(diy_save)!=2 or any(not item.get('passed') for item in diy_save):failed.append('DIY Save/apply/typing flow incomplete')
+navigation_report=folder/'navigation-acceptance.json'
+navigation=json.loads(navigation_report.read_text(encoding='utf-8')) if navigation_report.exists() else []
+if len(navigation)!=8 or any(not item.get('passed') for item in navigation):failed.append('actual online/offline thumbnail or Store navigation failed')
+store_routes=[item for item in navigation if item.get('route')=='store-stickers']
+if len(store_routes)!=2 or any(len(item.get('tabs',[]))!=4 or any(not tab.get('passed') for tab in item['tabs']) for item in store_routes):failed.append('one or more Store tabs remain empty')
+ai_report=folder/'keyboard-ai-acceptance.json'
+ai=json.loads(ai_report.read_text(encoding='utf-8')) if ai_report.exists() else {}
+if not ai.get('passed'):failed.append('keyboard Composer UI/error/privacy acceptance failed')
+sticker_report=folder/'sticker-pack-acceptance.json'
+stickers=json.loads(sticker_report.read_text(encoding='utf-8')) if sticker_report.exists() else {}
+if not stickers.get('passed'):failed.append('Sticker detail/preview/Add flow failed')
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'failed':failed,'scope':'Eight screen openings, real catalog artwork, DIY tab data and Save/apply/typing, applied template, nine source-key touch checks and real public theme download/apply/typing; not full functionality or zero-bug certification'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'failed':failed,'scope':'Core keyboard, catalog and DIY checks; actual online/offline thumbnail and Store routes; Sticker preview/Add; Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)

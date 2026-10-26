@@ -31,7 +31,7 @@ def run(*command):
 
 
 run(java / ('javac' + suffix), '-source', '8', '-target', '8', '-cp', android,
-    '-d', classes, ROOT / 'restored-client/bootstrap/BootstrapProvider.java')
+    '-d', classes, *sorted((ROOT / 'restored-client/bootstrap').glob('*.java')))
 run(java / ('jar' + suffix), '--create', '--file', out / 'classes.jar', '-C', classes, '.')
 run(tools / ('d8.bat' if os.name == 'nt' else 'd8'), '--lib', android,
     '--min-api', '26', '--output', dex, out / 'classes.jar')
