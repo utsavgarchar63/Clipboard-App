@@ -1,22 +1,26 @@
 {
   "application_id": "com.lumakeys.android.restored",
-  "evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40086865185",
+  "version_code": 97,
+  "version_name": "2.5.5-luma.1",
+  "evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40318891326",
   "device_checks_passed": true,
   "client_crashes_observed": 0,
-  "tested_apk_sha256": "6b75138813eb79c0b53eb9a9eb3eb6e3ef6e1d9a024f9be8466e9ccbcaa29fad",
-  "delivered_apk_sha256": "e3030101965afec07485cffb7427be00f57f26bc3f546b28568edb7eddf4bb08",
+  "tested_apk_sha256": "e7d2f3711e981ef05a79984a7c951a89575f10b7f987de4755b7d3a616c6e136",
+  "delivered_apk": "LumaKeyboard-build97-preview.apk",
+  "delivered_apk_sha256": "145f4527f1f30b130a21452ec4a4a3e8307cbe4a50789d13ba6a15bce18f4a1e",
   "tested_and_delivered_application_payload_hashes_identical": true,
-  "delivery_signature_verified": true,
-  "delivery_zipalign_16kb_check_passed": true,
-  "draft_bundle_validation": "artifacts/bundle-summary.json",
-  "test_details": "artifacts/fixed-client-evidence/summary.json",
-  "release_ready": false,
+  "test_details": "artifacts/build97-evidence/summary.json",
+  "ai_generation_verified": false,
   "full_feature_parity_verified": false,
+  "release_ready": false,
   "zero_bug_guarantee": false,
   "remaining": [
-    "Owned AI/GIF/auth/billing integrations",
-    "Physical ARM64 and 16 KB runtime",
-    "Full language/editor/lifecycle/UI acceptance",
-    "Play Console and release setup"
-  ]
+    "Owned AI/translation/GIF/auth/billing services and accounts",
+    "Physical ARM64 and 16 KB runtime checks",
+    "Complete editor/language/lifecycle/UI acceptance",
+    "Play Console release setup"
+  ],
+  "delivery_signature_verified": true,
+  "delivery_zipalign_16kb_check_passed": true,
+  "draft_bundle_validation": "artifacts/bundle-summary.json"
 }

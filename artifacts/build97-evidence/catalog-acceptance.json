@@ -1,0 +1,14 @@
+[
+  {
+    "catalog": "home",
+    "items": 11,
+    "loaded_preview_images": 17,
+    "passed": true
+  },
+  {
+    "catalog": "themes",
+    "items": 229,
+    "loaded_preview_images": 6,
+    "passed": true
+  }
+]

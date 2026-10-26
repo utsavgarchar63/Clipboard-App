@@ -1,0 +1,204 @@
+{
+  "screen_open_checks": 8,
+  "keyboard_checks": 9,
+  "catalog_checks": [
+    {
+      "catalog": "home",
+      "items": 11,
+      "loaded_preview_images": 17,
+      "passed": true
+    },
+    {
+      "catalog": "themes",
+      "items": 229,
+      "loaded_preview_images": 6,
+      "passed": true
+    }
+  ],
+  "diy_tabs": [
+    {
+      "index": 0,
+      "visible_catalog_items": 5,
+      "passed": true
+    },
+    {
+      "index": 1,
+      "visible_catalog_items": 8,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "visible_catalog_items": 6,
+      "passed": true
+    },
+    {
+      "index": 3,
+      "visible_catalog_items": 21,
+      "passed": true
+    }
+  ],
+  "theme_flow_checks": [
+    {
+      "check": "selected theme metadata loaded",
+      "passed": true
+    },
+    {
+      "check": "real theme package downloaded and extracted",
+      "passed": true
+    },
+    {
+      "check": "original apply flow selected downloaded theme",
+      "passed": true
+    },
+    {
+      "check": "typing and deletion work after theme application",
+      "passed": true
+    }
+  ],
+  "diy_save_checks": [
+    {
+      "check": "original DIY Save persisted and selected a usable theme",
+      "passed": true,
+      "theme_path": "/data/user/0/com.lumakeys.android.restored/files/SavedThemes/Theme 1/key/drawable"
+    },
+    {
+      "check": "typing and deletion work after DIY Save",
+      "passed": true
+    }
+  ],
+  "navigation_checks": [
+    {
+      "route": "home-first",
+      "offline": false,
+      "theme_id_extra": "660a48851be080ae4735eca3",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "themes-first",
+      "offline": false,
+      "theme_id_extra": "67985da8e78891c5389666a4",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "themes-fifth",
+      "offline": false,
+      "theme_id_extra": "698acaac27d8451723917a27",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "store-stickers",
+      "offline": false,
+      "visible_catalog_items": 10,
+      "tabs": [
+        {
+          "tab": "Sticker",
+          "items": 10,
+          "passed": true
+        },
+        {
+          "tab": "Insta Fonts",
+          "items": 43,
+          "passed": true
+        },
+        {
+          "tab": "Text Arts",
+          "items": 67,
+          "passed": true
+        },
+        {
+          "tab": "Kaomoji",
+          "items": 24,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "route": "home-first",
+      "offline": true,
+      "theme_id_extra": "660a48851be080ae4735eca3",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "themes-first",
+      "offline": true,
+      "theme_id_extra": "67985da8e78891c5389666a4",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "themes-fifth",
+      "offline": true,
+      "theme_id_extra": "698acaac27d8451723917a27",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "store-stickers",
+      "offline": true,
+      "visible_catalog_items": 10,
+      "tabs": [
+        {
+          "tab": "Sticker",
+          "items": 10,
+          "passed": true
+        },
+        {
+          "tab": "Insta Fonts",
+          "items": 43,
+          "passed": true
+        },
+        {
+          "tab": "Text Arts",
+          "items": 67,
+          "passed": true
+        },
+        {
+          "tab": "Kaomoji",
+          "items": 24,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "keyboard_ai_ui": {
+    "control_visible": true,
+    "source_layout_and_selected_text_verified": true,
+    "bounded_unavailable_state_verified": true,
+    "back_restored_keyboard": true,
+    "password_control_disabled": true,
+    "password_typing_after_composer_verified": true,
+    "passed": true,
+    "checks": "Visible source toolbar control, original Composer layout, selected-text transfer, bounded unconfigured-provider state, back navigation and password restriction",
+    "generation_provider_configured": false,
+    "generation_verified": false
+  },
+  "sticker_pack": {
+    "actual_preview_files": 18,
+    "source_free_unlock_dialog_used": true,
+    "downloaded_pack_registered": true,
+    "passed": true
+  },
+  "keyboard_panels": [
+    {
+      "check": "Clipboard disabled then explicitly re-enabled, inline chip paste, history reopen and actual history-row paste into external editor",
+      "passed": true
+    },
+    {
+      "check": "Original Emoji picker cell touch inserts its actual source Unicode into external editor",
+      "passed": true,
+      "unicode_codepoints": [
+        128514
+      ],
+      "unicode_nonempty_verified": true,
+      "settled_inserted_text_verified": true
+    }
+  ],
+  "failed": [],
+  "scope": "Core keyboard, catalog and DIY checks; actual online/offline thumbnail and Store routes; Sticker preview/Add; Clipboard paste and Emoji insertion; Composer UI and bounded unavailable state only. AI generation and full parity are not certified."
+}

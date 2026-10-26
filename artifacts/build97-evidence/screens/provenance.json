@@ -1,0 +1,36 @@
+{
+  "evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40318891326",
+  "apk_sha256": "145f4527f1f30b130a21452ec4a4a3e8307cbe4a50789d13ba6a15bce18f4a1e",
+  "exports": [
+    {
+      "file": "screens/keyboard-composer.png",
+      "source_capture": "restored-client-qa/keyboard-composer.png",
+      "sha256": "f5cce111301819bdae62e60205156945fa45dbc0e259fc54de3091c89c0f27be",
+      "processing": "Exact device capture; no edits"
+    },
+    {
+      "file": "screens/keyboard-composer-unavailable.png",
+      "source_capture": "restored-client-qa/keyboard-composer-unavailable.png",
+      "sha256": "27f74ab3c019e827450ea49c4ec85201a45c09d34cd4a6993e23d6974c6f27d0",
+      "processing": "Exact device capture; no edits"
+    },
+    {
+      "file": "screens/keyboard-clipboard.png",
+      "source_capture": "restored-client-qa/keyboard-clipboard.png",
+      "sha256": "25dcd942f96203fcab8c51cd69507ccd9eff1b26d1e627bfc752e0ace02e7ba6",
+      "processing": "Exact device capture; no edits"
+    },
+    {
+      "file": "screens/keyboard-emoji.png",
+      "source_capture": "restored-client-qa/keyboard-emoji.png",
+      "sha256": "51133adc6464efeb972a0189c3fdffdbaaa3052374d77193467d58c9c6e6790b",
+      "processing": "Exact device capture; no edits"
+    },
+    {
+      "file": "screens/sticker-pack-added.png",
+      "source_capture": "restored-client-qa/sticker-pack-added.png",
+      "sha256": "4be950801caf90e55734aa25ffe31c1a807f9cd95b8d2efd2aafe2aff48f8c3f",
+      "processing": "Exact device capture; no edits"
+    }
+  ]
+}

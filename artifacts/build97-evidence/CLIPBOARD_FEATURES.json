@@ -1,0 +1,19 @@
+{
+  "scope": "Persist only the original explicit Turn On Clipboard button action",
+  "changes": [
+    {
+      "path": "smali/com/grow/fotoaikeyboard/o00oo0o0/OooOo.smali",
+      "before": "cf67394f6d689f767d5abca2a35f3fce0533bf2628ec95c0e2bcb236d5944572",
+      "after": "0e6887378dd53c3cf0f87e31386a9900bec6d7df9e7eecceb30eb603a5126772",
+      "scope": "Save isChecked=true before the existing programmatic switch update"
+    }
+  ],
+  "hash_scope": "UTF-8 source text with LF newlines",
+  "runtime_verified": false,
+  "unchanged": [
+    "Default opt-in state",
+    "Explicit switch-off behavior",
+    "Clipboard contents, retention and deletion",
+    "Password/editor restrictions"
+  ]
+}

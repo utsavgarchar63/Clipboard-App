@@ -6,7 +6,7 @@
   "diy_visible_tabs_populated": true,
   "theme_download_apply_typing_verified": true,
   "diy_save_apply_typing_verified": true,
-  "core_device_evidence": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40086865185",
+  "core_device_evidence": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40318891326",
   "play_console_access": false,
   "support_email": null,
   "privacy_policy_url": null,
@@ -26,5 +26,12 @@
   "physical_device_verified": false,
   "upload_key_created_locally": true,
   "zero_bug_guarantee": false,
-  "uploaded_to_play": false
+  "uploaded_to_play": false,
+  "theme_thumbnail_online_offline_verified": true,
+  "store_four_tabs_online_offline_verified": true,
+  "sticker_preview_free_unlock_install_verified": true,
+  "clipboard_reenable_chip_history_paste_verified": true,
+  "emoji_cell_insertion_verified": true,
+  "keyboard_composer_ui_verified": true,
+  "ai_generation_verified": false
 }

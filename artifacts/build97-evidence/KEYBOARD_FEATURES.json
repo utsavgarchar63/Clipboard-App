@@ -1,0 +1,8 @@
+{
+  "path": "smali_classes3/com/grow/fotoaikeyboard/o0oo0Ooo/oO00O0o.smali",
+  "before": "c8aa95d042542f6219eed63869897c4f7b06db63f9af09a08126492152681401",
+  "after": "94437f5c19dadbccf61f91303e6f1e171b42ab066699e576a6ed1f9e8ebb157f",
+  "scope": "Expose original Composer slot/layout; no AI results or provider access are simulated",
+  "generation_provider_configured": false,
+  "runtime_verified": false
+}

@@ -1,0 +1,6 @@
+{
+  "class": "com.lumakeys.bootstrap.BootstrapProvider",
+  "dex": "classes5.dex",
+  "sha256": "d7973e91fbfe9ee55af172ae7c0cb29de823cbeedd3573bbdcbb82003c9d5927",
+  "scope": "Verify bundled DIY defaults; named bundled catalog/detail/recommendation operations; public asset DNS/images; original Composer UI with unavailable-provider state; no entitlement changes or simulated AI results"
+}

@@ -62,3 +62,20 @@ has been exhaustively tested.
 The user's Play account, backend project and provider credentials are not available. A new persistent local upload key has been generated, but it cannot substitute for Play enrollment, AI/GIF accounts, purchase products or server deployment. Matching ARM64 counterparts were recovered from the same signed 2.5.5 variant after validating byte-identical DEX code. Their hashes and static 16 KB ELF checks are recorded in `restored-client/native/provenance.json`; ARM64/16 KB runtime acceptance remains pending.
 
 No build is certified bug-free. Only named, completed checks may be marked passing. The store listing remains a draft until every advertised capability has runtime evidence and the release gates pass.
+
+
+## Build 97 acceptance — 26 October 2026
+
+[Run 40318891326](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40318891326) passes the stronger source-client suite, including real
+online/offline thumbnail touches with the loading overlay dismissed, all four
+Store tabs in both modes, theme download/Apply/typing, DIY Save/typing, actual
+Sticker free-pack installation, Clipboard re-enable/chip/history paste and Emoji
+cell insertion. The supplied Composer layout opens, handles the missing-provider
+state, returns to the keyboard and excludes password fields; generation is not
+configured or certified. The crash buffer is empty within this run.
+
+This closes the reported theme No Data Found and Sticker loader regressions within
+the tested scope. The full acceptance matrix and missing owned integrations above
+remain applicable. The current prepared local source is
+`.restored-work/client-feature-fix/`; its 20 patched files, LF-normalized manifest
+and 1,025 cached images match the build receipts. Bootstrap Java stays separate.

@@ -1,0 +1,134 @@
+{
+  "source_page": "https://apkpure.net/fotoai-keyboard-themes-fonts/com.foto.ai.keyboard/download",
+  "source_version": "2.5.5",
+  "version_code": 96,
+  "source_xapk_sha256": "7c0c8edab15ac58f54337f85b8227b51a542b03155316b84cddff9eed6906923",
+  "source_xapk_sha1": "6d4734489f907d75c90bae6bfba283a22888f42b",
+  "base_and_split_apksigner_verified": true,
+  "signer_sha256": "59a87a8b06206284a927bcc3200a8d35269bf307e242b3225ab55da756624934",
+  "signer_matches_supplied_reference": true,
+  "all_four_application_dex_and_embedded_ad_dex_identical": true,
+  "native_libraries": [
+    {
+      "path": "lib/arm64-v8a/libapminsighta.so",
+      "bytes": 102256,
+      "sha256": "b1a70dabf68e95e1910bb080dbe1c78ae628a0bf7332f7ba41db23d9bbe282c0",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libapminsightb.so",
+      "bytes": 124352,
+      "sha256": "c36885b7189dc5173627ff9afb5a49cb94420b9b98341536b4476b792babab61",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libbuffer_pgl.so",
+      "bytes": 9000,
+      "sha256": "d416381c202993e4a03fd6ae0c5b407f1531f61fc45f518ad5b7f4620d5a2133",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libfile_lock_pgl.so",
+      "bytes": 6312,
+      "sha256": "d14096b150b4b2f21263fdb4f1c61eea3fcd76804c776de2395b13dfbe1d8ca0",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libimage_processing_util_jni.so",
+      "bytes": 32528,
+      "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libnms.so",
+      "bytes": 297832,
+      "sha256": "baf8f54aefc70ca5112606d0dd4d7e9a8432a995a2f3e0064572cc6a1ccaf3da",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpglarmor.so",
+      "bytes": 68600,
+      "sha256": "c590266c06f99a194ff209b9c32036191903f0cbe3421919df540851b3bb958c",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libsurface_util_jni.so",
+      "bytes": 4896,
+      "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba",
+      "load_alignments": [
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libtobEmbedPagEncrypt.so",
+      "bytes": 8304,
+      "sha256": "d1a8cbbcd4982679b44c5e8cb5480526c8f50b484f744f4e18b49585792bc255",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libtt_ugen_layout.so",
+      "bytes": 440672,
+      "sha256": "6356784adf27dac5d18cd14a052d4ab9c161fb74eb4df3d4107d00f2549edeb2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "static_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libucrop.so",
+      "bytes": 886640,
+      "sha256": "66e8b6762bb507ea58708a55131eae0b9be39c8d50f58bc66817fb1e4146b3c8",
+      "load_alignments": [
+        65536,
+        65536
+      ],
+      "static_16kb": true
+    }
+  ],
+  "static_arm64_16kb_alignment": true,
+  "arm64_runtime_verified": false,
+  "runtime_16kb_verified": false,
+  "scope": "Unmodified native ABI counterparts from the same signed 2.5.5 client. Static checks do not certify runtime or Play acceptance."
+}

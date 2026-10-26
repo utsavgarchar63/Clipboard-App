@@ -1,32 +1,36 @@
-# Validation — 24 October 2026
+# Validation — 26 October 2026
 
-## Current recovered client
+## Recovered client, build 97
 
-Install `LumaKeyboard-fixed-preview.apk` (`com.lumakeys.android.restored`). It uses
-the recovered 2.5.5 UI/engine and the persistent local upload certificate. The
-same certificate signed the previous local `LumaKeyboard-restored-release.apk`.
-Application payload hashes are unchanged from the CI candidate after signing.
+`LumaKeyboard-build97-preview.apk` is package `com.lumakeys.android.restored`,
+version `2.5.5-luma.1` (97), min SDK 26, target SDK 36, with ARMv7 and ARM64 libraries.
+Its persistent local signature and 16 KB ZIP-alignment check pass. Payload hashes
+match the device-tested APK after excluding signing metadata.
 
-[Device run 40086865185](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40086865185)
-passed on a fresh API 30 emulator:
+[Run 40318891326](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40318891326) passes the named device suite:
 
-- Eight screen openings; Home has 11 sections and Themes has 229 records with real previews.
-- Four visible DIY tabs contain data; bundled key/font files and preview artwork load.
-- Actual public theme metadata, download, encrypted package extraction, Apply and key typing/deletion pass.
-- The original DIY Save button persists/selects a usable theme; the saved keyboard types and deletes.
-- Nine actual source-key touch checks pass, covering ordinary, selected, password, numeric and phone text plus Unicode deletion.
-- Luma Classic is extracted/selected and the app's actual input-method window is visible.
-- Client crash log is empty during this run.
+- Eight screen openings and nine actual key-touch cases.
+- Home/Themes catalogs with real artwork; all four DIY tabs contain data.
+- Six real theme thumbnail taps across online/offline modes, with the loader gone.
+- Four Store tabs in both modes: Sticker, Insta Fonts, Text Arts and Kaomoji.
+- Actual public theme download/extraction, Apply, typing and deletion.
+- Original DIY Save, saved-theme selection, typing and deletion.
+- Sticker detail with 18 actual first-pack previews and free Unlock/download/Room registration.
+- Original Composer UI, selected-text transfer, bounded unavailable-provider state,
+  Back restoration, disabled password control and actual password typing afterward.
+- Clipboard off → explicit Turn On, copied-text chip paste, history reopen/row paste;
+  an actual visible Emoji cell inserts its source Unicode into the external editor.
+- No client crash-buffer entries during this run.
 
-The process runs as ARM64 through the x86_64 emulator's ARM translation, with
-4 KB pages. Physical ARM64, 16 KB runtime, all languages, editors, lifecycle paths
-and complete feature/UI parity are not certified by these checks.
+The APK includes 796 catalog images and 229 real free-pack previews. These are
+previews, not entitlements or invented server results. Package downloads still
+need the specifically allowed public asset host. AI generation is unconfigured
+and unverified. Full feature/UI parity and every lifecycle path are not certified.
 
-The signed draft AAB passes bundletool structural validation and JAR signature
-verification, and requests 16 KB native ZIP alignment. The installable APK passes
-`zipalign -c -P 16 4` and signature verification. These are separate from Play
-acceptance. Owned AI/GIF/account/billing integrations and Play Console access are
-unavailable; no Play upload has occurred. There is no zero-bug guarantee.
+The process runs through ARM translation on a fresh API 30 x86_64 emulator with
+4 KB pages. Physical ARM64 and 16 KB runtime checks remain separate. The draft
+AAB passes bundletool/JAR checks and requests 16 KB native ZIP alignment; no Play
+upload or release acceptance is claimed.
 
 ## Earlier independent MVP
 

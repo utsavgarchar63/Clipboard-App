@@ -1,0 +1,12 @@
+{
+  "control_visible": true,
+  "source_layout_and_selected_text_verified": true,
+  "bounded_unavailable_state_verified": true,
+  "back_restored_keyboard": true,
+  "password_control_disabled": true,
+  "password_typing_after_composer_verified": true,
+  "passed": true,
+  "checks": "Visible source toolbar control, original Composer layout, selected-text transfer, bounded unconfigured-provider state, back navigation and password restriction",
+  "generation_provider_configured": false,
+  "generation_verified": false
+}
