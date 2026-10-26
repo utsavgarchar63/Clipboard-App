@@ -374,7 +374,8 @@ public final class ClientInstrumentation extends Instrumentation {
         View loading = activity.findViewById(loadingId);
         View root = activity.getWindow().getDecorView();
         ready[0] = loading != null && !loading.isShown()
-            && (visibleText(root, "DOWNLOAD") != null || visibleText(root, "APPLY") != null)
+            && (visibleText(root, "DOWNLOAD") != null || visibleText(root, "APPLY") != null
+                || visibleText(root, "Free Unlock") != null)
             && visibleText(root, "No Data Found") == null;
       });
       if (ready[0]) return;
@@ -538,9 +539,10 @@ public final class ClientInstrumentation extends Instrumentation {
       });
       if (add[0] == null) throw new AssertionError("Original Sticker Add/Unlock button did not appear");
       boolean unlock = add[0] instanceof android.widget.TextView
-          && "Unlock".equalsIgnoreCase(((android.widget.TextView) add[0]).getText().toString());
+          && "Unlock".equalsIgnoreCase(((android.widget.TextView) add[0]).getText().toString().trim());
       tapView(add[0]);
       if (unlock) {
+        SystemClock.sleep(600);
         AccessibilityNodeInfo choice = null;
         until = SystemClock.uptimeMillis() + 10000;
         do {
@@ -607,6 +609,23 @@ public final class ClientInstrumentation extends Instrumentation {
       String sample = "Luma clipboard acceptance";
       runOnMainSync(() -> ((android.content.ClipboardManager) getTargetContext().getSystemService(
           android.content.Context.CLIPBOARD_SERVICE)).setPrimaryClip(android.content.ClipData.newPlainText("QA", sample)));
+      // The source deliberately switches to its inline copied-text chip when
+      // clipboard content changes. Exercise that real path before reopening history.
+      View[] chip = new View[1];
+      long chipUntil = SystemClock.uptimeMillis() + 5000;
+      do {
+        View root = keyboardRoot();
+        runOnMainSync(() -> chip[0] = visibleText(root, sample));
+        if (chip[0] != null) break;
+        SystemClock.sleep(150);
+      } while (SystemClock.uptimeMillis() < chipUntil);
+      if (chip[0] == null) throw new AssertionError("Source copied-text chip did not appear");
+      tapView(chip[0]);
+      expect(editor, sample);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, "");
+      SystemClock.sleep(500);
+      tapView(keyboardView("ivClipboard"));
+      SystemClock.sleep(500);
       View[] clip = new View[1];
       long until = SystemClock.uptimeMillis() + 10000;
       do {
@@ -619,7 +638,7 @@ public final class ClientInstrumentation extends Instrumentation {
       tapView(clip[0]);
       expect(editor, sample);
       JSONObject clipboard = new JSONObject();
-      clipboard.put("check", "Clipboard opt-in, copied item rendered and actual tap pasted into external editor");
+      clipboard.put("check", "Clipboard opt-in, inline chip paste, history reopen and actual history-row paste into external editor");
       clipboard.put("passed", true); checks.put(clipboard);
       capture("keyboard-clipboard");
       tapView(keyboardView("img_clipboard_back"));
