@@ -46,6 +46,11 @@ public final class BootstrapProvider extends ContentProvider {
   public static boolean useBundledOperation(Object model, Object operation) {
     if (model == null || operation == null) return false;
     String name = model.getClass().getName();
+    if (name.equals("com.grow.fotoaikeyboard.o0ooooOo.oO000o00")
+        && operation.getClass().getName().equals("com.grow.fotoaikeyboard.o0ooooOo.oO0OOo0o")) {
+      try { return operation.getClass().getField("OooOOo0").getInt(operation) == 2; }
+      catch (ReflectiveOperationException error) { return false; }
+    }
     if (name.equals("com.grow.fotoaikeyboard.o0oooOo.oO0OOO00")
         && operation.getClass().getName().equals("com.grow.fotoaikeyboard.o0oooOo.oO00o00")) return true;
     if (Arrays.asList(
@@ -92,6 +97,31 @@ public final class BootstrapProvider extends ContentProvider {
     ClassLoader loader = context.getClassLoader();
     Class<?> gson = Class.forName("com.grow.fotoaikeyboard.o0o000OO.o00Oo0", true, loader);
     Class<?> result = Class.forName("com.example.basemodule.di.apiModels.ThemeDetailsResponse", true, loader);
+    return gson.getMethod("R7N8DF4OVS", Class.class, String.class)
+        .invoke(gson.getDeclaredConstructor().newInstance(), result, response.toString());
+  }
+
+  /** Related themes from the recovered catalog, excluding the selected theme. */
+  public static Object themeRecommendations(Context context, Map<?, ?> query) throws Exception {
+    JSONObject catalog;
+    try (InputStream input = context.getAssets().open("themes_static.json")) {
+      ByteArrayOutputStream data = new ByteArrayOutputStream();
+      copy(input, data);
+      catalog = new JSONObject(new String(data.toByteArray(), StandardCharsets.UTF_8));
+    }
+    JSONArray items = catalog.getJSONArray("data");
+    JSONArray related = new JSONArray();
+    for (int i = 0; i < items.length() && related.length() < 20; i++) {
+      JSONObject item = items.getJSONObject(i);
+      if (!query.containsValue(item.optString("_id"))) related.put(item);
+    }
+    JSONObject response = new JSONObject();
+    response.put("status", true);
+    response.put("message", "Bundled catalog recommendations");
+    response.put("data", related);
+    ClassLoader loader = context.getClassLoader();
+    Class<?> gson = Class.forName("com.grow.fotoaikeyboard.o0o000OO.o00Oo0", true, loader);
+    Class<?> result = Class.forName("com.example.basemodule.di.apiModels.ThemeDetailsRecommendedResponse", true, loader);
     return gson.getMethod("R7N8DF4OVS", Class.class, String.class)
         .invoke(gson.getDeclaredConstructor().newInstance(), result, response.toString());
   }

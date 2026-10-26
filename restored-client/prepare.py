@@ -20,6 +20,7 @@ from offline_transport import apply as apply_offline_transport
 from native_support import prepare as prepare_native_support
 from offline_diy import apply as apply_offline_diy
 from offline_store import apply as apply_offline_store
+from offline_theme_details import apply as apply_offline_theme_details
 from keyboard_features import apply as apply_keyboard_features
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -54,7 +55,7 @@ if '\n- so\n' not in settings_text:
     settings_text=settings_text.replace('doNotCompress:\n','doNotCompress:\n- so\n')
     settings.write_text(settings_text,encoding='utf-8')
 settings_text=settings.read_text(encoding='utf-8')
-settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r"\g<1> '97'",settings_text)
+settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 97',settings_text)
 settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.1',settings_text)
 if version_count!=1 or name_count!=1:raise ValueError('Expected source version metadata')
 settings.write_text(settings_text,encoding='utf-8')
@@ -91,6 +92,8 @@ catalog_receipt=apply_offline_catalogs(out)
 changes.extend(item['path'] for item in catalog_receipt['changes'] if item['path'] not in changes)
 diy_receipt=apply_offline_diy(out)
 changes.extend(item['path'] for item in diy_receipt['changes'] if item['path'] not in changes)
+theme_receipt=apply_offline_theme_details(out)
+changes.extend(item['path'] for item in theme_receipt['changes'] if item['path'] not in changes)
 store_receipt=apply_offline_store(out)
 changes.extend(item['path'] for item in store_receipt['changes'] if item['path'] not in changes)
 keyboard_receipt=apply_keyboard_features(out)

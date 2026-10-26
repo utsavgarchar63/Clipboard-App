@@ -52,7 +52,7 @@ with ThreadPoolExecutor(max_workers=4) as workers:
     for future in as_completed(futures):
         address,data,error=future.result()
         if error:receipts.append({'url':address,'cached':False,'reason':error});continue
-        if total+len(data)>96*1024*1024:
+        if total+len(data)>160*1024*1024:
             receipts.append({'url':address,'cached':False,'reason':'total cache limit'});continue
         extension=Path(urllib.parse.urlsplit(address).path).suffix.lower()
         name=hashlib.sha256(address.encode()).hexdigest()+extension

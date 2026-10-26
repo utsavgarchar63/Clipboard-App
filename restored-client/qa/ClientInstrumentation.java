@@ -208,6 +208,7 @@ public final class ClientInstrumentation extends Instrumentation {
         SystemClock.sleep(150);
       Object metadata = detail.getClass().getField("Oooo00o").get(detail);
       if (metadata == null) throw new AssertionError("Theme details did not load from the bundled catalog");
+      awaitThemeReady(detail);
       addFlowCheck(checks, "selected theme metadata loaded", true);
       capture("theme-detail");
       Object binding = detail.getClass().getField("OooOo0o").get(detail);
@@ -216,7 +217,7 @@ public final class ClientInstrumentation extends Instrumentation {
       until = SystemClock.uptimeMillis() + 15000;
       while (!download.isShown() && SystemClock.uptimeMillis() < until) SystemClock.sleep(150);
       if (!download.isShown()) throw new AssertionError("Original download button is not visible");
-      runOnMainSync(download::performClick);
+      tapView(download);
       until = SystemClock.uptimeMillis() + 60000;
       Object downloaded = null;
       while (SystemClock.uptimeMillis() < until) {
@@ -239,7 +240,7 @@ public final class ClientInstrumentation extends Instrumentation {
       until = SystemClock.uptimeMillis() + 10000;
       while (!apply.isShown() && SystemClock.uptimeMillis() < until) SystemClock.sleep(150);
       if (!apply.isShown()) throw new AssertionError("Original apply button did not appear after download");
-      runOnMainSync(apply::performClick);
+      tapView(apply);
       SystemClock.sleep(2000);
       Class<?> preferences = Class.forName("com.grow.fotoaikeyboard.o00ooo0o.o0O00O0o", true, getTargetContext().getClassLoader());
       String selected = String.valueOf(preferences.getMethod("Wja3o2vx62", Object.class, String.class)
@@ -336,6 +337,8 @@ public final class ClientInstrumentation extends Instrumentation {
             SystemClock.sleep(150);
           if (detail.getClass().getField("Oooo00o").get(detail) == null)
             throw new AssertionError("Actual thumbnail navigation did not resolve theme details");
+          awaitThemeReady(detail);
+          check.put("loading_overlay_dismissed", true);
         }
         capture(captureName + "-after");
         check.put("passed", true);
@@ -355,6 +358,24 @@ public final class ClientInstrumentation extends Instrumentation {
     shell("svc wifi enable");
     shell("svc data enable");
     SystemClock.sleep(2000);
+  }
+
+  private void awaitThemeReady(Activity activity) throws Exception {
+    int loadingId = getTargetContext().getResources().getIdentifier("mThemeLoadingContent", "id", getTargetContext().getPackageName());
+    boolean[] ready = {false};
+    long until = SystemClock.uptimeMillis() + 18000;
+    do {
+      runOnMainSync(() -> {
+        View loading = activity.findViewById(loadingId);
+        View root = activity.getWindow().getDecorView();
+        ready[0] = loading != null && !loading.isShown()
+            && (visibleText(root, "DOWNLOAD") != null || visibleText(root, "APPLY") != null)
+            && visibleText(root, "No Data Found") == null;
+      });
+      if (ready[0]) return;
+      SystemClock.sleep(200);
+    } while (SystemClock.uptimeMillis() < until);
+    throw new AssertionError("Theme data resolved but actual detail UI is still loading, unavailable or untappable");
   }
 
   private void shell(String command) throws Exception {

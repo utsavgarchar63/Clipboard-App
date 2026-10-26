@@ -54,6 +54,7 @@ jobs:
           cp .restored-work/client/NATIVE_SUPPORT.json artifacts/NATIVE_SUPPORT.json
           cp .restored-work/client/OFFLINE_DIY.json artifacts/OFFLINE_DIY.json
           cp .restored-work/client/OFFLINE_STORE.json artifacts/OFFLINE_STORE.json
+          cp .restored-work/client/OFFLINE_THEME_DETAILS.json artifacts/OFFLINE_THEME_DETAILS.json
           cp .restored-work/client/STICKER_CACHE.json artifacts/STICKER_CACHE.json
           cp .restored-work/client/KEYBOARD_FEATURES.json artifacts/KEYBOARD_FEATURES.json
       - name: Save built candidate for a fresh device runner
@@ -73,6 +74,7 @@ jobs:
             artifacts/NATIVE_SUPPORT.json
             artifacts/OFFLINE_DIY.json
             artifacts/OFFLINE_STORE.json
+            artifacts/OFFLINE_THEME_DETAILS.json
             artifacts/STICKER_CACHE.json
             artifacts/KEYBOARD_FEATURES.json
           if-no-files-found: warn

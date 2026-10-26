@@ -98,6 +98,13 @@ public final class ReferenceAiPanel {
         composer = view("con_composer_shell");
       }
       if (composer == null) throw new IllegalStateException("Recovered Composer layout is missing");
+      View keyboard = view("clLayKeyboard");
+      if (keyboard != null && keyboard.getWidth() > 0) {
+        // The source shell sits in a wrap-content IME container. Preserve its
+        // actual keyboard width when hiding the keyboard beneath the panel.
+        composer.getLayoutParams().width = keyboard.getWidth();
+        composer.requestLayout();
+      }
       visible("clLayKeyboard", false);
       composer.setVisibility(View.VISIBLE);
       showInput();
