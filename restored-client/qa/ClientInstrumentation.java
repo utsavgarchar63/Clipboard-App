@@ -57,6 +57,10 @@ public final class ClientInstrumentation extends Instrumentation {
         throw new IllegalStateException("Could not create test evidence directory");
       JSONObject device = new JSONObject();
       device.put("sdk", android.os.Build.VERSION.SDK_INT);
+      android.content.pm.PackageInfo packageInfo = getTargetContext().getPackageManager().getPackageInfo(
+          getTargetContext().getPackageName(), 0);
+      device.put("version_code", packageInfo.getLongVersionCode());
+      device.put("version_name", packageInfo.versionName);
       device.put("supported_abis", new JSONArray(java.util.Arrays.asList(android.os.Build.SUPPORTED_ABIS)));
       device.put("process_64bit", android.os.Process.is64Bit());
       device.put("native_library_directory", getTargetContext().getApplicationInfo().nativeLibraryDir);
@@ -168,6 +172,7 @@ public final class ClientInstrumentation extends Instrumentation {
       diySaveFlow();
       keyboardAiPanel();
       stickerPackFlow();
+      localKeyboardPanels();
       result.putString(
           "stream",
           "Client screen inspection saved to " + output + "\n" + checks.toString(2) + "\n");
@@ -552,6 +557,83 @@ public final class ClientInstrumentation extends Instrumentation {
     } finally {
       write("sticker-pack-acceptance.json", check.toString(2));
       if (detail != null) { Activity done = detail; runOnMainSync(done::finish); }
+    }
+  }
+
+  private View keyboardView(String name) throws Exception {
+    return keyboardRoot().findViewById(getTargetContext().getResources().getIdentifier(
+        name, "id", getTargetContext().getPackageName()));
+  }
+
+  private void localKeyboardPanels() throws Exception {
+    JSONArray checks = new JSONArray();
+    Activity activity = null;
+    try {
+      String name = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
+      Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+      activity = await(name);
+      EditText editor = activity.findViewById(getTargetContext().getResources().getIdentifier(
+          "etTest", "id", getTargetContext().getPackageName()));
+      setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, "");
+      SystemClock.sleep(1000);
+      tapView(keyboardView("ivClipboard"));
+      SystemClock.sleep(700);
+      View enable = keyboardView("bn_turn_on_clipboard");
+      if (enable != null && enable.isShown()) { tapView(enable); SystemClock.sleep(500); }
+      String sample = "Luma clipboard acceptance";
+      runOnMainSync(() -> ((android.content.ClipboardManager) getTargetContext().getSystemService(
+          android.content.Context.CLIPBOARD_SERVICE)).setPrimaryClip(android.content.ClipData.newPlainText("QA", sample)));
+      View[] clip = new View[1];
+      long until = SystemClock.uptimeMillis() + 10000;
+      do {
+        View root = keyboardRoot();
+        runOnMainSync(() -> clip[0] = visibleText(root, sample));
+        if (clip[0] != null) break;
+        SystemClock.sleep(200);
+      } while (SystemClock.uptimeMillis() < until);
+      if (clip[0] == null) throw new AssertionError("Copied text did not appear in original Clipboard panel");
+      tapView(clip[0]);
+      expect(editor, sample);
+      JSONObject clipboard = new JSONObject();
+      clipboard.put("check", "Clipboard opt-in, copied item rendered and actual tap pasted into external editor");
+      clipboard.put("passed", true); checks.put(clipboard);
+      capture("keyboard-clipboard");
+      tapView(keyboardView("img_clipboard_back"));
+      SystemClock.sleep(400);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, "");
+      tapView(keyboardView("ivMenuSticker"));
+      SystemClock.sleep(700);
+      View emojiTab = keyboardView("imageViewEmoji");
+      if (emojiTab != null && emojiTab.isShown()) tapView(emojiTab);
+      int emojiId = getTargetContext().getResources().getIdentifier("emoji_image", "id", getTargetContext().getPackageName());
+      java.util.ArrayList<View> emoji = new java.util.ArrayList<>();
+      until = SystemClock.uptimeMillis() + 10000;
+      do {
+        View root = keyboardRoot();
+        runOnMainSync(() -> { emoji.clear(); visibleViews(root, emojiId, emoji); });
+        if (!emoji.isEmpty()) break;
+        SystemClock.sleep(200);
+      } while (SystemClock.uptimeMillis() < until);
+      if (emoji.isEmpty()) throw new AssertionError("Original Emoji picker has no visible emoji cells");
+      View cell = emoji.get(0);
+      Object sourceEmoji = cell.getClass().getMethod("getEmoji").invoke(cell);
+      if (sourceEmoji == null) throw new AssertionError("Emoji cell has no source model");
+      String expected = sourceEmoji.toString();
+      tapView(cell);
+      expect(editor, expected);
+      JSONObject inserted = new JSONObject();
+      inserted.put("check", "Original Emoji picker cell touch inserts its actual source Unicode into external editor");
+      inserted.put("passed", true); checks.put(inserted);
+      capture("keyboard-emoji");
+    } catch (Throwable error) {
+      JSONObject failure = new JSONObject(); failure.put("check", "Clipboard/Emoji keyboard panels");
+      failure.put("passed", false); failure.put("error", android.util.Log.getStackTraceString(error));
+      checks.put(failure); capture("keyboard-panels-failure");
+    } finally {
+      write("keyboard-panels-acceptance.json", checks.toString(2));
+      if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
     }
   }
 

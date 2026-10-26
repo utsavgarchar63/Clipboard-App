@@ -46,8 +46,12 @@ download/extract/Apply/typing, and original DIY Save followed by saved-theme
 typing/deletion. Its client crash log is empty. The theme and saved-theme tests
 read the newly resumed editor after the original Apply flow's own navigation.
 
-This closes the reported empty DIY/catalog and theme download/Apply regression
-within that tested scope. The matrix above continues to list broader acceptance
+The old theme test invoked source button callbacks directly. Later thumbnail
+captures exposed a gap: metadata could resolve while the loading overlay remained
+visible. That older run therefore proves download/Apply callbacks and saved DIY
+behavior, but does not prove the theme detail screen was usable by touch. Current
+checks wait for the overlay to disappear and inject actual Download/Apply taps.
+The matrix above continues to list broader acceptance
 work; it is not a claim that every recovered screen, item, language or integration
 has been exhaustively tested.
 

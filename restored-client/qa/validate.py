@@ -40,9 +40,12 @@ if not ai.get('passed'):failed.append('keyboard Composer UI/error/privacy accept
 sticker_report=folder/'sticker-pack-acceptance.json'
 stickers=json.loads(sticker_report.read_text(encoding='utf-8')) if sticker_report.exists() else {}
 if not stickers.get('passed'):failed.append('Sticker detail/preview/Add flow failed')
+panels_report=folder/'keyboard-panels-acceptance.json'
+panels=json.loads(panels_report.read_text(encoding='utf-8')) if panels_report.exists() else []
+if len(panels)!=2 or any(not item.get('passed') for item in panels):failed.append('Clipboard or Emoji touch/insertion flow failed')
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'failed':failed,'scope':'Core keyboard, catalog and DIY checks; actual online/offline thumbnail and Store routes; Sticker preview/Add; Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'failed':failed,'scope':'Core keyboard, catalog and DIY checks; actual online/offline thumbnail and Store routes; Sticker preview/Add; Clipboard paste and Emoji insertion; Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)

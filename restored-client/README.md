@@ -7,6 +7,7 @@ This directory restores the supplied client's actual smali, XML geometry, artwor
 ```powershell
 python restored-client/prepare.py --reference-root ../reverse_engineering --output .restored-work/client-review
 python restored-client/cache_previews.py --project .restored-work/client-review
+python restored-client/cache_stickers.py --project .restored-work/client-review
 # Use the same framework directory when decoding and rebuilding the supplied splits.
 java -Xmx2048m -jar ../reverse_engineering/tools/apktool_3.0.3.jar b .restored-work/client-review -p .tools/framework -j 2 -o .tools/restored-unsigned.apk
 python restored-client/bootstrap/build.py --apk .tools/restored-unsigned.apk
@@ -41,7 +42,7 @@ The shared image loader accepts hash-named files inside the bundled
 Fast local Home results can bind the inflated
 view before it becomes visible, with the source's lifecycle guards retained.
 
-Device inspection is a separate, same-signature APK. It has a six-minute deadline
+Device inspection is a separate, same-signature APK. It has an eight-minute deadline
 and preserves partial results, activity state and crash logs on failure. The
 production client has no exported test activity or instrumentation hooks.
 
@@ -72,9 +73,26 @@ into `classes5.dex`; the generated folder alone is not an Android Studio Gradle
 project. It also includes the matching ARM64 native counterparts described
 below. Use the recipe above for a new clean reconstruction.
 
-The current complete local reconstruction is `.restored-work/client-fixed/`.
-It contains the current DIY/detail/transport patches and all 568 verified public
-previews (61,660,520 bytes) reused from the exact CI APK, with `PREVIEW_CACHE.json`.
+Older generated folders and deliveries retain the recipes used when they were
+created. Re-run preparation and both cache commands for the current reconstruction;
+`RESTORATION.json` and the patch/cache receipts identify its actual contents.
+
+Build 97 (`2.5.5-luma.1`) adds real full-size theme previews and catalog-backed
+recommendations so the original detail observer can finish its loading state.
+`OFFLINE_THEME_DETAILS.json` records the exact patches. The device checks require
+the actual overlay to disappear and use touch injection for Download and Apply.
+
+`offline_store.py` preserves the original Sticker snapshot reader and prevents a
+failed private refresh from overwriting it. `cache_stickers.py` reads the ten free
+packs' public ZIPs and bundles their 229 actual preview images, with source pricing
+and original package download/extraction/Room registration retained. The source
+Sticker detail response is reconstructed from this verified data, not fake images.
+The new checks inspect all four Store tabs online and offline and test actual Add.
+
+`keyboard_features.py` exposes the supplied Composer toolbar slot and layout.
+`bootstrap/ReferenceAiPanel.java` connects open/back/selected-text/error behavior
+and excludes password editors. No AI provider is configured, so Generate displays
+an explicit unavailable state and sends no text. UI checks never certify generation.
 
 The supplied archive contains ARMv7 libraries. The matching signed 2.5.5 ARM64
 variant has byte-identical DEX code and provides eleven counterparts, recorded
