@@ -121,6 +121,19 @@ for safe ordinary text in this app's playground. Visible text branding and About
 artwork/version are replaced with Luma identity. These changes require their
 named device checks; no live AI/GIF results or purchases are simulated.
 
+`CatalogArtwork` decodes hash-named bundled PNG/JPEG/WebP previews on two worker
+threads with bounded dimensions and a 16 MB cache. Request tokens protect recycled
+cells from late results; GIF animation and public remote assets retain the source
+pipeline. This prevents a small intermediate thumbnail becoming the final theme
+grid image. The catalog check requires at least six grid bitmaps at usable resolution.
+
+`BundledFonts` immediately binds the original Default/Circles/Lovely records and
+merges incoming source records by ID. It does not manufacture downloaded-font or
+premium status. Composer keeps the original keyboard attached and uses the XML's
+existing above-keyboard anchors; detaching it triggers a source popup-parent error.
+The test APK includes a separate MIME-capable recipient for GIF search typing,
+and exercises the reported input regressions before the full catalog suite.
+
 See [data sources and Play readiness](../reference/DATA_AND_PLAY_READINESS.md)
 for the provider/account inputs and content rights still required.
 
