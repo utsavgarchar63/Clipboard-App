@@ -100,7 +100,11 @@ public final class ReferenceAiPanel {
           panel.close();
         }
         if (panel.composer != null && panel.composer.isShown()
-            && panel.openedEditor != serviceInfo(panel.ime)) panel.close();
+            && panel.openedEditor != serviceInfo(panel.ime)) {
+          View input = panel.view("et_composer_input");
+          if (input instanceof EditText) ((EditText) input).setText("");
+          panel.close();
+        }
       });
       Log.i("LumaAi", "Reference Composer attached to source IME");
     } catch (Exception error) {
@@ -266,10 +270,11 @@ public final class ReferenceAiPanel {
   private void endTyping() {
     if (!typing) return;
     try {
-      sourceInputHelper.getClass().getField("OooOOoo").set(sourceInputHelper, previousInternalConnection);
-      sourceInputHelper.getClass().getField("OooOOo").set(sourceInputHelper, previousInternalEditor);
-      ime.getClass().getField("OooOoO").setBoolean(ime, previousInternalMode);
-      ime.getClass().getField("OooOoO0").setBoolean(ime, previousFontMode);
+      boolean sameEditor = openedEditor == ime.getCurrentInputEditorInfo();
+      sourceInputHelper.getClass().getField("OooOOoo").set(sourceInputHelper, sameEditor ? previousInternalConnection : null);
+      sourceInputHelper.getClass().getField("OooOOo").set(sourceInputHelper, sameEditor ? previousInternalEditor : null);
+      ime.getClass().getField("OooOoO").setBoolean(ime, sameEditor && previousInternalMode);
+      if (sameEditor) ime.getClass().getField("OooOoO0").setBoolean(ime, previousFontMode);
       if (typingHost != null) {
         typingHost.removeAllViews();
         if (typingHost.getParent() instanceof ViewGroup) ((ViewGroup) typingHost.getParent()).removeView(typingHost);

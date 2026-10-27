@@ -9,6 +9,7 @@ BRAND = re.compile(r'(?i)(?<![a-z0-9_.-])(?:foto|photo)[ _-]*ai(?:[ _-]*keyboard
 
 
 def label(value):
+    value = re.sub(r'(?i)#(?:foto|photo)ai[a-z0-9_]*', '#LumaKeyboard', value)
     return BRAND.sub(lambda match: 'Luma Keyboard' if 'keyboard' in match[0].lower() else 'Luma', value)
 
 
@@ -31,6 +32,20 @@ def rebrand_text(path: Path, text: str) -> str:
 
 def finish(project: Path, icon: Path, version: str) -> dict:
     changes = []
+    caller = project / 'res/drawable/ic_app_icon_caller.webp'
+    if not caller.is_file():
+        raise ValueError('Expected original caller app identity artwork')
+    caller_hash = hashlib.sha256(caller.read_bytes()).hexdigest()
+    # Retain the original resource ID while using our already-owned artwork.
+    # This only removes one exact generated file, never any source input.
+    caller.unlink()
+    caller_alias = caller.with_suffix('.xml')
+    caller_alias.write_text('<bitmap xmlns:android="http://schemas.android.com/apk/res/android" '
+                            'android:src="@drawable/luma_brand_icon" android:gravity="fill" />', encoding='utf-8')
+    changes.append({'path': caller_alias.relative_to(project).as_posix(),
+                    'removed_generated_resource': caller.relative_to(project).as_posix(),
+                    'before': caller_hash, 'after': hashlib.sha256(caller_alias.read_bytes()).hexdigest(),
+                    'scope': 'Caller shortcut uses own app identity through the original resource ID'})
     layout = project / 'res/layout/activity_setting_about_us.xml'
     original_layout = layout.read_text(encoding='utf-8')
     updated_layout, count = re.subn(

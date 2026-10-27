@@ -7,6 +7,19 @@ third-party content licences has not been verified. No Play approval is promised
 
 ## Where the data comes from
 
+[`DATA_INVENTORY.json`](DATA_INVENTORY.json) records the actual 15 supplied static
+catalogs, their hashes, list counts and asset-host names. Local input lives under
+`../reverse_engineering/apktool/base/assets/`; prepared data lives under
+`.restored-work/client-build99/assets/`. The generated folder contains inherited
+configuration and must not be committed as a public source dump.
+
+The relevant files are `themes_static.json`, `themes_color_category_static.json`,
+`home_screen_static.json`, the seven `diy_*_static.json` catalogs,
+`sticker_static.json` and `gif_static.json`. AI face-sticker/avatar files describe
+20 face-sticker records, 23 categories and 18 packs; these are catalogs and previews,
+not an AI model or the server implementation. `PREVIEW_CACHE.json`,
+`STICKER_CACHE.json` and `BOOTSTRAP.json` separately record cached files/defaults.
+
 | Feature | Available now | Where production data/configuration must come from |
 |---|---|---|
 | Themes, DIY backgrounds, keys, effects, fonts, sounds | Authorized XAPK catalogs/resources; 229 theme records, 244 default DIY files and 796 cached images | Your own licensed catalog and owned storage/CDN. Continued availability or redistribution rights for the original public asset host are not guaranteed. |

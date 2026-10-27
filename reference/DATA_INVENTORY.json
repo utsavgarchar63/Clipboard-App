@@ -1,0 +1,209 @@
+{
+  "date": "2026-10-27",
+  "scope": "Catalog metadata and source hashes only; no credentials, private endpoints or asset licences inferred",
+  "catalogs": [
+    {
+      "catalog": "ai_avatar_category_static.json",
+      "source": "Authorized XAPK assets/ai_avatar_category_static.json",
+      "sha256": "1d121a43d0be188d5bf36356e6380eef08e0d996a94179c9cf4b1dc3e7be4f14",
+      "top_level_lists": {
+        "data": 23
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 2,
+        "www.youtube.com": 1,
+        "playzen.io": 1
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "ai_avatar_packs_static.json",
+      "source": "Authorized XAPK assets/ai_avatar_packs_static.json",
+      "sha256": "6502145e282768b2c341fe71e4ca196f2ed3be66368b60c41190157bfe80c60c",
+      "top_level_lists": {
+        "data": 18
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 212
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "ai_face_stickers_static.json",
+      "source": "Authorized XAPK assets/ai_face_stickers_static.json",
+      "sha256": "2ece4d2f3e43f48dfc39b1b62f3a4c1fc6f13ed0b85f765d367f0291ce92e9bf",
+      "top_level_lists": {
+        "data": 20
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 41,
+        "youtube.com": 1
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "diy_auto_static.json",
+      "source": "Authorized XAPK assets/diy_auto_static.json",
+      "sha256": "e1d50ebb779e1c419769c1c8988524dea42b43860274d4cb04603f72f2af2812",
+      "top_level_lists": {
+        "data": 6
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 12
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "diy_bg_collection_static.json",
+      "source": "Authorized XAPK assets/diy_bg_collection_static.json",
+      "sha256": "e42d265fb9250e9a602ba7a321962bbe5d42dcb7b35a87bc5202eb69c6abb9de",
+      "top_level_lists": {
+        "categories": 2
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 18
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "diy_effect_static.json",
+      "source": "Authorized XAPK assets/diy_effect_static.json",
+      "sha256": "90b8d83b411ae741d0781af7c3a1a0edda5f7572842548d4ce59a010f479002c",
+      "top_level_lists": {
+        "data": 8
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 16
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "diy_fonts_static.json",
+      "source": "Authorized XAPK assets/diy_fonts_static.json",
+      "sha256": "6f90dca15eb2d955de6a32916373a072b888aaf72cbc0006c4c8368215e84d04",
+      "top_level_lists": {
+        "data": 8
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 24
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "diy_keys_static.json",
+      "source": "Authorized XAPK assets/diy_keys_static.json",
+      "sha256": "9f334d493f8aa72f637a7ad392fd282028bd8ea5e3c3475d9a71760f5080f508",
+      "top_level_lists": {
+        "categories": 2
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 20
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "diy_lens_static.json",
+      "source": "Authorized XAPK assets/diy_lens_static.json",
+      "sha256": "7361daa79a045a5e0555c96ef7550914f2590419596e5fa86862f673ea7ad47a",
+      "top_level_lists": {
+        "data": 8
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 16
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "diy_sound_static.json",
+      "source": "Authorized XAPK assets/diy_sound_static.json",
+      "sha256": "7eea14e83c28775083f88606112a5c78e5c49907b88e22500224b8eace6b7ff4",
+      "top_level_lists": {
+        "data": 13
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 26
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "gif_static.json",
+      "source": "Authorized XAPK assets/gif_static.json",
+      "sha256": "9d37c24a486fad91ea3e672a84064d218f42732d863c2815eb607702f6cd8cf3",
+      "top_level_lists": {
+        "results": 20
+      },
+      "url_host_occurrences": {
+        "static.klipy.com": 20
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "home_screen_static.json",
+      "source": "Authorized XAPK assets/home_screen_static.json",
+      "sha256": "39f74fd543cbf8d2b2519a0d6be80f2bbedf9d20bff3da1625013779c35c1c24",
+      "top_level_lists": {
+        "data": 11
+      },
+      "url_host_occurrences": {
+        "www.google.com": 5,
+        "s3.growsolutions.tech": 57,
+        "playzen.io": 1
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "sticker_static.json",
+      "source": "Authorized XAPK assets/sticker_static.json",
+      "sha256": "33f9f844aa3dc6ac04eb78cb6eb4755386908255e1a0b047205a7bfcb639851d",
+      "top_level_lists": {
+        "data": 10
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 30
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "themes_color_category_static.json",
+      "source": "Authorized XAPK assets/themes_color_category_static.json",
+      "sha256": "5f64d059ea89867d3da6051a5a509c30bb6366666e4ba918fd7d1783d2e2503e",
+      "top_level_lists": {
+        "data.color": 11,
+        "data.category": 14
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 5
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    },
+    {
+      "catalog": "themes_static.json",
+      "source": "Authorized XAPK assets/themes_static.json",
+      "sha256": "93f7ee5fb44bb8f10e84c0b0b114c39fb816316bc4e24d290f6ec51db61f8e49",
+      "top_level_lists": {
+        "data": 229
+      },
+      "url_host_occurrences": {
+        "s3.growsolutions.tech": 687
+      },
+      "rights_evidence_recorded": false,
+      "live_service_access_provided": false
+    }
+  ],
+  "content_rights_verified": false,
+  "note": "Counts describe the finite supplied snapshot, not the original backend. UI preview data does not establish AI generation, live GIF search, billing entitlements or ownership of third-party artwork."
+}

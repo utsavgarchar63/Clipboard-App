@@ -911,6 +911,9 @@ public final class ClientInstrumentation extends Instrumentation {
       if (!restored[0]) throw new AssertionError("Composer Back did not restore visible keyboard bounds");
       check.put("back_restored_keyboard", true);
       capture("keyboard-composer-closed");
+      tapView(keyboardRoot().findViewById(buttonId)); SystemClock.sleep(500);
+      View reopened = keyboardView("et_composer_input");
+      tapView(reopened); SystemClock.sleep(400);
       setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD, "private");
       // Restarting the same editor's input type can dismiss the IME. A real
       // password-field tap requests it again after that lifecycle transition.
@@ -922,6 +925,9 @@ public final class ClientInstrumentation extends Instrumentation {
       View sensitiveButton = keyboardRoot().findViewById(buttonId);
       if (sensitiveButton != null && sensitiveButton.isEnabled()) throw new AssertionError("Composer must not collect password editor text");
       check.put("password_control_disabled", true);
+      if (reopened.isShown() || ((EditText) reopened).length() != 0)
+        throw new AssertionError("Composer draft was not cleared/closed on password editor restart");
+      check.put("editor_restart_clears_internal_draft", true);
       runOnMainSync(() -> editor.setSelection(editor.length()));
       tapKey(97);
       expect(editor, "privatea");
