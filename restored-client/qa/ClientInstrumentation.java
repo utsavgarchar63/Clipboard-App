@@ -72,6 +72,19 @@ public final class ClientInstrumentation extends Instrumentation {
           AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
               | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
       getUiAutomation().setServiceInfo(info);
+      // Exercise the reported input regressions first. Stop with their evidence
+      // on failure instead of spending minutes on unrelated catalog navigation.
+      keyboardAiPanel();
+      fontKeyboardAcceptance();
+      gifTypingAcceptance();
+      for (String report : new String[] {"keyboard-ai-acceptance.json", "font-acceptance.json", "gif-typing-acceptance.json"}) {
+        JSONObject inputCheck = new JSONObject(new String(java.nio.file.Files.readAllBytes(
+            new File(output, report).toPath()), StandardCharsets.UTF_8));
+        if (!inputCheck.optBoolean("passed")) {
+          result.putString("stream", "FAIL: input regression; inspect " + report);
+          finish(Activity.RESULT_CANCELED, result); return;
+        }
+      }
       String[][] screens = {
         {"home", "com.grow.fotoaikeyboard.activity.HomeActivity"},
         {"settings", "com.grow.fotoaikeyboard.presentation.setting.SettingActivity"},
@@ -172,14 +185,11 @@ public final class ClientInstrumentation extends Instrumentation {
       thumbnailNavigation();
       themeFlow();
       diySaveFlow();
-      keyboardAiPanel();
       stickerPackFlow();
       localKeyboardPanels();
       searchAcceptance();
       expressiveKeyboardAcceptance();
-      fontKeyboardAcceptance();
       premiumCatalogAcceptance();
-      gifTypingAcceptance();
       aboutIdentityAcceptance();
       result.putString(
           "stream",
