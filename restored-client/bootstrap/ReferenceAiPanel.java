@@ -28,6 +28,7 @@ public final class ReferenceAiPanel {
   private boolean previousInternalMode;
   private boolean previousFontMode;
   private EditorInfo openedEditor;
+  private int typingMinimumHeight;
 
   private ReferenceAiPanel(View root, InputMethodService ime) {
     this.root = root;
@@ -89,16 +90,23 @@ public final class ReferenceAiPanel {
           button.setEnabled(allowed);
           button.setAlpha(allowed ? 1f : 0.4f);
         }
-        if (!allowed && panel.composer != null && panel.composer.isShown()) {
+        if (!allowed && panel.composer != null && (panel.typing || panel.composer.isShown())) {
           View input = panel.view("et_composer_input");
           if (input instanceof EditText) ((EditText) input).setText("");
           panel.close();
         }
-        if (panel.composer != null && panel.composer.isShown()
+        if (panel.composer != null && (panel.typing || panel.composer.isShown())
             && panel.openedEditor != serviceInfo(panel.ime)) {
           View input = panel.view("et_composer_input");
           if (input instanceof EditText) ((EditText) input).setText("");
           panel.close();
+        }
+        // The source key-layout refresh hides all auxiliary panels. Keep our
+        // active internal editor visible while its ordinary keys are rebuilt.
+        if (panel.typing && allowed && panel.openedEditor == serviceInfo(panel.ime)) {
+          if (panel.composer.getVisibility() != View.VISIBLE) panel.composer.setVisibility(View.VISIBLE);
+          if (panel.composerContainer != null && panel.composerContainer.getMinimumHeight() < panel.typingMinimumHeight)
+            panel.composerContainer.setMinimumHeight(panel.typingMinimumHeight);
         }
       });
       Log.i("LumaAi", "Reference Composer attached to source IME");
@@ -244,8 +252,10 @@ public final class ReferenceAiPanel {
       // MainKeyboardView attached: its source onAttachedToWindow adds a popup
       // child and cannot safely be detached/reparented during active input.
       keyboard.setVisibility(View.VISIBLE);
-      composerContainer.setMinimumHeight(composerHeight + keyboardHeight);
+      typingMinimumHeight = composerHeight + keyboardHeight;
+      composerContainer.setMinimumHeight(typingMinimumHeight);
       ime.getClass().getMethod("OooO0oo").invoke(ime);
+      composer.setVisibility(View.VISIBLE);
       root.requestLayout();
       Log.i("LumaAi", "Composer typing uses the source internal editor connection");
     } catch (Exception error) {
@@ -266,6 +276,7 @@ public final class ReferenceAiPanel {
       ime.getClass().getMethod("OooO0oo").invoke(ime);
     } catch (Exception error) { Log.e("LumaAi", "Could not restore the external editor", error); }
     typing = false;
+    typingMinimumHeight = 0;
     previousInternalConnection = null;
     previousInternalEditor = null;
   }

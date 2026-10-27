@@ -1,0 +1,70 @@
+name: Rebuild owned client adapters
+on:
+  workflow_dispatch:
+    inputs:
+      base_build_run_id:
+        description: Source build containing unchanged recovered DEX/resources and current hooks
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+      - name: Reuse source-built client and rebuild owned Java only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BUILD_RUN_ID: ${{ inputs.base_build_run_id }}
+        run: |
+          python3 restored-client/qa/fetch_candidate.py --run-id "$BASE_BUILD_RUN_ID" --artifact-name Luma-restored-build
+          sdkmanager 'build-tools;35.0.0' 'platforms;android-36'
+          python3 restored-client/rebuild_bootstrap.py --base-run-id "$BASE_BUILD_RUN_ID"
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -P 16 -f 4 .tools/restored-bootstrap-unsigned.apk .tools/restored-bootstrap-aligned.apk
+          keytool -genkeypair -keystore .tools/research-debug.p12 -storetype PKCS12 -alias research -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Offline Research, O=Local Development, C=IN' -storepass android -keypass android
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks .tools/research-debug.p12 --ks-key-alias research --ks-pass pass:android --key-pass pass:android --out .tools/restored-bootstrap-signed.apk .tools/restored-bootstrap-aligned.apk
+          cp .tools/restored-bootstrap-signed.apk artifacts/LumaKeyboard-restored-offline-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/LumaKeyboard-restored-offline-debug.apk
+          python3 restored-client/qa/verify_apk.py --apk artifacts/LumaKeyboard-restored-offline-debug.apk --aapt "$ANDROID_HOME/build-tools/35.0.0/aapt"
+      - name: Save built candidate for a fresh device runner
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Luma-restored-build
+          path: |
+            artifacts/LumaKeyboard-restored-offline-debug.apk
+            artifacts/RESTORATION.json
+            artifacts/PREVIEW_CACHE.json
+            artifacts/TEMPLATE.json
+            artifacts/OFFLINE_CATALOGS.json
+            artifacts/APK_STRUCTURE.json
+            artifacts/BOOTSTRAP.json
+            artifacts/BOOTSTRAP_DEX.json
+            artifacts/BOOTSTRAP_REBUILD.json
+            artifacts/OFFLINE_TRANSPORT.json
+            artifacts/NATIVE_SUPPORT.json
+            artifacts/OFFLINE_DIY.json
+            artifacts/OFFLINE_STORE.json
+            artifacts/OFFLINE_THEME_DETAILS.json
+            artifacts/STICKER_CACHE.json
+            artifacts/KEYBOARD_FEATURES.json
+            artifacts/CLIPBOARD_FEATURES.json
+            artifacts/OFFLINE_SEARCH.json
+            artifacts/BRANDING.json
+            artifacts/FONT_SUPPORT.json
+            artifacts/EMOJI_FALLBACK.json
+          if-no-files-found: warn
+          retention-days: 14
+  device:
+    needs: restore
+    uses: ./.github/workflows/restored-device.yml
+    with:
+      build_run_id: '${{ github.run_id }}'
+      artifact_name: Luma-restored-build
