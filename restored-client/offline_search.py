@@ -84,6 +84,21 @@ def apply(project: Path) -> dict:
             raise ValueError('Expected one source Search observer')
         return updated
     edit('Lcom/grow/fotoaikeyboard/o0ooo00o/o00O00O;', 'o00O00O', observer)
+    def category_filter(text):
+        pattern = (r'^\.method public static final eyd3OXAZgV\('
+                   r'Lcom/grow/fotoaikeyboard/o/OooO00o;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;\)Ljava/util/List;\n'
+                   r'.*?^\.end method')
+        body = '''.method public static final eyd3OXAZgV(Lcom/grow/fotoaikeyboard/o/OooO00o;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+    .locals 0
+    invoke-static/range {p0 .. p3}, Lcom/lumakeys/bootstrap/CatalogSearch;->filterSource(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+    move-result-object p0
+    return-object p0
+.end method'''
+        updated, count = re.subn(pattern, lambda _: body, text, flags=re.M | re.S)
+        if count != 1:
+            raise ValueError('Expected one original category/color/premium filter')
+        return updated
+    edit('Lcom/grow/fotoaikeyboard/o/OooO00o;', 'OooO00o', category_filter)
     receipt = {'scope': 'Original search, tag/category result adapters with actual bundled metadata',
                'changes': changes, 'runtime_verified': False,
                'unchanged': ['Theme premium flags', 'Download and Apply', 'Global connectivity and authentication']}

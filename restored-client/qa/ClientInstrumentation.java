@@ -176,6 +176,8 @@ public final class ClientInstrumentation extends Instrumentation {
       searchAcceptance();
       expressiveKeyboardAcceptance();
       fontKeyboardAcceptance();
+      premiumCatalogAcceptance();
+      gifTypingAcceptance();
       result.putString(
           "stream",
           "Client screen inspection saved to " + output + "\n" + checks.toString(2) + "\n");
@@ -202,6 +204,120 @@ public final class ClientInstrumentation extends Instrumentation {
   private View activityView(Activity activity, String name) {
     return activity.findViewById(getTargetContext().getResources().getIdentifier(
         name, "id", getTargetContext().getPackageName()));
+  }
+
+  private void premiumCatalogAcceptance() throws Exception {
+    JSONArray checks = new JSONArray();
+    for (boolean offline : new boolean[] {false, true}) {
+      Activity activity = null;
+      JSONObject check = new JSONObject(); check.put("offline", offline);
+      try {
+        shell("cmd connectivity airplane-mode " + (offline ? "enable" : "disable"));
+        shell("svc wifi " + (offline ? "disable" : "enable"));
+        shell("svc data " + (offline ? "disable" : "enable"));
+        String name = "com.grow.fotoaikeyboard.activity.HomeActivity";
+        Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+        activity = await(name);
+        Activity home = activity;
+        tapView(activityView(home, "navigation_themes"));
+        SystemClock.sleep(1000);
+        View[] premium = new View[1];
+        runOnMainSync(() -> premium[0] = visibleText(home.getWindow().getDecorView(), "Premium"));
+        if (premium[0] == null) throw new AssertionError("Premium category chip is missing");
+        tapView(premium[0]);
+        int[] count = {-1};
+        long until = SystemClock.uptimeMillis() + 10000;
+        do {
+          runOnMainSync(() -> {
+            try {
+              View grid = activityView(home, "rvThemes");
+              Object adapter = grid.getClass().getMethod("getAdapter").invoke(grid);
+              count[0] = adapter == null ? -1 : (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+            } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+          });
+          if (count[0] == 20) break;
+          SystemClock.sleep(150);
+        } while (SystemClock.uptimeMillis() < until);
+        if (count[0] != 20) throw new AssertionError("Premium should show 20 source-flagged records, got " + count[0]);
+        check.put("source_premium_records", count[0]);
+        check.put("purchases_or_entitlements_simulated", false);
+        check.put("passed", true);
+        capture("premium-catalog-" + (offline ? "offline" : "online"));
+      } catch (Throwable error) {
+        check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
+        capture("premium-catalog-failure");
+      } finally {
+        checks.put(check); write("premium-acceptance.json", checks.toString(2));
+        if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
+      }
+    }
+    shell("cmd connectivity airplane-mode disable"); shell("svc wifi enable"); shell("svc data enable");
+  }
+
+  private AccessibilityNodeInfo described(AccessibilityNodeInfo node, String description) {
+    if (node == null || !node.isVisibleToUser()) return null;
+    if (node.getContentDescription() != null && description.contentEquals(node.getContentDescription())) return node;
+    for (int index = 0; index < node.getChildCount(); index++) {
+      AccessibilityNodeInfo found = described(node.getChild(index), description);
+      if (found != null) return found;
+    }
+    return null;
+  }
+
+  private AccessibilityNodeInfo recipient() {
+    for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
+      AccessibilityNodeInfo found = described(window.getRoot(), "qa-gif-recipient");
+      if (found != null) return found;
+    }
+    return null;
+  }
+
+  private void gifTypingAcceptance() throws Exception {
+    JSONObject check = new JSONObject();
+    try {
+      Intent intent = new Intent().setClassName("com.lumakeys.android.restored.test", "com.lumakeys.qa.GifEditorActivity")
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      getTargetContext().startActivity(intent);
+      long until = SystemClock.uptimeMillis() + 15000;
+      while (SystemClock.uptimeMillis() < until && (recipient() == null || !ownImeVisible())) SystemClock.sleep(200);
+      if (recipient() == null || !ownImeVisible()) throw new AssertionError("Real GIF-compatible external editor did not open");
+      View letters = keyboardView("ivKeyboard");
+      if (letters != null && letters.isShown()) { tapView(letters); SystemClock.sleep(400); }
+      tapView(keyboardView("ivMenuSticker")); SystemClock.sleep(600);
+      tapView(keyboardView("imageViewGIF")); SystemClock.sleep(800);
+      View search = keyboardView("clSearch");
+      if (search == null || !search.isShown()) search = keyboardView("consGifSearch");
+      if (search == null || !search.isShown()) throw new AssertionError("GIF search action is missing for a capable recipient");
+      tapView(search); SystemClock.sleep(700);
+      View input = keyboardView("edtSearchGif");
+      if (!(input instanceof EditText) || !input.isShown()) throw new AssertionError("Source GIF input did not open");
+      tapView(input);
+      tapKey('h'); tapKey('i');
+      String typed = ((EditText) input).getText().toString();
+      if (!typed.equalsIgnoreCase("hi")) throw new AssertionError("GIF input keys did not type into search: " + typed);
+      AccessibilityNodeInfo external = recipient();
+      if (external == null || !"External recipient unchanged".contentEquals(external.getText()))
+        throw new AssertionError("GIF search incorrectly modified the external recipient");
+      tapKey(-5);
+      if (((EditText) input).length() != 1) throw new AssertionError("GIF search delete did not edit its input");
+      check.put("actual_search_key_typing_and_delete", true);
+      check.put("external_recipient_unchanged", true);
+      check.put("real_mime_capable_recipient", true);
+      check.put("provider_results_verified", false);
+      check.put("passed", true);
+      capture("keyboard-gif-typing");
+    } catch (Throwable error) {
+      check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
+      capture("keyboard-gif-failure");
+    } finally {
+      write("gif-typing-acceptance.json", check.toString(2));
+      for (AccessibilityWindowInfo window : getUiAutomation().getWindows()) {
+        AccessibilityNodeInfo close = nodeWithText(window.getRoot(), "Close test editor");
+        if (close != null) { Rect bounds = new Rect(); close.getBoundsInScreen(bounds); tapPoint(bounds.exactCenterX(), bounds.exactCenterY()); break; }
+      }
+    }
   }
 
   private int searchCount(Activity activity) {
@@ -708,6 +824,19 @@ public final class ClientInstrumentation extends Instrumentation {
       expect((EditText) input, selected);
       check.put("source_layout_and_selected_text_verified", true);
       capture("keyboard-composer");
+      tapView(input);
+      SystemClock.sleep(600);
+      runOnMainSync(() -> ((EditText) input).selectAll());
+      tapKey('h'); tapKey('i');
+      String typed = ((EditText) input).getText().toString();
+      if (!typed.equalsIgnoreCase("hi")) throw new AssertionError("Actual Composer keys did not edit its input: " + typed);
+      expect(editor, selected);
+      tapKey(-5);
+      if (((EditText) input).length() != 1) throw new AssertionError("Composer delete key did not edit its own input");
+      expect(editor, selected);
+      check.put("source_key_typing_and_delete_verified", true);
+      check.put("external_editor_unchanged_while_composing", true);
+      capture("keyboard-composer-typing");
       View generate = root.findViewById(getTargetContext().getResources().getIdentifier("btn_composer_generate", "id", getTargetContext().getPackageName()));
       tapView(generate);
       SystemClock.sleep(500);
@@ -957,6 +1086,19 @@ public final class ClientInstrumentation extends Instrumentation {
       inserted.put("unicode_codepoints", points);
       inserted.put("unicode_nonempty_verified", true);
       inserted.put("settled_inserted_text_verified", true);
+      android.graphics.drawable.Drawable previous = ((ImageView) cell).getDrawable();
+      runOnMainSync(() -> ((ImageView) cell).setImageDrawable(null));
+      android.graphics.drawable.Drawable fallback = ((ImageView) cell).getDrawable();
+      if (fallback == null) throw new AssertionError("Missing emoji artwork did not get a system Unicode fallback");
+      Bitmap rendered = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888);
+      runOnMainSync(() -> { fallback.setBounds(0, 0, 96, 96); fallback.draw(new Canvas(rendered)); });
+      int nonemptyPixels = 0;
+      for (int y = 0; y < 96; y++) for (int x = 0; x < 96; x++)
+        if (android.graphics.Color.alpha(rendered.getPixel(x, y)) != 0) nonemptyPixels++;
+      if (nonemptyPixels == 0) throw new AssertionError("System emoji fallback rendered no glyph");
+      inserted.put("missing_artwork_fallback_rendered", true);
+      inserted.put("fallback_nonempty_pixels", nonemptyPixels);
+      runOnMainSync(() -> ((ImageView) cell).setImageDrawable(previous));
       capture("keyboard-emoji");
     } catch (Throwable error) {
       JSONObject failure = new JSONObject(); failure.put("check", "Clipboard/Emoji keyboard panels");

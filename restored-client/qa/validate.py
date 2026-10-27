@@ -36,7 +36,7 @@ store_routes=[item for item in navigation if item.get('route')=='store-stickers'
 if len(store_routes)!=2 or any(len(item.get('tabs',[]))!=4 or any(not tab.get('passed') for tab in item['tabs']) for item in store_routes):failed.append('one or more Store tabs remain empty')
 ai_report=folder/'keyboard-ai-acceptance.json'
 ai=json.loads(ai_report.read_text(encoding='utf-8')) if ai_report.exists() else {}
-if not ai.get('passed'):failed.append('keyboard Composer UI/error/privacy acceptance failed')
+if not ai.get('passed') or not ai.get('source_key_typing_and_delete_verified') or not ai.get('external_editor_unchanged_while_composing'):failed.append('keyboard Composer typing/error/privacy acceptance failed')
 sticker_report=folder/'sticker-pack-acceptance.json'
 stickers=json.loads(sticker_report.read_text(encoding='utf-8')) if sticker_report.exists() else {}
 if not stickers.get('passed'):failed.append('Sticker detail/preview/Add flow failed')
@@ -45,6 +45,13 @@ panels=json.loads(panels_report.read_text(encoding='utf-8')) if panels_report.ex
 if len(panels)!=2 or any(not item.get('passed') for item in panels):failed.append('Clipboard or Emoji touch/insertion flow failed')
 emoji=next((item for item in panels if item.get('unicode_nonempty_verified')), {})
 if not emoji.get('settled_inserted_text_verified') or not emoji.get('unicode_codepoints'):failed.append('nonempty settled Emoji text insertion is unverified')
+if not emoji.get('missing_artwork_fallback_rendered') or not emoji.get('fallback_nonempty_pixels'):failed.append('missing Emoji artwork fallback did not render')
+premium_report=folder/'premium-acceptance.json'
+premium=json.loads(premium_report.read_text(encoding='utf-8')) if premium_report.exists() else []
+if len(premium)!=2 or any(not item.get('passed') or item.get('source_premium_records')!=20 for item in premium):failed.append('online/offline Premium catalog did not load')
+gif_report=folder/'gif-typing-acceptance.json'
+gif=json.loads(gif_report.read_text(encoding='utf-8')) if gif_report.exists() else {}
+if not gif.get('passed') or not gif.get('actual_search_key_typing_and_delete') or not gif.get('external_recipient_unchanged'):failed.append('GIF search internal typing failed')
 search_report=folder/'search-acceptance.json'
 search=json.loads(search_report.read_text(encoding='utf-8')) if search_report.exists() else []
 if len(search)!=2 or any(not item.get('passed') or len(item.get('queries',[]))!=5
@@ -64,7 +71,7 @@ if not fonts.get('passed') or not all(fonts.get(name) for name in [
     failed.append('font selection, mapping, persistence, password or Default restoration failed')
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'search':search,'expressive_keyboard':expressive,'fonts':fonts,'failed':failed,'scope':'Core keyboard, catalogs, DIY, theme/Store routes, Sticker installation, Clipboard/Emoji, online/offline search, actual Kaomoji/Text Art insertion and source font selection/typing. Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'search':search,'expressive_keyboard':expressive,'fonts':fonts,'premium':premium,'gif_typing':gif,'failed':failed,'scope':'Core keyboard, catalogs, DIY, theme/Store routes, Sticker installation, Clipboard/Emoji, online/offline search, actual Kaomoji/Text Art insertion and source font selection/typing. Composer and GIF internal typing, Premium catalog and Emoji fallback. Live AI/GIF providers remain unconfigured. AI generation and full parity are not certified.'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)

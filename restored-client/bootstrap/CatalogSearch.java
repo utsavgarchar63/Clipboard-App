@@ -9,6 +9,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.util.Collection;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -67,6 +69,46 @@ public final class CatalogSearch {
       JSONObject value = values.optJSONObject(index);
       if (value != null && (expected.equals(normalize(value.optString("_id")))
           || expected.equals(normalize(value.optString("name"))))) return true;
+    }
+    return false;
+  }
+
+  /** Filter the existing ThemeResponse objects without losing premium metadata. */
+  public static List<?> filterSource(Object model, String category, String color, String query) {
+    ArrayList<Object> matches = new ArrayList<>();
+    try {
+      Object items = model.getClass().getField("OooOoO").get(model);
+      if (!(items instanceof Collection)) return matches;
+      boolean all = category == null || category.isEmpty() || category.equals("669e53b1d2993209fd292282");
+      boolean premium = "65d48ce3a7a2e90d9190ccdf".equals(category);
+      String search = normalize(query);
+      for (Object item : (Collection<?>) items) {
+        String name = normalize(item.getClass().getMethod("getName").invoke(item));
+        boolean textMatches = true;
+        if (!search.isEmpty()) for (String token : search.split(" "))
+          if (!name.contains(token)) { textMatches = false; break; }
+        if (!textMatches) continue;
+        if (premium) {
+          if (!Boolean.TRUE.equals(item.getClass().getMethod("isPremium").invoke(item))) continue;
+        } else if (!all && !sourceFieldMatches(item, "getCategory", category)) continue;
+        if (color != null && !color.isEmpty() && !sourceFieldMatches(item, "getColor", color)) continue;
+        matches.add(item);
+      }
+    } catch (Exception error) {
+      android.util.Log.e("LumaCatalog", "Cannot filter the recovered theme catalog", error);
+      matches.clear();
+    }
+    return matches;
+  }
+
+  private static boolean sourceFieldMatches(Object item, String getter, String expected) throws Exception {
+    Object value = item.getClass().getMethod(getter).invoke(item);
+    if (value == null) return false;
+    JSONArray values = new JSONArray(value.toString());
+    for (int index = 0; index < values.length(); index++) {
+      JSONObject field = values.optJSONObject(index);
+      if (field != null && (expected.equals(field.optString("_id")) || expected.equalsIgnoreCase(field.optString("name"))))
+        return true;
     }
     return false;
   }

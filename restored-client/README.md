@@ -19,6 +19,10 @@ signature and device-check sequence. It uses separate build/device runners so
 decoded files do not consume emulator storage. Local `bootstrap/build.py` requires
 `JAVA_HOME` and `ANDROID_HOME`; `sign_preview.py` uses the ignored persistent key.
 Choose a new generated-source directory on each preparation run.
+For Windows draft AAB conversion, the verified packager is AAPT2
+`2.20-14304508`; SDK 35's older converter rejects these hashed asset entries with
+`Invalid entry name`. Pass the working binary to `make_bundle.py --aapt2`.
+The bundle receipt records the converter version/hash separately from device QA.
 The CI artifact/APK names retain the earlier `offline` suffix for compatibility;
 the current client permits the scoped public HTTPS downloads described below.
 

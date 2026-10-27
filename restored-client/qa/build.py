@@ -8,7 +8,7 @@ out=ROOT/'.tools/client-qa-build';out.mkdir(parents=True,exist_ok=True)
 classes=out/'classes';classes.mkdir(exist_ok=True);dex=out/'dex';dex.mkdir(exist_ok=True)
 def run(*command):subprocess.run(list(map(str,command)),check=True)
 source=ROOT/'restored-client/qa'
-run(java/'javac','-source','17','-target','17','-cp',android,'-d',classes,source/'ClientInstrumentation.java')
+run(java/'javac','-source','17','-target','17','-cp',android,'-d',classes,*sorted(source.glob('*.java')))
 run(java/'jar','--create','--file',out/'classes.jar','-C',classes,'.')
 run(tools/'d8','--lib',android,'--min-api','26','--output',dex,out/'classes.jar')
 run(tools/'aapt','package','-f','-M',source/'AndroidManifest.xml','-I',android,'-F',out/'qa-unsigned.apk')

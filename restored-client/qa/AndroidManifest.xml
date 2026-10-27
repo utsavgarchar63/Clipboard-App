@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.lumakeys.android.restored.test">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
-    <application android:label="Luma restored client QA" android:debuggable="true" />
+    <application android:label="Luma restored client QA" android:debuggable="true">
+        <activity android:name="com.lumakeys.qa.GifEditorActivity" android:exported="true"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" android:windowSoftInputMode="adjustResize" />
+    </application>
     <instrumentation android:name="com.lumakeys.qa.ClientInstrumentation" android:targetPackage="com.lumakeys.android.restored" android:label="Offline source client inspection" />
 </manifest>

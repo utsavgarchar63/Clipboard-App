@@ -9,6 +9,10 @@ import android.view.ViewStub;
 import android.view.inputmethod.InputConnection;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.PopupMenu;
+import android.widget.LinearLayout;
+import android.view.ViewGroup;
+import android.animation.ValueAnimator;
 import android.text.InputType;
 import android.view.inputmethod.EditorInfo;
 
@@ -19,6 +23,16 @@ public final class ReferenceAiPanel {
   private View composer;
   private View composerContainer;
   private int previousContainerMinimumHeight;
+  private boolean typing;
+  private Object sourceInputHelper;
+  private Object previousInternalConnection;
+  private Object previousInternalEditor;
+  private boolean previousInternalMode;
+  private boolean previousFontMode;
+  private ParentSlot keyboardLayout;
+  private ParentSlot composerLayout;
+  private LinearLayout typingHost;
+  private EditorInfo openedEditor;
 
   private ReferenceAiPanel(View root, InputMethodService ime) {
     this.root = root;
@@ -58,7 +72,8 @@ public final class ReferenceAiPanel {
       button.setContentDescription(text(root, "ask_ai", "Composer"));
       View.OnClickListener open = view -> {
         Log.i("LumaAi", "Reference Composer control clicked");
-        panel.open();
+        if (panel.composer != null && panel.composer.isShown()) panel.close();
+        else panel.open();
       };
       slot.setOnClickListener(open);
       button.setOnClickListener(open);
@@ -84,6 +99,8 @@ public final class ReferenceAiPanel {
           if (input instanceof EditText) ((EditText) input).setText("");
           panel.close();
         }
+        if (panel.composer != null && panel.composer.isShown()
+            && panel.openedEditor != serviceInfo(panel.ime)) panel.close();
       });
       Log.i("LumaAi", "Reference Composer attached to source IME");
     } catch (Exception error) {
@@ -103,6 +120,10 @@ public final class ReferenceAiPanel {
   }
 
   private View view(String name) { return root.findViewById(id(root, name)); }
+
+  private static EditorInfo serviceInfo(InputMethodService service) {
+    return service.getCurrentInputEditorInfo();
+  }
 
   private void visible(String name, boolean show) {
     View target = view(name);
@@ -127,6 +148,7 @@ public final class ReferenceAiPanel {
         composer = view("con_composer_shell");
       }
       if (composer == null) throw new IllegalStateException("Recovered Composer layout is missing");
+      openedEditor = ime.getCurrentInputEditorInfo();
       View keyboard = view("clLayKeyboard");
       if (keyboard != null && keyboard.getWidth() > 0) {
         // The source shell sits in a wrap-content IME container. Preserve its
@@ -157,6 +179,12 @@ public final class ReferenceAiPanel {
       View input = view("et_composer_input");
       if (input instanceof EditText && selected != null && selected.length() > 0)
         ((EditText) input).setText(selected);
+      if (input instanceof EditText) {
+        EditText field = (EditText) input;
+        field.setShowSoftInputOnFocus(false);
+        field.setOnClickListener(v -> beginTyping(field));
+        field.setOnFocusChangeListener((v, focused) -> { if (focused) beginTyping(field); });
+      }
       click("iv_composer_back", v -> close());
       click("iv_composer_info", v -> unavailable());
       click("btn_composer_generate", v -> unavailable());
@@ -166,11 +194,115 @@ public final class ReferenceAiPanel {
       // No provider/account is configured. In particular, no original service
       // credential, canned result, invented quota or purchase state is used.
       click("tv_composer_insert", v -> insertResult());
+      choices("tv_composer_format", new String[] {"Standard", "Rewrite", "Shorten", "Expand", "Fix grammar"});
+      choices("tv_composer_tone", new String[] {"Polite", "Friendly", "Professional", "Casual"});
+      if (ValueAnimator.areAnimatorsEnabled()) {
+        composer.setAlpha(0f);
+        composer.animate().alpha(1f).setDuration(160).start();
+      } else composer.setAlpha(1f);
       composer.post(() -> Log.i("LumaAi", "Reference Composer layout shown=" + composer.isShown()
           + " size=" + composer.getWidth() + "x" + composer.getHeight()));
     } catch (Exception error) {
       Log.e("LumaAi", "Could not open the recovered Composer panel", error);
       close();
+    }
+  }
+
+  private void choices(String name, String[] values) {
+    View anchor = view(name);
+    if (!(anchor instanceof TextView)) return;
+    anchor.setOnClickListener(v -> {
+      PopupMenu menu = new PopupMenu(root.getContext(), anchor);
+      for (String value : values) menu.getMenu().add(value);
+      menu.setOnMenuItemClickListener(item -> {
+        ((TextView) anchor).setText(item.getTitle());
+        return true;
+      });
+      menu.show();
+    });
+  }
+
+  /** Use the same internal EditText/InputConnection path as source GIF search. */
+  private void beginTyping(EditText input) {
+    if (typing || sensitiveEditor() || composer == null || !composer.isShown()) return;
+    try {
+      sourceInputHelper = ime.getClass().getField("OooOoo").get(ime);
+      previousInternalConnection = sourceInputHelper.getClass().getField("OooOOoo").get(sourceInputHelper);
+      previousInternalEditor = sourceInputHelper.getClass().getField("OooOOo").get(sourceInputHelper);
+      previousInternalMode = ime.getClass().getField("OooOoO").getBoolean(ime);
+      previousFontMode = ime.getClass().getField("OooOoO0").getBoolean(ime);
+      typing = true;
+      sourceInputHelper.getClass().getMethod("OooOO0O", EditText.class).invoke(sourceInputHelper, input);
+      if (sourceInputHelper.getClass().getField("OooOOoo").get(sourceInputHelper) == null)
+        throw new IllegalStateException("Composer input connection was not created");
+      ime.getClass().getField("OooOoO").setBoolean(ime, true);
+      ime.getClass().getField("OooOoO0").setBoolean(ime, false);
+      View keyboard = view("clLayKeyboard");
+      keyboardLayout = new ParentSlot(keyboard);
+      composerLayout = new ParentSlot(composer);
+      int keyboardHeight = keyboard.getHeight();
+      if (keyboardHeight <= 0) keyboardHeight = Math.round(220 * root.getResources().getDisplayMetrics().density);
+      int composerHeight = composer.getLayoutParams().height;
+      typingHost = new LinearLayout(root.getContext());
+      typingHost.setOrientation(LinearLayout.VERTICAL);
+      composerLayout.parent.removeView(composer);
+      keyboardLayout.parent.removeView(keyboard);
+      typingHost.addView(composer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, composerHeight));
+      typingHost.addView(keyboard, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, keyboardHeight));
+      ((ViewGroup) composerContainer).addView(typingHost, new ViewGroup.LayoutParams(
+          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+      typingHost.bringToFront();
+      keyboard.setVisibility(View.VISIBLE);
+      composerContainer.setMinimumHeight(composerHeight + keyboardHeight);
+      ime.getClass().getMethod("OooO0oo").invoke(ime);
+      root.requestLayout();
+      Log.i("LumaAi", "Composer typing uses the source internal editor connection");
+    } catch (Exception error) {
+      Log.e("LumaAi", "Could not enter Composer typing mode", error);
+      endTyping();
+    }
+  }
+
+  private void endTyping() {
+    if (!typing) return;
+    try {
+      sourceInputHelper.getClass().getField("OooOOoo").set(sourceInputHelper, previousInternalConnection);
+      sourceInputHelper.getClass().getField("OooOOo").set(sourceInputHelper, previousInternalEditor);
+      ime.getClass().getField("OooOoO").setBoolean(ime, previousInternalMode);
+      ime.getClass().getField("OooOoO0").setBoolean(ime, previousFontMode);
+      if (typingHost != null) {
+        typingHost.removeAllViews();
+        if (typingHost.getParent() instanceof ViewGroup) ((ViewGroup) typingHost.getParent()).removeView(typingHost);
+      }
+      if (composerLayout != null && keyboardLayout != null && composerLayout.index < keyboardLayout.index) {
+        composerLayout.restore(); keyboardLayout.restore();
+      } else {
+        if (keyboardLayout != null) keyboardLayout.restore();
+        if (composerLayout != null) composerLayout.restore();
+      }
+      if (composerContainer != null) composerContainer.setMinimumHeight(composer.getLayoutParams().height);
+      ime.getClass().getMethod("OooO0oo").invoke(ime);
+    } catch (Exception error) { Log.e("LumaAi", "Could not restore the external editor", error); }
+    typing = false;
+    keyboardLayout = null;
+    composerLayout = null;
+    typingHost = null;
+    previousInternalConnection = null;
+    previousInternalEditor = null;
+  }
+
+  private static final class ParentSlot {
+    final View view;
+    final ViewGroup.LayoutParams params;
+    final ViewGroup parent;
+    final int index;
+    ParentSlot(View view) {
+      this.view = view; this.params = view.getLayoutParams();
+      this.parent = (ViewGroup) view.getParent(); this.index = parent.indexOfChild(view);
+    }
+    void restore() {
+      if (view.getParent() instanceof ViewGroup) ((ViewGroup) view.getParent()).removeView(view);
+      parent.addView(view, Math.min(index, parent.getChildCount()), params);
     }
   }
 
@@ -192,6 +324,8 @@ public final class ReferenceAiPanel {
   }
 
   private void unavailable() {
+    endTyping();
+    visible("clLayKeyboard", false);
     showInput();
     visible("con_composer_input_state", false);
     visible("con_composer_error_state", true);
@@ -210,6 +344,9 @@ public final class ReferenceAiPanel {
   }
 
   private void close() {
+    endTyping();
+    openedEditor = null;
+    if (composer != null) composer.animate().cancel();
     if (composer != null) composer.setVisibility(View.GONE);
     if (composerContainer != null) {
       composerContainer.setMinimumHeight(previousContainerMinimumHeight);

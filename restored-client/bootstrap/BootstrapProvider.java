@@ -6,6 +6,8 @@ import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import android.util.Log;
+import android.text.InputType;
+import android.view.inputmethod.EditorInfo;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -26,6 +28,15 @@ import org.json.JSONObject;
 
 /** Installs only immutable, bundled DIY defaults; saved user themes are untouched. */
 public final class BootstrapProvider extends ContentProvider {
+  public static void enableOwnFontPlayground(Context context, EditorInfo info) {
+    if (info == null || !context.getPackageName().equals(info.packageName)) return;
+    int kind = info.inputType & InputType.TYPE_MASK_CLASS;
+    int variation = info.inputType & InputType.TYPE_MASK_VARIATION;
+    boolean allowed = kind == InputType.TYPE_CLASS_TEXT && (variation == InputType.TYPE_TEXT_VARIATION_NORMAL
+        || variation == InputType.TYPE_TEXT_VARIATION_SHORT_MESSAGE || variation == InputType.TYPE_TEXT_VARIATION_LONG_MESSAGE);
+    try { context.getClass().getField("OooOoO0").setBoolean(context, allowed); }
+    catch (ReflectiveOperationException error) { Log.e("LumaCatalog", "Cannot apply playground font policy", error); }
+  }
   /** Network is unnecessary for the explicitly bundled, hash-named previews. */
   public static boolean isBundledPreview(String address) {
     if (address == null) return false;

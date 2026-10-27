@@ -37,6 +37,7 @@ def run(*command,environment=None):
         print(result.stdout,result.stderr);result.check_returncode()
     return result.stdout
 proto=work/'proto.apk';module=work/'base.zip'
+converter_version=run(aapt,'version').strip()
 run(aapt,'convert','--output-format','proto','-o',proto,apk)
 abis=set()
 with zipfile.ZipFile(proto) as source,zipfile.ZipFile(module,'w',compression=zipfile.ZIP_DEFLATED) as target:
@@ -65,6 +66,7 @@ if 'PAGE_ALIGNMENT_16K' not in bundle_config:raise ValueError('Bundle must reque
 shutil.copyfile(staged_bundle,output)
 summary={'file':output.name,'bytes':output.stat().st_size,'sha256':hashlib.sha256(output.read_bytes()).hexdigest(),
  'source_apk_sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'native_abis':sorted(abis),
+ 'asset_packager_version':converter_version,'asset_packager_sha256':hashlib.sha256(aapt.read_bytes()).hexdigest(),
  'bundletool_structural_validation':'passed','jar_signature_validation':'passed' if 'jar verified' in verification else verification.strip(),
  'native_zip_alignment_request':'PAGE_ALIGNMENT_16K',
  'signing_key':'New local upload key, not the research debug certificate','release_ready':False,

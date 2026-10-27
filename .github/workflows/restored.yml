@@ -59,6 +59,9 @@ jobs:
           cp .restored-work/client/KEYBOARD_FEATURES.json artifacts/KEYBOARD_FEATURES.json
           cp .restored-work/client/CLIPBOARD_FEATURES.json artifacts/CLIPBOARD_FEATURES.json
           cp .restored-work/client/OFFLINE_SEARCH.json artifacts/OFFLINE_SEARCH.json
+          cp .restored-work/client/BRANDING.json artifacts/BRANDING.json
+          cp .restored-work/client/FONT_SUPPORT.json artifacts/FONT_SUPPORT.json
+          cp .restored-work/client/EMOJI_FALLBACK.json artifacts/EMOJI_FALLBACK.json
       - name: Save built candidate for a fresh device runner
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -81,6 +84,9 @@ jobs:
             artifacts/KEYBOARD_FEATURES.json
             artifacts/CLIPBOARD_FEATURES.json
             artifacts/OFFLINE_SEARCH.json
+            artifacts/BRANDING.json
+            artifacts/FONT_SUPPORT.json
+            artifacts/EMOJI_FALLBACK.json
           if-no-files-found: warn
           retention-days: 14
   device:
