@@ -14,13 +14,18 @@ public final class BundledFonts {
     Context context = (Context) manager.getClass().getField("OooOOo0").get(manager);
     ClassLoader loader = context.getClassLoader();
     Class<?> options = Class.forName("com.grow.fotoaikeyboard.keyboardBase.keyboard.instaFont.InstaFontHelper$InstaFontDataController", true, loader);
-    Object config = options.getConstructor(boolean.class, boolean.class, int.class).newInstance(true, false, 0);
+    // The original strip callback inserts its own All and Default controls.
+    Object config = options.getConstructor(boolean.class, boolean.class, int.class).newInstance(false, false, 0);
     Class<?> builtins = Class.forName("com.grow.fotoaikeyboard.o0oo0o00.o000000O", true, loader);
     Collection<?> source = (Collection<?>) builtins.getMethod("BsUTWEAMAI", Context.class, options).invoke(null, context, config);
+    Object defaultItem = builtins.getMethod("DxDJysLV5r", Context.class).invoke(null, context);
+    String defaultId = (String) defaultItem.getClass().getMethod("get_id").invoke(defaultItem);
     LinkedHashMap<String, Object> records = new LinkedHashMap<>();
     for (Object item : source) records.put((String) item.getClass().getMethod("get_id").invoke(item), item);
-    if (incoming instanceof Collection) for (Object item : (Collection<?>) incoming)
-      records.put((String) item.getClass().getMethod("get_id").invoke(item), item);
+    if (incoming instanceof Collection) for (Object item : (Collection<?>) incoming) {
+      String id = (String) item.getClass().getMethod("get_id").invoke(item);
+      if (!id.equals("all") && !id.equals(defaultId)) records.put(id, item);
+    }
     return new ArrayList<>(records.values());
   }
 
