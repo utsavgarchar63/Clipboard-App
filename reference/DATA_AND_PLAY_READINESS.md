@@ -1,5 +1,8 @@
 # Data sources and Play readiness — 27 October 2026
 
+For the short Roman-Hindi setup guide and licensed replacement sources, see
+[`DATA_SETUP_HI.md`](DATA_SETUP_HI.md).
+
 The current candidate is **not ready for Play upload**. Renaming the app does not
 clear content rights, configure services or establish full functional acceptance.
 The user's stated authorization to copy the client is recorded; the scope of

@@ -1,0 +1,48 @@
+# Data aur Play setup — 27 October 2026
+
+Nayi app ka naam **Luma Keyboard** hai. Package
+`com.lumakeys.android.restored` hai. Purani **Luma Keys** MVP alag app hai.
+Naya APK install karne ke baad Android ke keyboard picker mein **Luma Keyboard**
+select karna zaroori hai. Sirf APK install karne se active keyboard nahi badalta.
+
+| Feature | Data kahan se milega / kya karna hai |
+|---|---|
+| Themes aur DIY | Diye hue XAPK ke `assets/*_static.json` catalogs aur bundled default packs abhi source hain. Production ke liye apne licensed images/fonts/sounds aur apna storage/CDN use karein. |
+| Premium tab | Snapshot mein 20 premium-marked themes hain. Yeh catalog hai; paid purchase/restore ke liye apne Play Console products aur backend verification chahiye. |
+| Stickers | Snapshot mein 10 packs aur 229 recovered previews hain. Naye packs apne banayein ya redistribution ki written licence lein. |
+| GIF | [KLIPY documentation](https://docs.klipy.com/) se Partner Panel kholein; apni Android app/platform key aur production access banayein. Reference app ki key reuse nahi hui hai. Key milne ke baad API integration aur actual search/share testing karni hogi. |
+| AI writing/translation | [Google AI Studio key guide](https://ai.google.dev/gemini-api/docs/api-key) ya apna doosra provider use karein. Secret backend par rahe; app ko authenticated HTTPS endpoint mile. Abhi live generation configured nahi hai. |
+| Emoji | Missing image par Android system Unicode glyph fallback hai. Apna downloadable style dene ke liye us font/artwork ki licence chahiye. |
+| Account/notifications | Apna authentication/Firebase/FCM project aur deletion flow chahiye. Decoded reference ke project IDs aapka naya backend nahi banate. |
+
+Reference ke full server ka data XAPK mein nahi milta. Static preview, real AI
+generation aur live GIF search alag cheezein hain. API keys/passwords chat ya public
+Git mein paste na karein.
+
+## Licensed replacement data ke sources
+
+Yeh integration ke liye options hain; inke naye packs current APK mein add nahi hue:
+
+- **Fonts:** [Google Fonts FAQ](https://developers.google.com/fonts/faq) commercial
+  use allow karta hai, lekin har downloaded family ka licence/notice saath rakhein.
+- **Emoji font:** [Noto Emoji font licence](https://github.com/googlefonts/noto-emoji/blob/main/fonts/LICENSE)
+  SIL OFL 1.1 hai. Font ko bundle karte waqt uski conditions aur notices follow karein.
+- **Emoji/sticker artwork:** [OpenMoji FAQ](https://github.com/hfg-gmuend/openmoji/blob/master/FAQ.md)
+  CC BY-SA 4.0 batata hai: attribution aur adapted artwork ke share-alike terms
+  follow karne honge. Isse kisi aur brand/character ki permission assume na karein.
+- **Keyboard click sounds:** [Kenney UI Audio](https://kenney.nl/assets/ui-audio)
+  CC0 listed hai. Download ke saath licence record rakhein; Kenney ka logo use na karein.
+- **Backgrounds:** apni photographs/illustrations ya specifically licensed assets
+  use karein. Random Google images aur public download URL licence proof nahi hain.
+
+## Play Store par abhi kya baaki hai
+
+Sirf FotoAI naam hatana copyright clearance nahi hai. Code, theme media, fonts,
+stickers aur listing screenshots mein jo actual content hai uski permission verify
+karni hogi. Naye app ko distinct content/value chahiye; renamed duplicate par Play
+ki repetitive-content policy ka issue aa sakta hai.
+
+Apna Play account/app entry, support email, public privacy policy, Data safety,
+service setup aur remaining device/permission checks abhi chahiye. Draft AAB aur
+graphics ko approved release na samjhein. Official policies aur actual manifest
+inventory [detailed readiness report](DATA_AND_PLAY_READINESS.md) mein hain.
