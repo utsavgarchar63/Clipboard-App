@@ -111,6 +111,19 @@ views remain in use. `OFFLINE_SEARCH.json` records the patches. Acceptance requi
 online/offline queries, empty-result recovery, latest-query behavior, tag touches,
 and actual Kaomoji/Text Art insertion; source preparation alone proves none of these.
 
+Build 99 (`2.5.5-luma.3`) adds Composer typing through the original GIF internal
+editor connection, restores the external connection on exit, and keeps original
+keys visible beneath the Composer. It adds selectable format/tone controls and a
+short fade that respects Android's animator setting. The original theme filter
+now preserves all 20 premium-flagged records, and missing Emoji images fall back
+to Android system Unicode rendering. The original font picker is enabled only
+for safe ordinary text in this app's playground. Visible text branding and About
+artwork/version are replaced with Luma identity. These changes require their
+named device checks; no live AI/GIF results or purchases are simulated.
+
+See [data sources and Play readiness](../reference/DATA_AND_PLAY_READINESS.md)
+for the provider/account inputs and content rights still required.
+
 The supplied archive contains ARMv7 libraries. The matching signed 2.5.5 ARM64
 variant has byte-identical DEX code and provides eleven counterparts, recorded
 in [`native/`](native/README.md). `native_support.py` verifies their hashes,

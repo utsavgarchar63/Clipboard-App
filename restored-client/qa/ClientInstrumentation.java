@@ -34,6 +34,7 @@ import org.json.JSONObject;
 public final class ClientInstrumentation extends Instrumentation {
   private volatile Activity resumed;
   private File output;
+  private final JSONArray brandingChecks = new JSONArray();
 
   @Override
   public void callActivityOnResume(Activity activity) {
@@ -139,6 +140,7 @@ public final class ClientInstrumentation extends Instrumentation {
           }
           SystemClock.sleep(1800);
           capture(screen[0]);
+          inspectBranding(activity, screen[0]);
           if (screen[0].equals("home")) inspectCatalogs(activity);
           if (screen[0].equals("keyboard")) {
             String imePackage = "";
@@ -178,6 +180,7 @@ public final class ClientInstrumentation extends Instrumentation {
       fontKeyboardAcceptance();
       premiumCatalogAcceptance();
       gifTypingAcceptance();
+      aboutIdentityAcceptance();
       result.putString(
           "stream",
           "Client screen inspection saved to " + output + "\n" + checks.toString(2) + "\n");
@@ -204,6 +207,53 @@ public final class ClientInstrumentation extends Instrumentation {
   private View activityView(Activity activity, String name) {
     return activity.findViewById(getTargetContext().getResources().getIdentifier(
         name, "id", getTargetContext().getPackageName()));
+  }
+
+  private void visibleLabels(View view, java.util.List<String> labels) {
+    if (view == null || !view.isShown()) return;
+    if (view instanceof android.widget.TextView) labels.add(((android.widget.TextView) view).getText().toString());
+    if (view.getContentDescription() != null) labels.add(view.getContentDescription().toString());
+    if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++)
+      visibleLabels(((ViewGroup) view).getChildAt(i), labels);
+  }
+
+  private void inspectBranding(Activity activity, String screen) throws Exception {
+    java.util.ArrayList<String> labels = new java.util.ArrayList<>();
+    runOnMainSync(() -> visibleLabels(activity.getWindow().getDecorView(), labels));
+    JSONArray reference = new JSONArray();
+    for (String value : labels) if (java.util.regex.Pattern.compile("(?i)(foto|photo)[ _-]*ai").matcher(value).find())
+      reference.put(value);
+    JSONObject check = new JSONObject(); check.put("screen", screen);
+    check.put("visible_labels_checked", labels.size()); check.put("reference_brand_labels", reference);
+    check.put("passed", reference.length() == 0); brandingChecks.put(check);
+    write("branding-acceptance.json", brandingChecks.toString(2));
+    if (reference.length() != 0) throw new AssertionError("Reference branding remains on " + screen + ": " + reference);
+  }
+
+  private void aboutIdentityAcceptance() throws Exception {
+    Activity activity = null;
+    JSONObject check = new JSONObject();
+    try {
+      String name = "com.grow.fotoaikeyboard.presentation.setting.SettingAboutUsActivity";
+      Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+      activity = await(name);
+      Activity about = activity;
+      java.util.ArrayList<String> labels = new java.util.ArrayList<>();
+      runOnMainSync(() -> visibleLabels(about.getWindow().getDecorView(), labels));
+      if (!labels.toString().contains("2.5.5-luma.3 (99)")) throw new AssertionError("About does not identify build 99: " + labels);
+      String label = getTargetContext().getApplicationInfo().loadLabel(getTargetContext().getPackageManager()).toString();
+      if (!label.equals("Luma Keyboard")) throw new AssertionError("Wrong application label: " + label);
+      inspectBranding(about, "about");
+      capture("about-luma"); check.put("passed", true); check.put("app_label", label); check.put("version_display_matches", true);
+    } catch (Throwable error) {
+      check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
+      capture("about-luma-failure");
+    } finally {
+      write("about-identity-acceptance.json", check.toString(2));
+      if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
+    }
   }
 
   private void premiumCatalogAcceptance() throws Exception {

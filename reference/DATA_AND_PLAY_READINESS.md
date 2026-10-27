@@ -31,6 +31,41 @@ third-party content licences has not been verified. No Play approval is promised
 
 ## Remaining release inputs and checks
 
+As checked on 27 October 2026, ordinary new phone apps must target **API 36 or
+higher** under the [current target API policy](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en).
+This candidate declares API 36; that declaration alone does not verify Android 16
+behavior. The [current 16 KB compatibility guide](https://developer.android.com/guide/practices/page-sizes)
+requires support for 64-bit devices and currently lists 1 February 2027 as the
+update enforcement date. Static ELF/ZIP checks here do not substitute for runtime
+testing. Personal accounts created after 13 November 2023 need a closed test with
+at least **12 testers continuously opted in for 14 days**, followed by an
+application for production access; see [Google's account testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
+
+## How to supply the missing services
+
+1. **GIF:** create a new Android app/platform in the KLIPY Partner Panel linked
+   from its documentation. Obtain your own app key, complete testing and request
+   production access. Follow provider attribution, filtering, pagination and
+   sharing requirements. The current APK has no owned key and blocks inherited
+   provider traffic; saving a key somewhere does not automatically enable it.
+   Integration and real GIF search/download/recipient checks remain required.
+2. **AI:** create your provider project, keep its secret in your backend's secret
+   store, and expose an authenticated HTTPS generation/translation endpoint.
+   Supply the endpoint and authentication design for integration. Do not place a
+   provider secret in an APK, a Git commit or this chat. Client Composer typing
+   and a provider's successful generation are separate checks.
+3. **Premium:** create the app entry in your Play Console, then its products/base
+   plans and licence testers. Configure server-side verification, acknowledgement,
+   restore, cancellation and expiry. Showing the catalog does not activate a
+   subscription. The reference app's product identifiers are not new products.
+4. **Themes/stickers/fonts/sounds:** put owned or licensed files in storage you
+   control, record each asset's licence and replace catalog URLs with your CDN.
+   The current bundled snapshot is a finite recovered catalog, not access to the
+   reference developer's full server or future content.
+5. **Publishing:** provide your public support contact, privacy policy and Play
+   account/app setup. Complete Data safety from observed behavior, including all
+   inherited SDKs, before using the draft store package.
+
 An owned Play account/app entry, support contact, public privacy-policy URL,
 service configuration and relevant content licences are still unavailable. The
 full component/editor/language/lifecycle matrix and physical ARM64/16 KB runtime

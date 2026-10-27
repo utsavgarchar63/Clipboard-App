@@ -50,7 +50,8 @@ for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.jso
              'device-context.json', 'navigation-acceptance.json', 'keyboard-ai-acceptance.json',
              'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json',
              'search-acceptance.json', 'expressive-keyboard-acceptance.json', 'font-acceptance.json',
-             'premium-acceptance.json', 'gif-typing-acceptance.json']:
+             'premium-acceptance.json', 'gif-typing-acceptance.json',
+             'branding-acceptance.json', 'about-identity-acceptance.json']:
     shutil.copyfile(source / 'restored-client-qa' / name, output / name)
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
              'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',

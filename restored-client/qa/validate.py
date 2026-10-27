@@ -69,9 +69,15 @@ if not fonts.get('passed') or not all(fonts.get(name) for name in [
         'source_circles_mapping_inserted','selection_survives_input_restart',
         'password_remains_plain','default_restores_plain_typing']):
     failed.append('font selection, mapping, persistence, password or Default restoration failed')
+brand_path=folder/'branding-acceptance.json'
+branding=json.loads(brand_path.read_text(encoding='utf-8')) if brand_path.exists() else []
+if len(branding)!=9 or any(not item.get('passed') for item in branding):failed.append('visible branding audit failed or incomplete')
+about_path=folder/'about-identity-acceptance.json'
+about=json.loads(about_path.read_text(encoding='utf-8')) if about_path.exists() else {}
+if not about.get('passed') or not about.get('version_display_matches'):failed.append('About app/version identity failed')
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'search':search,'expressive_keyboard':expressive,'fonts':fonts,'premium':premium,'gif_typing':gif,'failed':failed,'scope':'Core keyboard, catalogs, DIY, theme/Store routes, Sticker installation, Clipboard/Emoji, online/offline search, actual Kaomoji/Text Art insertion and source font selection/typing. Composer and GIF internal typing, Premium catalog and Emoji fallback. Live AI/GIF providers remain unconfigured. AI generation and full parity are not certified.'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'search':search,'expressive_keyboard':expressive,'fonts':fonts,'premium':premium,'gif_typing':gif,'branding':branding,'about_identity':about,'failed':failed,'scope':'Core keyboard, catalogs, DIY, theme/Store routes, Sticker installation, Clipboard/Emoji, online/offline search, actual Kaomoji/Text Art insertion and source font selection/typing. Composer and GIF internal typing, Premium catalog and Emoji fallback. Live AI/GIF providers remain unconfigured. AI generation and full parity are not certified.'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)
