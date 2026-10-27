@@ -37,7 +37,10 @@ public final class BundledFonts {
       // The source creates its RecyclerView adapter immediately after asking
       // for data. Deliver after that setup, just like its original async query.
       new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-        try { callback.getClass().getMethod("invoke", Object.class).invoke(callback, records); }
+        try {
+          callback.getClass().getMethod("invoke", Object.class).invoke(callback, records);
+          Log.i("LumaCatalog", "Delivered source font records: " + records.size());
+        }
         catch (Exception error) { Log.e("LumaCatalog", "Cannot deliver source font records", error); }
       });
     } catch (Exception error) { Log.e("LumaCatalog", "Cannot bind source built-in fonts", error); }

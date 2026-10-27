@@ -34,7 +34,26 @@ public final class BootstrapProvider extends ContentProvider {
     int variation = info.inputType & InputType.TYPE_MASK_VARIATION;
     boolean allowed = kind == InputType.TYPE_CLASS_TEXT && (variation == InputType.TYPE_TEXT_VARIATION_NORMAL
         || variation == InputType.TYPE_TEXT_VARIATION_SHORT_MESSAGE || variation == InputType.TYPE_TEXT_VARIATION_LONG_MESSAGE);
-    try { context.getClass().getField("OooOoO0").setBoolean(context, allowed); }
+    try {
+      context.getClass().getField("OooOoO0").setBoolean(context, allowed);
+      if (allowed) {
+        // The source skipped this setup before disabling its own package.
+        // Enabling the menu flag afterward alone leaves a freshly inflated,
+        // visible strip with no manager/adapter, so the menu skips initialization.
+        Object controller = context.getClass().getField("Oooo000").get(context);
+        Object lifecycle = context.getClass().getField("Oooo0o0").get(context);
+        ClassLoader loader = context.getClassLoader();
+        Class<?> lifecycleType = Class.forName("com.grow.fotoaikeyboard.o000OoOO.Oooo0", true, loader);
+        Class<?> managerType = Class.forName("com.grow.fotoaikeyboard.o0oo0o00.o00000O0", true, loader);
+        Object manager = managerType.getConstructor(Context.class, lifecycleType).newInstance(context, lifecycle);
+        controller.getClass().getField("OoooO0O").set(controller, manager);
+        controller.getClass().getMethod("OooOo00").invoke(controller);
+        controller.getClass().getMethod("o000oOoO").invoke(controller);
+        Object strip = controller.getClass().getField("OooO").get(controller);
+        if (strip instanceof android.view.View) ((android.view.View) strip).setVisibility(android.view.View.GONE);
+        Log.i("LumaCatalog", "Initialized original font manager and strip for safe playground text");
+      }
+    }
     catch (ReflectiveOperationException error) { Log.e("LumaCatalog", "Cannot apply playground font policy", error); }
   }
   /** Network is unnecessary for the explicitly bundled, hash-named previews. */
