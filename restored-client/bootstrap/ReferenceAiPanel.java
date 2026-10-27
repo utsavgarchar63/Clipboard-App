@@ -274,6 +274,8 @@ public final class ReferenceAiPanel {
       if (sameEditor) ime.getClass().getField("OooOoO0").setBoolean(ime, previousFontMode);
       if (composerContainer != null) composerContainer.setMinimumHeight(composer.getLayoutParams().height);
       ime.getClass().getMethod("OooO0oo").invoke(ime);
+      if (composer != null && openedEditor == ime.getCurrentInputEditorInfo() && !sensitiveEditor())
+        composer.setVisibility(View.VISIBLE);
     } catch (Exception error) { Log.e("LumaAi", "Could not restore the external editor", error); }
     typing = false;
     typingMinimumHeight = 0;
