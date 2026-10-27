@@ -1409,8 +1409,9 @@ public final class ClientInstrumentation extends Instrumentation {
           });
       int[] count = {0};
       int[] previews = {0};
+      int[] sharpPreviews = {0};
       long until = SystemClock.uptimeMillis() + 18000;
-      while ((count[0] <= 0 || (tab[0].equals("themes") && previews[0] < 6))
+      while ((count[0] <= 0 || (tab[0].equals("themes") && (previews[0] < 6 || sharpPreviews[0] < 6)))
           && SystemClock.uptimeMillis() < until) {
         runOnMainSync(
             () -> {
@@ -1425,6 +1426,7 @@ public final class ClientInstrumentation extends Instrumentation {
                 if (adapter != null)
                   count[0] = (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
                 previews[0] = loadedPreviews(recycler);
+                sharpPreviews[0] = gridResolutionPreviews(recycler);
               } catch (ReflectiveOperationException error) {
                 android.util.Log.e("ClientQA", "Catalog inspection failed", error);
               }
@@ -1437,7 +1439,8 @@ public final class ClientInstrumentation extends Instrumentation {
       check.put("catalog", tab[0]);
       check.put("items", count[0]);
       check.put("loaded_preview_images", previews[0]);
-      check.put("passed", count[0] > 0 && (!tab[0].equals("themes") || previews[0] >= 6));
+      check.put("grid_resolution_previews", sharpPreviews[0]);
+      check.put("passed", count[0] > 0 && (!tab[0].equals("themes") || (previews[0] >= 6 && sharpPreviews[0] >= 6)));
       checks.put(check);
       write("catalog-acceptance.json", checks.toString(2));
     }
@@ -1465,6 +1468,20 @@ public final class ClientInstrumentation extends Instrumentation {
       ViewGroup group = (ViewGroup) view;
       for (int i = 0; i < group.getChildCount(); i++) count += loadedPreviews(group.getChildAt(i));
     }
+    return count;
+  }
+
+  private int gridResolutionPreviews(View view) {
+    int count = 0;
+    if (view instanceof ImageView && view.isShown() && view.getClass().getName().endsWith("ShapeableImageView")) {
+      Drawable current = ((ImageView) view).getDrawable();
+      if (current instanceof android.graphics.drawable.BitmapDrawable) {
+        Bitmap bitmap = ((android.graphics.drawable.BitmapDrawable) current).getBitmap();
+        if (bitmap.getWidth() >= 256 && bitmap.getHeight() >= 128) count++;
+      }
+    }
+    if (view instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++)
+      count += gridResolutionPreviews(((ViewGroup) view).getChildAt(i));
     return count;
   }
 

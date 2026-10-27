@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-27",
+  "manifest_sha256": "a1fa7836524ad88537859c996940c5fd561de1b8cc3cad1ee5ee24837cd980ff",
+  "application_id": "com.lumakeys.android.restored",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.VIBRATE",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.CAMERA",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+    "android.permission.WAKE_LOCK",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.WRITE_SETTINGS",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.READ_CLIPBOARD",
+    "android.permission.WRITE_CLIPBOARD",
+    "android.permission.GET_CLIPS",
+    "android.permission.READ_CLIPS",
+    "android.permission.WRITE_CLIPS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.FOREGROUND_SERVICE_PHONE_CALL",
+    "android.permission.READ_PHONE_STATE",
+    "android.permission.CALL_PHONE",
+    "android.permission.MANAGE_OWN_CALLS",
+    "android.permission.ANSWER_PHONE_CALLS",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "com.lumakeys.android.restored.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "com.google.android.gms.permission.AD_ID",
+    "android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS",
+    "com.lumakeys.android.restored.permission.C2D_MESSAGE",
+    "com.google.android.c2dm.permission.RECEIVE",
+    "com.android.vending.BILLING",
+    "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+    "com.android.vending.CHECK_LICENSE",
+    "android.permission.ACCESS_ADSERVICES_AD_ID",
+    "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+    "android.permission.ACCESS_ADSERVICES_TOPICS",
+    "com.google.android.providers.gsf.permission.READ_GSERVICES"
+  ],
+  "component_counts": {
+    "activity": 87,
+    "service": 22,
+    "receiver": 23,
+    "provider": 10
+  },
+  "billing_version_metadata": {
+    "com.google.android.play.billingclient.version": "9.1.0"
+  },
+  "foreground_services": [
+    {
+      "name": "com.grow.fotoaikeyboard.service.AppMonitorService",
+      "types": "specialUse"
+    },
+    {
+      "name": "com.example.basemodule.utils.LifetimeOfferService",
+      "types": "dataSync"
+    }
+  ],
+  "scope": "Static inventory, not runtime/SDK/privacy or Play acceptance",
+  "release_ready": false
+}

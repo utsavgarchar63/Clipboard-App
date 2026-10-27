@@ -5,6 +5,17 @@ clear content rights, configure services or establish full functional acceptance
 The user's stated authorization to copy the client is recorded; the scope of
 third-party content licences has not been verified. No Play approval is promised.
 
+[`MANIFEST_REVIEW.json`](MANIFEST_REVIEW.json) records the actual candidate's
+permissions and component counts: 87 activities, 22 services, 23 receivers and
+10 providers. It retains caller/overlay/settings permissions and foreground
+service types from the reference, alongside advertising SDK declarations. These
+need feature-by-feature runtime review and accurate Play declarations, including
+the [foreground service declaration requirements](https://support.google.com/googleplay/android-developer/answer/13392821?hl=en).
+Disabling inherited analytics initialization does not certify every SDK's privacy
+behavior. The manifest reports Billing Library 9.1.0, within Google's
+[current supported timeline](https://developer.android.com/google/play/billing/deprecation-faq);
+working products, purchase verification and restore still need integration.
+
 ## Where the data comes from
 
 [`DATA_INVENTORY.json`](DATA_INVENTORY.json) records the actual 15 supplied static

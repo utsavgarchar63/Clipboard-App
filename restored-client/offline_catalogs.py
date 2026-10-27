@@ -102,6 +102,16 @@ def apply(project: Path) -> dict:
 
     file, original = find('Lcom/grow/fotoaikeyboard/o00oooo0/o00O;', 'o00O.smali')
     def allow_local_preview(body):
+        entry = '    .locals 2\n'
+        if body.count(entry) != 1:
+            raise ValueError('Expected source image-loader register layout')
+        body = body.replace(entry, entry + '''
+    invoke-static/range {p0 .. p2}, Lcom/lumakeys/bootstrap/CatalogArtwork;->show(Landroid/widget/ImageView;Ljava/lang/String;I)Z
+    move-result v0
+    if-eqz v0, :luma_original_artwork
+    return-void
+    :luma_original_artwork
+''')
         pattern = (r'    invoke-static \{[vp]\d+\}, '
                    r'Lcom/grow/fotoaikeyboard/o00oooo0/o00O0O0;'
                    r'->OooOO0O\(Landroid/content/Context;\)Z')

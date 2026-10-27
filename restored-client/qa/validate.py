@@ -23,6 +23,7 @@ catalog_report=folder/'catalog-acceptance.json'
 catalogs=json.loads(catalog_report.read_text(encoding='utf-8')) if catalog_report.exists() else []
 if len(catalogs)!=2:failed.append('incomplete offline catalog checks')
 failed.extend(item['catalog']+' catalog empty' for item in catalogs if not item.get('passed'))
+if not any(x.get('catalog')=='themes' and x.get('grid_resolution_previews',0)>=6 for x in catalogs):failed.append('theme grid still uses low-resolution thumbnails')
 theme_report=folder/'theme-acceptance.json'
 theme_checks=json.loads(theme_report.read_text(encoding='utf-8')) if theme_report.exists() else []
 if len(theme_checks)!=4 or any(not item.get('passed') for item in theme_checks):failed.append('theme detail/download/apply/typing flow incomplete')
