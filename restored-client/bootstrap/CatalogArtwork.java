@@ -61,7 +61,10 @@ public final class CatalogArtwork {
       Bitmap decoded = bitmap;
       main.post(() -> {
         ImageView image = target.get();
-        if (image == null || requests.get(image) != token || !image.isAttachedToWindow() || decoded == null) return;
+        // A catalog may bind before its Fragment's first window attachment.
+        // Recycled cells are rejected by token; detached live cells can still
+        // receive their bitmap and display it when the source view reattaches.
+        if (image == null || requests.get(image) != token || decoded == null) return;
         image.setImageBitmap(decoded);
         if (ValueAnimator.areAnimatorsEnabled()) {
           image.setAlpha(0.8f); image.animate().alpha(1f).setDuration(120).start();

@@ -10,8 +10,6 @@ import android.view.inputmethod.InputConnection;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.PopupMenu;
-import android.widget.LinearLayout;
-import android.view.ViewGroup;
 import android.animation.ValueAnimator;
 import android.text.InputType;
 import android.view.inputmethod.EditorInfo;
@@ -29,9 +27,6 @@ public final class ReferenceAiPanel {
   private Object previousInternalEditor;
   private boolean previousInternalMode;
   private boolean previousFontMode;
-  private ParentSlot keyboardLayout;
-  private ParentSlot composerLayout;
-  private LinearLayout typingHost;
   private EditorInfo openedEditor;
 
   private ReferenceAiPanel(View root, InputMethodService ime) {
@@ -242,20 +237,12 @@ public final class ReferenceAiPanel {
       ime.getClass().getField("OooOoO").setBoolean(ime, true);
       ime.getClass().getField("OooOoO0").setBoolean(ime, false);
       View keyboard = view("clLayKeyboard");
-      keyboardLayout = new ParentSlot(keyboard);
-      composerLayout = new ParentSlot(composer);
       int keyboardHeight = keyboard.getHeight();
       if (keyboardHeight <= 0) keyboardHeight = Math.round(220 * root.getResources().getDisplayMetrics().density);
       int composerHeight = composer.getLayoutParams().height;
-      typingHost = new LinearLayout(root.getContext());
-      typingHost.setOrientation(LinearLayout.VERTICAL);
-      composerLayout.parent.removeView(composer);
-      keyboardLayout.parent.removeView(keyboard);
-      typingHost.addView(composer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, composerHeight));
-      typingHost.addView(keyboard, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, keyboardHeight));
-      ((ViewGroup) composerContainer).addView(typingHost, new ViewGroup.LayoutParams(
-          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-      typingHost.bringToFront();
+      // The source XML already anchors Composer above clLayKeyboard. Keep
+      // MainKeyboardView attached: its source onAttachedToWindow adds a popup
+      // child and cannot safely be detached/reparented during active input.
       keyboard.setVisibility(View.VISIBLE);
       composerContainer.setMinimumHeight(composerHeight + keyboardHeight);
       ime.getClass().getMethod("OooO0oo").invoke(ime);
@@ -275,40 +262,12 @@ public final class ReferenceAiPanel {
       sourceInputHelper.getClass().getField("OooOOo").set(sourceInputHelper, sameEditor ? previousInternalEditor : null);
       ime.getClass().getField("OooOoO").setBoolean(ime, sameEditor && previousInternalMode);
       if (sameEditor) ime.getClass().getField("OooOoO0").setBoolean(ime, previousFontMode);
-      if (typingHost != null) {
-        typingHost.removeAllViews();
-        if (typingHost.getParent() instanceof ViewGroup) ((ViewGroup) typingHost.getParent()).removeView(typingHost);
-      }
-      if (composerLayout != null && keyboardLayout != null && composerLayout.index < keyboardLayout.index) {
-        composerLayout.restore(); keyboardLayout.restore();
-      } else {
-        if (keyboardLayout != null) keyboardLayout.restore();
-        if (composerLayout != null) composerLayout.restore();
-      }
       if (composerContainer != null) composerContainer.setMinimumHeight(composer.getLayoutParams().height);
       ime.getClass().getMethod("OooO0oo").invoke(ime);
     } catch (Exception error) { Log.e("LumaAi", "Could not restore the external editor", error); }
     typing = false;
-    keyboardLayout = null;
-    composerLayout = null;
-    typingHost = null;
     previousInternalConnection = null;
     previousInternalEditor = null;
-  }
-
-  private static final class ParentSlot {
-    final View view;
-    final ViewGroup.LayoutParams params;
-    final ViewGroup parent;
-    final int index;
-    ParentSlot(View view) {
-      this.view = view; this.params = view.getLayoutParams();
-      this.parent = (ViewGroup) view.getParent(); this.index = parent.indexOfChild(view);
-    }
-    void restore() {
-      if (view.getParent() instanceof ViewGroup) ((ViewGroup) view.getParent()).removeView(view);
-      parent.addView(view, Math.min(index, parent.getChildCount()), params);
-    }
   }
 
   private boolean sensitiveEditor() {

@@ -111,7 +111,7 @@ changes.extend(item['path'] for item in clipboard_receipt['changes'] if item['pa
 search_receipt=apply_offline_search(out)
 changes.extend(item['path'] for item in search_receipt['changes'] if item['path'] not in changes)
 font_receipt=apply_local_font_support(out)
-changes.append(font_receipt['path'])
+changes.extend(item['path'] for item in font_receipt['changes'] if item['path'] not in changes)
 emoji_receipt=apply_emoji_fallback(out)
 changes.append(emoji_receipt['path'])
 transport_receipt=apply_offline_transport(out)

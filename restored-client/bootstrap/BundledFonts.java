@@ -1,0 +1,44 @@
+package com.lumakeys.bootstrap;
+
+import android.content.Context;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+
+/** Keep source built-in fonts available without waiting for a remote catalog/lifecycle. */
+public final class BundledFonts {
+  private BundledFonts() { }
+
+  private static ArrayList<Object> merge(Object manager, Object incoming) throws Exception {
+    Context context = (Context) manager.getClass().getField("OooOOo0").get(manager);
+    ClassLoader loader = context.getClassLoader();
+    Class<?> options = Class.forName("com.grow.fotoaikeyboard.keyboardBase.keyboard.instaFont.InstaFontHelper$InstaFontDataController", true, loader);
+    Object config = options.getConstructor(boolean.class, boolean.class, int.class).newInstance(true, false, 0);
+    Class<?> builtins = Class.forName("com.grow.fotoaikeyboard.o0oo0o00.o000000O", true, loader);
+    Collection<?> source = (Collection<?>) builtins.getMethod("BsUTWEAMAI", Context.class, options).invoke(null, context, config);
+    LinkedHashMap<String, Object> records = new LinkedHashMap<>();
+    for (Object item : source) records.put((String) item.getClass().getMethod("get_id").invoke(item), item);
+    if (incoming instanceof Collection) for (Object item : (Collection<?>) incoming)
+      records.put((String) item.getClass().getMethod("get_id").invoke(item), item);
+    return new ArrayList<>(records.values());
+  }
+
+  public static void prime(Object manager, Object callback) {
+    try {
+      Object current = manager.getClass().getField("OooOo00").get(manager);
+      ArrayList<Object> records = merge(manager, current);
+      manager.getClass().getField("OooOo00").set(manager, records);
+      callback.getClass().getMethod("invoke", Object.class).invoke(callback, records);
+    } catch (Exception error) { Log.e("LumaCatalog", "Cannot bind source built-in fonts", error); }
+  }
+
+  public static Object observe(Object observer, Object incoming) {
+    try {
+      if (observer.getClass().getField("OooOOo0").getInt(observer) != 1) return incoming;
+      Object manager = observer.getClass().getField("OooOOo").get(observer);
+      if (manager == null || !manager.getClass().getName().equals("com.grow.fotoaikeyboard.o0oo0o00.o00000O0")) return incoming;
+      return merge(manager, incoming);
+    } catch (Exception error) { Log.e("LumaCatalog", "Cannot retain source built-in fonts", error); return incoming; }
+  }
+}

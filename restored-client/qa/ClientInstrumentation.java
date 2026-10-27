@@ -337,8 +337,8 @@ public final class ClientInstrumentation extends Instrumentation {
       if (letters != null && letters.isShown()) { tapView(letters); SystemClock.sleep(400); }
       tapView(keyboardView("ivMenuSticker")); SystemClock.sleep(600);
       tapView(keyboardView("imageViewGIF")); SystemClock.sleep(800);
-      View search = keyboardView("clSearch");
-      if (search == null || !search.isShown()) search = keyboardView("consGifSearch");
+      View search = shownKeyboardView("clSearch");
+      if (search == null) search = shownKeyboardView("consGifSearch");
       if (search == null || !search.isShown()) throw new AssertionError("GIF search action is missing for a capable recipient");
       tapView(search); SystemClock.sleep(700);
       View input = keyboardView("edtSearchGif");
@@ -1038,6 +1038,14 @@ public final class ClientInstrumentation extends Instrumentation {
   private View keyboardView(String name) throws Exception {
     return keyboardRoot().findViewById(getTargetContext().getResources().getIdentifier(
         name, "id", getTargetContext().getPackageName()));
+  }
+
+  private View shownKeyboardView(String name) throws Exception {
+    View root = keyboardRoot();
+    java.util.ArrayList<View> matches = new java.util.ArrayList<>();
+    int id = getTargetContext().getResources().getIdentifier(name, "id", getTargetContext().getPackageName());
+    runOnMainSync(() -> visibleViews(root, id, matches));
+    return matches.isEmpty() ? null : matches.get(0);
   }
 
   private void localKeyboardPanels() throws Exception {
