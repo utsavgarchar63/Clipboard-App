@@ -175,6 +175,7 @@ public final class ClientInstrumentation extends Instrumentation {
       localKeyboardPanels();
       searchAcceptance();
       expressiveKeyboardAcceptance();
+      fontKeyboardAcceptance();
       result.putString(
           "stream",
           "Client screen inspection saved to " + output + "\n" + checks.toString(2) + "\n");
@@ -346,6 +347,80 @@ public final class ClientInstrumentation extends Instrumentation {
         checks.put(check); write("expressive-keyboard-acceptance.json", checks.toString(2));
         if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
       }
+    }
+  }
+
+  private View fontChoice(String text) throws Exception {
+    View[] choice = new View[1];
+    long until = SystemClock.uptimeMillis() + 8000;
+    do {
+      View root = keyboardRoot();
+      runOnMainSync(() -> choice[0] = visibleText(root, text));
+      if (choice[0] != null) return choice[0];
+      SystemClock.sleep(150);
+    } while (SystemClock.uptimeMillis() < until);
+    throw new AssertionError("Original font choice is not visible: " + text);
+  }
+
+  private void openFontPanel() throws Exception {
+    tapView(keyboardView("ivMenu"));
+    SystemClock.sleep(500);
+    View[] option = new View[1];
+    View root = keyboardRoot();
+    runOnMainSync(() -> {
+      for (String text : new String[] {"Insta Fonts", "Insta Font", "Fonts"}) {
+        option[0] = visibleText(root, text);
+        if (option[0] != null) return;
+      }
+    });
+    if (option[0] == null) throw new AssertionError("Source keyboard menu has no visible font action");
+    tapView(option[0]);
+    SystemClock.sleep(500);
+    View onboarding = keyboardView("ivOnboardingInstaFont");
+    if (onboarding != null && onboarding.isShown()) { tapView(onboarding); SystemClock.sleep(300); }
+  }
+
+  private void fontKeyboardAcceptance() throws Exception {
+    JSONObject check = new JSONObject();
+    Activity activity = null;
+    try {
+      String name = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
+      Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+      activity = await(name);
+      EditText editor = (EditText) activityView(activity, "etTest");
+      setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
+      View letters = keyboardView("ivKeyboard");
+      if (letters != null && letters.isShown()) { tapView(letters); SystemClock.sleep(400); }
+      openFontPanel();
+      tapView(fontChoice("ⓒⓘⓡⓒⓛⓔⓢ"));
+      View close = keyboardView("ivInstaFontBack");
+      if (close != null && close.isShown()) tapView(close);
+      tapKey('a'); tapKey('b');
+      expect(editor, "ⓐⓑ");
+      SystemClock.sleep(300); expect(editor, "ⓐⓑ");
+      check.put("source_circles_mapping_inserted", true);
+      capture("keyboard-font-circles");
+      setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
+      tapKey('a'); expect(editor, "ⓐ");
+      check.put("selection_survives_input_restart", true);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD, "");
+      tapKey('a'); expect(editor, "a");
+      check.put("password_remains_plain", true);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
+      openFontPanel(); tapView(fontChoice("Default"));
+      close = keyboardView("ivInstaFontBack");
+      if (close != null && close.isShown()) tapView(close);
+      tapKey('a'); expect(editor, "a");
+      check.put("default_restores_plain_typing", true);
+      check.put("passed", true);
+    } catch (Throwable error) {
+      check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
+      capture("keyboard-font-failure");
+    } finally {
+      write("font-acceptance.json", check.toString(2));
+      if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
     }
   }
 

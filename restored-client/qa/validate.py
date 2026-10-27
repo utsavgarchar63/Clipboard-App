@@ -56,9 +56,15 @@ expressive=json.loads(expressive_report.read_text(encoding='utf-8')) if expressi
 if len(expressive)!=2 or any(not item.get('passed') or not item.get('settled_insert_verified')
         or not item.get('actual_source_text') for item in expressive):
     failed.append('actual Kaomoji or Text Art insertion failed')
+font_report=folder/'font-acceptance.json'
+fonts=json.loads(font_report.read_text(encoding='utf-8')) if font_report.exists() else {}
+if not fonts.get('passed') or not all(fonts.get(name) for name in [
+        'source_circles_mapping_inserted','selection_survives_input_restart',
+        'password_remains_plain','default_restores_plain_typing']):
+    failed.append('font selection, mapping, persistence, password or Default restoration failed')
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'search':search,'expressive_keyboard':expressive,'failed':failed,'scope':'Core keyboard, catalogs, DIY, theme/Store routes, Sticker installation, Clipboard/Emoji, online/offline search and actual Kaomoji/Text Art insertion. Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'search':search,'expressive_keyboard':expressive,'fonts':fonts,'failed':failed,'scope':'Core keyboard, catalogs, DIY, theme/Store routes, Sticker installation, Clipboard/Emoji, online/offline search, actual Kaomoji/Text Art insertion and source font selection/typing. Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)

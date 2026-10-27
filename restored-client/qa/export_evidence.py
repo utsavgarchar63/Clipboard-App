@@ -49,7 +49,7 @@ for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.jso
              'theme-acceptance.json', 'diy-tabs.json', 'diy-save-acceptance.json',
              'device-context.json', 'navigation-acceptance.json', 'keyboard-ai-acceptance.json',
              'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json',
-             'search-acceptance.json', 'expressive-keyboard-acceptance.json']:
+             'search-acceptance.json', 'expressive-keyboard-acceptance.json', 'font-acceptance.json']:
     shutil.copyfile(source / 'restored-client-qa' / name, output / name)
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
              'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',
