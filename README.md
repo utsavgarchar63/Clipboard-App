@@ -1,5 +1,10 @@
 # Luma Keyboard
 
+**Install the recovered-client APK named in [the current delivery](artifacts/DELIVERY.md).**
+Its package is `com.lumakeys.android.restored`. The small root `app-debug.apk` and
+`LumaKeys-0.1.0-debug.apk` are the earlier MVP, with a different UI and feature set.
+The MVP workflow is manual and its artifacts are explicitly marked `LEGACY-MVP`.
+
 Android app work for the `Clipboard-App` repository. The current target is the
 authorized reference client's UI and features, plus a complete bundled keyboard
 template. The earlier independently written Gradle app below is a development

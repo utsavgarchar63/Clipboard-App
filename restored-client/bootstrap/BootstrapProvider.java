@@ -46,6 +46,16 @@ public final class BootstrapProvider extends ContentProvider {
   public static boolean useBundledOperation(Object model, Object operation) {
     if (model == null || operation == null) return false;
     String name = model.getClass().getName();
+    if (name.equals("com.grow.fotoaikeyboard.o0ooo00o.o00O0O00")) {
+      String action = operation.getClass().getName();
+      if (action.equals("com.grow.fotoaikeyboard.o0ooo00o.o00O0")) return true;
+      if (action.equals("com.grow.fotoaikeyboard.o.R7N8DF4OVS")) {
+        try { return operation.getClass().getField("OooOOo0").getInt(operation) == 5; }
+        catch (ReflectiveOperationException error) { return false; }
+      }
+    }
+    if (name.equals("com.grow.fotoaikeyboard.o.BsUTWEAMAI")
+        && operation.getClass().getName().equals("com.grow.fotoaikeyboard.o.Wja3o2vx62")) return true;
     if (name.equals("com.grow.fotoaikeyboard.o0ooooOo.oO000o00")
         && operation.getClass().getName().equals("com.grow.fotoaikeyboard.o0ooooOo.oO0OOo0o")) {
       try { return operation.getClass().getField("OooOOo0").getInt(operation) == 2; }

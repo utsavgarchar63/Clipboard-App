@@ -45,9 +45,20 @@ panels=json.loads(panels_report.read_text(encoding='utf-8')) if panels_report.ex
 if len(panels)!=2 or any(not item.get('passed') for item in panels):failed.append('Clipboard or Emoji touch/insertion flow failed')
 emoji=next((item for item in panels if item.get('unicode_nonempty_verified')), {})
 if not emoji.get('settled_inserted_text_verified') or not emoji.get('unicode_codepoints'):failed.append('nonempty settled Emoji text insertion is unverified')
+search_report=folder/'search-acceptance.json'
+search=json.loads(search_report.read_text(encoding='utf-8')) if search_report.exists() else []
+if len(search)!=2 or any(not item.get('passed') or len(item.get('queries',[]))!=5
+        or not item.get('latest_query_wins') or not item.get('clear_restores_catalog')
+        or item.get('tag_touch_filtered_results')!=18 for item in search):
+    failed.append('online/offline search, empty/recovery, latest query or tag-touch filtering failed')
+expressive_report=folder/'expressive-keyboard-acceptance.json'
+expressive=json.loads(expressive_report.read_text(encoding='utf-8')) if expressive_report.exists() else []
+if len(expressive)!=2 or any(not item.get('passed') or not item.get('settled_insert_verified')
+        or not item.get('actual_source_text') for item in expressive):
+    failed.append('actual Kaomoji or Text Art insertion failed')
 crashes=(ROOT/'artifacts/restored-client-crashes.txt').read_text(encoding='utf-8')
 if 'com.lumakeys.android.restored' in crashes:failed.append('client crash')
-result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'failed':failed,'scope':'Core keyboard, catalog and DIY checks; actual online/offline thumbnail and Store routes; Sticker preview/Add; Clipboard paste and Emoji insertion; Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}
+result={'screen_open_checks':len(screens),'keyboard_checks':len(key_checks),'catalog_checks':catalogs,'diy_tabs':diy.get('diy_tabs',[]),'theme_flow_checks':theme_checks,'diy_save_checks':diy_save,'navigation_checks':navigation,'keyboard_ai_ui':ai,'sticker_pack':stickers,'keyboard_panels':panels,'search':search,'expressive_keyboard':expressive,'failed':failed,'scope':'Core keyboard, catalogs, DIY, theme/Store routes, Sticker installation, Clipboard/Emoji, online/offline search and actual Kaomoji/Text Art insertion. Composer UI and bounded unavailable state only. AI generation and full parity are not certified.'}
 (ROOT/'artifacts/restored-screen-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result,indent=2))
 if failed:raise SystemExit(1)

@@ -23,6 +23,7 @@ from offline_store import apply as apply_offline_store
 from offline_theme_details import apply as apply_offline_theme_details
 from keyboard_features import apply as apply_keyboard_features
 from clipboard_features import apply as apply_clipboard_features
+from offline_search import apply as apply_offline_search
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -56,8 +57,8 @@ if '\n- so\n' not in settings_text:
     settings_text=settings_text.replace('doNotCompress:\n','doNotCompress:\n- so\n')
     settings.write_text(settings_text,encoding='utf-8')
 settings_text=settings.read_text(encoding='utf-8')
-settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 97',settings_text)
-settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.1',settings_text)
+settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 98',settings_text)
+settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.2',settings_text)
 if version_count!=1 or name_count!=1:raise ValueError('Expected source version metadata')
 settings.write_text(settings_text,encoding='utf-8')
 # Density/ABI splits supply assets omitted from the base APK. Public IDs remain stable.
@@ -101,6 +102,8 @@ keyboard_receipt=apply_keyboard_features(out)
 changes.append(keyboard_receipt['path'])
 clipboard_receipt=apply_clipboard_features(out)
 changes.extend(item['path'] for item in clipboard_receipt['changes'] if item['path'] not in changes)
+search_receipt=apply_offline_search(out)
+changes.extend(item['path'] for item in search_receipt['changes'] if item['path'] not in changes)
 transport_receipt=apply_offline_transport(out)
 changes.append(transport_receipt['path'])
 ET.register_namespace('android','http://schemas.android.com/apk/res/android')

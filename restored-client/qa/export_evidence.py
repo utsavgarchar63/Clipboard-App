@@ -12,6 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
+parser.add_argument('--version-code', type=int, default=98)
+parser.add_argument('--version-name', default='2.5.5-luma.2')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -38,19 +40,20 @@ if not emoji.get('unicode_codepoints') or not emoji.get('settled_inserted_text_v
 if (source / 'restored-client-crashes.txt').read_text(encoding='utf-8').strip():
     raise SystemExit('Inspect the nonempty crash record before exporting delivery')
 device = json.loads((source / 'restored-client-qa/device-context.json').read_text(encoding='utf-8'))
-if device.get('version_code') != 97 or device.get('version_name') != '2.5.5-luma.1':
-    raise SystemExit('Expected evidence for the new build 97')
+if device.get('version_code') != args.version_code or device.get('version_name') != args.version_name:
+    raise SystemExit('Device evidence does not match the requested delivery version')
 if output.exists():
     raise SystemExit('Choose a new evidence folder to preserve previous deliveries')
 output.mkdir(parents=True)
 for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.json',
              'theme-acceptance.json', 'diy-tabs.json', 'diy-save-acceptance.json',
              'device-context.json', 'navigation-acceptance.json', 'keyboard-ai-acceptance.json',
-             'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json']:
+             'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json',
+             'search-acceptance.json', 'expressive-keyboard-acceptance.json']:
     shutil.copyfile(source / 'restored-client-qa' / name, output / name)
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
              'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',
-             'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json']:
+             'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json', 'OFFLINE_SEARCH.json']:
     shutil.copyfile(source / name, output / name)
 shutil.copyfile(source / 'restored-screen-summary.json', output / 'summary.json')
 report = {

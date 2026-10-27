@@ -1,17 +1,5 @@
-name: Android build
+name: Legacy MVP checks (not the reference app)
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'app/**'
-      - 'gradle/**'
-      - 'gradlew*'
-      - '*.gradle'
-      - 'gradle.properties'
-      - 'scripts/run_device_tests.py'
-      - 'scripts/device_qa.py'
-      - '.github/workflows/android.yml'
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -54,7 +42,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: LumaKeys-debug-and-reports
+          name: LEGACY-MVP-not-the-reference-app
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/androidTest/debug/*.apk

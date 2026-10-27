@@ -42,7 +42,7 @@ The shared image loader accepts hash-named files inside the bundled
 Fast local Home results can bind the inflated
 view before it becomes visible, with the source's lifecycle guards retained.
 
-Device inspection is a separate, same-signature APK. It has an eight-minute deadline
+Device inspection is a separate, same-signature APK. It has a ten-minute deadline
 and preserves partial results, activity state and crash logs on failure. The
 production client has no exported test activity or instrumentation hooks.
 
@@ -98,6 +98,14 @@ an explicit unavailable state and sends no text. UI checks never certify generat
 preference write. The change happens only after that explicit action. Its regression
 disables history, taps Turn On, copies text, uses the copied-text chip, then reopens
 history and pastes the saved row. `CLIPBOARD_FEATURES.json` records the source patch.
+
+Build 98 (`2.5.5-luma.2`) routes the original Search page and category/tag result
+operations through the bundled theme metadata. Matching covers names, categories,
+tags, hashtags and colors, with normalized case/spacing and existing pagination.
+The original response models, adapters, clear button, tag routing and empty-state
+views remain in use. `OFFLINE_SEARCH.json` records the patches. Acceptance requires
+online/offline queries, empty-result recovery, latest-query behavior, tag touches,
+and actual Kaomoji/Text Art insertion; source preparation alone proves none of these.
 
 The supplied archive contains ARMv7 libraries. The matching signed 2.5.5 ARM64
 variant has byte-identical DEX code and provides eleven counterparts, recorded

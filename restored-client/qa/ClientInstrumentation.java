@@ -173,6 +173,8 @@ public final class ClientInstrumentation extends Instrumentation {
       keyboardAiPanel();
       stickerPackFlow();
       localKeyboardPanels();
+      searchAcceptance();
+      expressiveKeyboardAcceptance();
       result.putString(
           "stream",
           "Client screen inspection saved to " + output + "\n" + checks.toString(2) + "\n");
@@ -194,6 +196,157 @@ public final class ClientInstrumentation extends Instrumentation {
       SystemClock.sleep(100);
     }
     throw new AssertionError("Activity did not gain focus: " + className);
+  }
+
+  private View activityView(Activity activity, String name) {
+    return activity.findViewById(getTargetContext().getResources().getIdentifier(
+        name, "id", getTargetContext().getPackageName()));
+  }
+
+  private int searchCount(Activity activity) {
+    try {
+      Object adapter = activity.getClass().getField("OooOoO").get(activity);
+      return adapter == null ? -1 : (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+    } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+  }
+
+  private void awaitSearch(Activity activity, int expected) {
+    boolean[] ready = {false};
+    long until = SystemClock.uptimeMillis() + 10000;
+    do {
+      runOnMainSync(() -> {
+        View shimmer = activityView(activity, "shimmer_effect");
+        View error = activityView(activity, "errorContainer");
+        View content = activityView(activity, "inc_theme_container");
+        boolean empty = error != null && error.isShown();
+        ready[0] = (shimmer == null || !shimmer.isShown()) && (expected == 0
+            ? empty && (content == null || !content.isShown())
+            : !empty && content != null && content.isShown() && searchCount(activity) == expected);
+      });
+      if (ready[0]) return;
+      SystemClock.sleep(150);
+    } while (SystemClock.uptimeMillis() < until);
+    throw new AssertionError("Search expected " + expected + " visible results; adapter count=" + searchCount(activity));
+  }
+
+  private void searchAcceptance() throws Exception {
+    JSONArray checks = new JSONArray();
+    for (boolean offline : new boolean[] {false, true}) {
+      Activity activity = null;
+      JSONObject check = new JSONObject(); check.put("offline", offline);
+      JSONArray queries = new JSONArray(); check.put("queries", queries);
+      try {
+        shell("cmd connectivity airplane-mode " + (offline ? "enable" : "disable"));
+        shell("svc wifi " + (offline ? "disable" : "enable"));
+        shell("svc data " + (offline ? "disable" : "enable"));
+        String name = "com.grow.fotoaikeyboard.presentation.search.SearchActivity";
+        Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+        activity = await(name);
+        Activity search = activity;
+        awaitSearch(search, 229);
+        EditText field = (EditText) activityView(search, "etSearch");
+        for (String[] query : new String[][] {{"  rAmAdAn  ", "4"}, {"black classic", "18"},
+            {"#classic", "86"}, {"luma_no_such_theme_92831", "0"}, {"cat", "2"}}) {
+          runOnMainSync(() -> field.setText(query[0]));
+          awaitSearch(search, Integer.parseInt(query[1]));
+          JSONObject item = new JSONObject(); item.put("query", query[0]);
+          item.put("expected_results", Integer.parseInt(query[1])); item.put("passed", true); queries.put(item);
+        }
+        // A newer query must replace an in-flight/debounced older query.
+        runOnMainSync(() -> field.setText("luma_no_such_theme_92831"));
+        SystemClock.sleep(320);
+        runOnMainSync(() -> field.setText("ramadan"));
+        awaitSearch(search, 4);
+        SystemClock.sleep(500);
+        awaitSearch(search, 4);
+        check.put("latest_query_wins", true);
+        capture("search-results-" + (offline ? "offline" : "online"));
+        tapView(activityView(search, "ivClearText"));
+        awaitSearch(search, 229);
+        check.put("clear_restores_catalog", true);
+        View[] tag = new View[1];
+        runOnMainSync(() -> tag[0] = visibleText(search.getWindow().getDecorView(), "festival"));
+        if (tag[0] == null) throw new AssertionError("Recovered festival search-tag chip is missing");
+        tapView(tag[0]);
+        Activity tagged = await("com.grow.fotoaikeyboard.presentation.themes.view.ThemesHashtagActivity");
+        int[] count = {-1};
+        long until = SystemClock.uptimeMillis() + 10000;
+        do {
+          runOnMainSync(() -> {
+            try {
+              Object adapter = tagged.getClass().getField("OooOoO").get(tagged);
+              count[0] = adapter == null ? -1 : (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+            } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+          });
+          if (count[0] == 18) break;
+          SystemClock.sleep(150);
+        } while (SystemClock.uptimeMillis() < until);
+        if (count[0] != 18) throw new AssertionError("Festival chip expected 18 actual filtered themes, got " + count[0]);
+        check.put("tag_touch_filtered_results", count[0]);
+        capture("search-tag-" + (offline ? "offline" : "online"));
+        runOnMainSync(tagged::finish);
+        check.put("passed", true);
+      } catch (Throwable error) {
+        check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
+        capture("search-failure-" + (offline ? "offline" : "online"));
+      } finally {
+        checks.put(check); write("search-acceptance.json", checks.toString(2));
+        if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
+      }
+    }
+    shell("cmd connectivity airplane-mode disable"); shell("svc wifi enable"); shell("svc data enable");
+  }
+
+  private void expressiveKeyboardAcceptance() throws Exception {
+    JSONArray checks = new JSONArray();
+    for (String[] panel : new String[][] {{"kaomoji", "ivKamoji", "tvItemKamojiText"},
+        {"text-art", "ivArtMoji", "tvItemMainText"}}) {
+      JSONObject check = new JSONObject(); check.put("panel", panel[0]);
+      Activity activity = null;
+      try {
+        String name = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
+        Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+        activity = await(name);
+        EditText editor = (EditText) activityView(activity, "etTest");
+        setEditor(editor, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, "");
+        View letters = keyboardView("ivKeyboard");
+        if (letters != null && letters.isShown()) { tapView(letters); SystemClock.sleep(400); }
+        tapView(keyboardView("ivMenuSticker"));
+        SystemClock.sleep(500);
+        tapView(keyboardView(panel[1]));
+        java.util.ArrayList<View> cells = new java.util.ArrayList<>();
+        int cellId = getTargetContext().getResources().getIdentifier(panel[2], "id", getTargetContext().getPackageName());
+        long until = SystemClock.uptimeMillis() + 10000;
+        do {
+          View root = keyboardRoot();
+          runOnMainSync(() -> { cells.clear(); visibleViews(root, cellId, cells); });
+          if (!cells.isEmpty()) break;
+          SystemClock.sleep(150);
+        } while (SystemClock.uptimeMillis() < until);
+        if (cells.isEmpty()) throw new AssertionError("Original " + panel[0] + " panel has no visible content");
+        View cell = cells.get(0);
+        String expected = String.valueOf(cell.getClass().getField("OooOOo0").get(cell));
+        if (expected.isEmpty() || expected.equals("null")) throw new AssertionError("Empty source expressive-text cell");
+        tapView(cell);
+        expect(editor, expected);
+        SystemClock.sleep(300); expect(editor, expected);
+        check.put("actual_source_text", expected); check.put("settled_insert_verified", true);
+        capture("keyboard-" + panel[0]);
+        letters = keyboardView("ivKeyboard");
+        if (letters != null && letters.isShown()) tapView(letters);
+        check.put("passed", true);
+      } catch (Throwable error) {
+        check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
+        capture("keyboard-" + panel[0] + "-failure");
+      } finally {
+        checks.put(check); write("expressive-keyboard-acceptance.json", checks.toString(2));
+        if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
+      }
+    }
   }
 
   private void themeFlow() throws Exception {
