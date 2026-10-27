@@ -37,6 +37,14 @@ emoji = next((item for item in summary.get('keyboard_panels', [])
               if item.get('unicode_nonempty_verified')), {})
 if not emoji.get('unicode_codepoints') or not emoji.get('settled_inserted_text_verified'):
     raise SystemExit('Nonempty, settled Emoji insertion must be verified before delivery export')
+if not emoji.get('missing_artwork_fallback_rendered'):
+    raise SystemExit('Missing Emoji artwork fallback must render before delivery export')
+if not summary.get('keyboard_ai_ui', {}).get('source_key_typing_and_delete_verified'):
+    raise SystemExit('Actual Composer typing must pass before delivery export')
+if not summary.get('gif_typing', {}).get('actual_search_key_typing_and_delete'):
+    raise SystemExit('Actual GIF search typing must pass before delivery export')
+if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records') != 20 for item in summary['premium']):
+    raise SystemExit('Both Premium catalog checks must load source records')
 if (source / 'restored-client-crashes.txt').read_text(encoding='utf-8').strip():
     raise SystemExit('Inspect the nonempty crash record before exporting delivery')
 device = json.loads((source / 'restored-client-qa/device-context.json').read_text(encoding='utf-8'))
@@ -67,6 +75,10 @@ report = {
     'delivered_apk': delivery.name, 'delivered_apk_sha256': hashlib.sha256(delivery.read_bytes()).hexdigest(),
     'tested_and_delivered_application_payload_hashes_identical': True,
     'test_details': str(output / 'summary.json'),
+    'composer_key_typing_verified': True, 'gif_search_key_typing_verified': True,
+    'premium_catalog_online_offline_verified': True, 'emoji_missing_artwork_fallback_verified': True,
+    'live_gif_provider_results_verified': False,
+    'branding_checked_screens': [item['screen'] for item in summary.get('branding', []) if item.get('passed')],
     'ai_generation_verified': False, 'full_feature_parity_verified': False,
     'release_ready': False, 'zero_bug_guarantee': False,
     'remaining': ['Owned AI/translation/GIF/auth/billing services and accounts',

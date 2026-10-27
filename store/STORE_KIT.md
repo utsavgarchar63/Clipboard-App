@@ -20,3 +20,7 @@ The private signing key and credentials are never included in this archive.
 This kit is a draft. `RELEASE_STATUS.json` and `validation.json` list the missing
 owned integrations, support contact, privacy policy, Console access and remaining
 runtime acceptance. No app or listing has been uploaded to Play Console.
+
+The ZIP also includes `readiness/DATA_AND_PLAY_READINESS.md` and
+`readiness/DATA_INVENTORY.json`: actual catalog counts/sources, official provider
+signup links and outstanding publishing/content-licensing requirements.

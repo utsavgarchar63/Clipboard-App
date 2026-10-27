@@ -1,4 +1,4 @@
-# Google Play listing research — 23 October 2026
+# Google Play listing research — 27 October 2026
 
 Working new brand: **Luma Keyboard**. Proposed English title: **Luma Keyboard: Themes & Fonts** (29 characters). This is a reversible working name; it is not a claim of trademark clearance or Play package availability.
 
@@ -31,3 +31,12 @@ The draft screenshot order is the actual applied keyboard, theme browser, DIY ed
 After the app is functional and listed, use [Play's store listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285?hl=en) to compare one change at a time. Start with the icon, then the first screenshot, then the short description. Evaluate Play's reported visitor/install conversion and retention results; do not declare a winner from a small uncontrolled before/after comparison. Localize English, Hindi and Gujarati only after corresponding in-app UI/input behavior has been verified. Language selection in the original app alone does not establish keyboard language support.
 
 Suggested category: Personalization, subject to the final product and available Console tags. Required support contact, public privacy policy, data declarations and Console access are still missing. Listing preparation does not mean the app has been uploaded or approved.
+
+Rechecked Google's metadata and preview requirements on 27 October 2026. The
+30/80/4,000 character limits and 512×512 icon / 1024×500 feature graphic remain
+the applicable draft dimensions. [Metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842?hl=en)
+also requires an accurate description and actual app screenshots. A brand-name
+search is not trademark clearance. [Data and Play readiness](../reference/DATA_AND_PLAY_READINESS.md)
+records separate IP, impersonation and repetitive-content considerations and
+current account/technical release requirements. Do not advertise live GIF, AI
+generation or subscriptions while they remain unconfigured.
