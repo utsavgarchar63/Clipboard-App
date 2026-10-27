@@ -34,6 +34,12 @@ The relevant files are `themes_static.json`, `themes_color_category_static.json`
 not an AI model or the server implementation. `PREVIEW_CACHE.json`,
 `STICKER_CACHE.json` and `BOOTSTRAP.json` separately record cached files/defaults.
 
+[`ASSET_AVAILABILITY.json`](ASSET_AVAILABILITY.json) contains the source URLs for
+209 free theme ZIPs and ten Sticker ZIPs. On 27 October 2026, all 219 answered
+HTTP HEAD with status 200. Paid records were skipped. This establishes current
+endpoint availability only; it does not verify every ZIP's integrity, every Apply
+flow, future availability or redistribution rights.
+
 | Feature | Available now | Where production data/configuration must come from |
 |---|---|---|
 | Themes, DIY backgrounds, keys, effects, fonts, sounds | Authorized XAPK catalogs/resources; 229 theme records, 244 default DIY files and 796 cached images | Your own licensed catalog and owned storage/CDN. Continued availability or redistribution rights for the original public asset host are not guaranteed. |

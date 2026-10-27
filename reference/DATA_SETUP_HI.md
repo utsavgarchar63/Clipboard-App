@@ -19,6 +19,11 @@ Reference ke full server ka data XAPK mein nahi milta. Static preview, real AI
 generation aur live GIF search alag cheezein hain. API keys/passwords chat ya public
 Git mein paste na karein.
 
+[Free package URLs](ASSET_AVAILABILITY.json) mein 209 free theme aur 10 Sticker
+ZIP links milenge. 27 October ko sabhi 219 ka HEAD response HTTP 200 tha. Har ZIP
+ka Apply test ya copyright licence is check se verify nahi hota; paid records
+is availability check mein include nahi hain.
+
 ## Licensed replacement data ke sources
 
 Yeh integration ke liye options hain; inke naye packs current APK mein add nahi hue:

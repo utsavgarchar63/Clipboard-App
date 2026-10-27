@@ -67,6 +67,9 @@ for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLIN
              'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json']:
     shutil.copyfile(source / name, output / name)
 shutil.copyfile(source / 'restored-screen-summary.json', output / 'summary.json')
+bootstrap_rebuild = source / 'BOOTSTRAP_REBUILD.json'
+if bootstrap_rebuild.is_file():
+    shutil.copyfile(bootstrap_rebuild, output / bootstrap_rebuild.name)
 report = {
     'application_id': 'com.lumakeys.android.restored',
     'version_code': device['version_code'], 'version_name': device['version_name'],
@@ -75,6 +78,7 @@ report = {
     'delivered_apk': delivery.name, 'delivered_apk_sha256': hashlib.sha256(delivery.read_bytes()).hexdigest(),
     'tested_and_delivered_application_payload_hashes_identical': True,
     'test_details': str(output / 'summary.json'),
+    'owned_adapter_rebuild_receipt': 'BOOTSTRAP_REBUILD.json' if bootstrap_rebuild.is_file() else None,
     'composer_key_typing_verified': True, 'gif_search_key_typing_verified': True,
     'premium_catalog_online_offline_verified': True, 'emoji_missing_artwork_fallback_verified': True,
     'live_gif_provider_results_verified': False,

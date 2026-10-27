@@ -26,6 +26,13 @@ The bundle receipt records the converter version/hash separately from device QA.
 The CI artifact/APK names retain the earlier `offline` suffix for compatibility;
 the current client permits the scoped public HTTPS downloads described below.
 
+For changes confined to `bootstrap/*.java`, **Rebuild owned client adapters**
+can reuse a source-built candidate containing the current hooks. It replaces only
+`classes5.dex` and signing metadata and verifies every other ZIP payload hash.
+`BOOTSTRAP_REBUILD.json` records the base run and Java source hashes. Changes to
+smali, resources, manifest, assets or native libraries require the full rebuild.
+Both paths run the same separate device acceptance suite.
+
 The application ID is `com.lumakeys.android.restored`, so it can be installed beside the reference and the MVP. The recipe changes the package, authorities, launcher branding, and icon and merges the supplied density/native splits. HTTPS public assets are allowed on `s3.growsolutions.tech`; other inherited service hosts are blocked. It leaves the reference workspace untouched and refuses to overwrite a generated project.
 
 The default archive is generated as **Luma Classic** using `build_template.py`
