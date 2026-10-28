@@ -626,7 +626,9 @@ public final class ClientInstrumentation extends Instrumentation {
       tapView(fontChoice("ⓒⓘⓡⓒⓛⓔⓢ"));
       View close = keyboardView("ivInstaFontBack");
       if (close != null && close.isShown()) tapView(close);
+      check.put("before_first_keys", fontState());
       tapKey('a'); tapKey('b');
+      check.put("after_first_keys", fontState());
       expect(editor, "ⓐⓑ");
       SystemClock.sleep(300); expect(editor, "ⓐⓑ");
       check.put("source_circles_mapping_inserted", true);
@@ -651,6 +653,20 @@ public final class ClientInstrumentation extends Instrumentation {
       write("font-acceptance.json", check.toString(2));
       if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
     }
+  }
+
+  private JSONObject fontState() throws Exception {
+    JSONObject state = new JSONObject();
+    Class<?> type = Class.forName("com.grow.fotoaikeyboard.o0oo0Ooo.oO00O0o", true, getTargetContext().getClassLoader());
+    Object controller = type.getField("Ooooooo").get(null);
+    Object service = type.getField("BsUTWEAMAI").get(controller);
+    state.put("font_allowed", service.getClass().getField("OooOoO0").getBoolean(service));
+    state.put("internal_editor", service.getClass().getField("OooOoO").getBoolean(service));
+    Object mapping = type.getField("OooOoO0").get(controller);
+    state.put("mapped_a", mapping instanceof java.util.Map ? String.valueOf(((java.util.Map<?, ?>) mapping).get(97)) : "plain");
+    Object adapter = type.getField("OoooO00").get(controller);
+    state.put("selected_font_id", adapter == null ? "no adapter" : String.valueOf(adapter.getClass().getField("OooO0OO").get(adapter)));
+    return state;
   }
 
   private void themeFlow() throws Exception {
