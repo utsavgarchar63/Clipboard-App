@@ -44,6 +44,9 @@ if not licensed_receipt.is_file() or json.loads(licensed_receipt.read_text()).ge
 branding = json.loads((ROOT / 'artifacts/BRANDING.json').read_text())
 if sum(item.get('scope', '').startswith('Neutral owned vector loading artwork') for item in branding['changes']) != 4:
     raise SystemExit('Use a build-101 or later base with the four reference loading logos replaced')
+version = re.search(r'\((\d+)\)$', branding.get('version_display', ''))
+if version is None or int(version.group(1)) < 103:
+    raise SystemExit('Current adapters require the build-103 synchronous font hooks; run a full source rebuild')
 with zipfile.ZipFile(source) as base:
     if 'assets/luma_free_themes.json' not in base.namelist() or 'assets/luma_services.json' not in base.namelist():
         raise SystemExit('Missing current owned catalog/service assets; run a full source rebuild')

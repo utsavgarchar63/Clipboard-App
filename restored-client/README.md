@@ -90,7 +90,7 @@ draft in this repository; the workflow never publishes or deletes a release.
 `preview_cache_run_id` optionally reuses artwork from an earlier owned build only
 after checking every image's size and SHA-256. Generated catalog changes remain
 intact. **Rebuild owned client adapters** can use `artifact_transport=draft` and a
-build-101-or-later base; its payload comparison prevents changes to source DEX,
+build-103-or-later base; its payload comparison prevents changes to source DEX,
 resources, catalogs or native libraries.
 
 Older generated folders and deliveries retain the recipes used when they were
@@ -144,8 +144,11 @@ pipeline. This prevents a small intermediate thumbnail becoming the final theme
 grid image. The catalog check requires at least six grid bitmaps at usable resolution.
 
 `BundledFonts` immediately binds the original Default/Circles/Lovely records and
-merges incoming source records by ID. It does not manufacture downloaded-font or
-premium status. Composer keeps the original keyboard attached and uses the XML's
+merges incoming source records by ID. The original adapter is initialized before
+synchronous LiveData delivery; predefined selection and its 52-character mapping
+apply on the calling UI thread, before the next key event. Non-predefined fonts
+retain the original download and entitlement path. The strip close action hides
+the strip; Default and the full-picker reset have separate source handlers. Composer keeps the original keyboard attached and uses the XML's
 existing above-keyboard anchors; detaching it triggers a source popup-parent error.
 The test APK includes a separate MIME-capable recipient for GIF search typing,
 and exercises the reported input regressions before the full catalog suite.

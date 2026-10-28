@@ -71,7 +71,7 @@ font_report=folder/'font-acceptance.json'
 fonts=json.loads(font_report.read_text(encoding='utf-8')) if font_report.exists() else {}
 if not fonts.get('passed') or not all(fonts.get(name) for name in [
         'source_circles_mapping_inserted','selection_survives_input_restart',
-        'password_remains_plain','default_restores_plain_typing']):
+        'password_remains_plain','default_restores_plain_typing','font_back_preserves_selection']):
     failed.append('font selection, mapping, persistence, password or Default restoration failed')
 brand_path=folder/'branding-acceptance.json'
 branding=json.loads(brand_path.read_text(encoding='utf-8')) if brand_path.exists() else []
