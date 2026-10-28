@@ -375,8 +375,21 @@ public final class ClientInstrumentation extends Instrumentation {
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       getTargetContext().startActivity(intent);
       long until = SystemClock.uptimeMillis() + 15000;
-      while (SystemClock.uptimeMillis() < until && (recipient() == null || !ownImeVisible())) SystemClock.sleep(200);
-      if (recipient() == null || !ownImeVisible()) throw new AssertionError("Real GIF-compatible external editor did not open");
+      boolean ready = false;
+      int stable = 0;
+      boolean recipientSeen = false, keyboardSeen = false;
+      do {
+        boolean editorReady = recipient() != null;
+        boolean keyboardReady = ownImeVisible();
+        recipientSeen |= editorReady; keyboardSeen |= keyboardReady;
+        stable = editorReady && keyboardReady ? stable + 1 : 0;
+        if (stable >= 2) { ready = true; break; }
+        SystemClock.sleep(200);
+      } while (SystemClock.uptimeMillis() < until);
+      // Do not immediately take a different accessibility snapshot after the
+      // successful pair: window trees transiently disappear during IME resize.
+      if (!ready) throw new AssertionError("GIF test editor not ready: recipient=" + recipientSeen + ", keyboard=" + keyboardSeen);
+      check.put("recipient_and_keyboard_stably_visible", true);
       View letters = keyboardView("ivKeyboard");
       if (letters != null && letters.isShown()) { tapView(letters); SystemClock.sleep(400); }
       tapView(keyboardView("ivMenuSticker")); SystemClock.sleep(600);
@@ -384,8 +397,14 @@ public final class ClientInstrumentation extends Instrumentation {
       View search = shownKeyboardView("clSearch");
       if (search == null) search = shownKeyboardView("consGifSearch");
       if (search == null || !search.isShown()) throw new AssertionError("GIF search action is missing for a capable recipient");
-      tapView(search); SystemClock.sleep(700);
-      View input = keyboardView("edtSearchGif");
+      tapView(search);
+      View input = null;
+      until = SystemClock.uptimeMillis() + 8000;
+      do {
+        input = shownKeyboardView("edtSearchGif");
+        if (input instanceof EditText && input.isShown()) break;
+        SystemClock.sleep(150);
+      } while (SystemClock.uptimeMillis() < until);
       if (!(input instanceof EditText) || !input.isShown()) throw new AssertionError("Source GIF input did not open");
       tapView(input);
       tapKey('h'); tapKey('i');
