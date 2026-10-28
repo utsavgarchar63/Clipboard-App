@@ -24,7 +24,7 @@ working products, purchase verification and restore still need integration.
 [`DATA_INVENTORY.json`](DATA_INVENTORY.json) records the actual 15 supplied static
 catalogs, their hashes, list counts and asset-host names. Local input lives under
 `../reverse_engineering/apktool/base/assets/`; prepared data lives under
-`.restored-work/client-build99/assets/`. The generated folder contains inherited
+`.restored-work/client-build100/assets/`. The generated folder contains inherited
 configuration and must not be committed as a public source dump.
 
 The relevant files are `themes_static.json`, `themes_color_category_static.json`,
@@ -44,10 +44,10 @@ flow, future availability or redistribution rights.
 |---|---|---|
 | Themes, DIY backgrounds, keys, effects, fonts, sounds | Authorized XAPK catalogs/resources; 229 theme records, 244 default DIY files and 796 cached images | Your own licensed catalog and owned storage/CDN. Continued availability or redistribution rights for the original public asset host are not guaranteed. |
 | Stickers | Ten source free-pack records and 229 actual previews | Your owned/licensed sticker packs and catalog. A public ZIP URL is not proof of a redistribution licence. |
-| Premium themes | Source catalog includes 20 records marked premium; only six are assigned to its Premium category | Preserve flags while fixing catalog filtering. Purchase/restore needs your Play products and server-side verification; catalog access is not an entitlement. |
+| Premium themes | Source catalog includes 20 records marked premium; only six are assigned to its Premium category | For build 100, the owner explicitly requested these 20 licensed designs free. The generated catalog clears pricing flags and assigns all 20 to the existing Premium design collection. No purchase receipt, account subscription or remote entitlement is changed. The crown opens this collection. |
 | Emoji | Bundled Unicode data and original picker | Android's system emoji rendering, or an explicitly licensed font/image package. Vendor emoji artwork is separately protected. |
 | GIF | Source snapshot contains 20 KLIPY records; live provider is unconfigured | Create your app/platform key in the [KLIPY Partner Panel](https://docs.klipy.com/), request production access and follow its attribution/content-filter requirements. Never reuse the reference app's key. |
-| AI writing/translation | Client layouts and request models; no generation service | Create an owned project/key in [Google AI Studio](https://ai.google.dev/gemini-api/docs/api-key) or another licensed provider, and connect an owned HTTPS backend. Provider secrets belong on that backend, not in the APK or chat. No text is sent while unconfigured. |
+| AI writing/translation | Client layouts, explicit owned HTTPS Composer requests and a loopback backend starter; no configured provider/deployed service | Create an owned project/key in [Google AI Studio](https://ai.google.dev/gemini-api/docs/api-key) or another licensed provider, and connect an owned HTTPS backend. Provider secrets belong on that backend, not in the APK or chat. No text is sent while unconfigured. |
 | Account and deletion | Recovered client contracts only | Your owned authentication/backend project, persistence and account-deletion endpoints. The original Firebase project is not yours merely because its identifiers occur in a decoded APK. |
 | Notifications | Original client components; automatic inherited collection disabled | Your own Firebase/FCM project and sender configuration, with actual permission/consent behavior tested. |
 | Subscription/restore | Original billing client; no configured products | Your [Play Console products](https://developer.android.com/google/play/billing/integrate), test users and backend purchase verification. Missing products must produce a bounded unavailable state, never fake prices or purchases. |
@@ -86,11 +86,13 @@ application for production access; see [Google's account testing requirements](h
    store, and expose an authenticated HTTPS generation/translation endpoint.
    Supply the endpoint and authentication design for integration. Do not place a
    provider secret in an APK, a Git commit or this chat. Client Composer typing
-   and a provider's successful generation are separate checks.
-3. **Premium:** create the app entry in your Play Console, then its products/base
-   plans and licence testers. Configure server-side verification, acknowledgement,
-   restore, cancellation and expiry. Showing the catalog does not activate a
-   subscription. The reference app's product identifiers are not new products.
+   and a provider's successful generation are separate checks. See
+   [`services/ai/README.md`](../services/ai/README.md) for the implemented contract
+   and public-endpoint configuration. No key or endpoint was supplied.
+3. **Premium designs:** the 20 licensed themes are free in build 100, as requested.
+   No billing product is required to use those designs. If paid products are added
+   later, create owned Play products and server verification; the reference app's
+   product identifiers do not create products for this new listing.
 4. **Themes/stickers/fonts/sounds:** put owned or licensed files in storage you
    control, record each asset's licence and replace catalog URLs with your CDN.
    The current bundled snapshot is a finite recovered catalog, not access to the

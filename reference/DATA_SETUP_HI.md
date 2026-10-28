@@ -1,4 +1,4 @@
-# Data aur Play setup — 27 October 2026
+# Data aur Play setup — 28 October 2026
 
 Nayi app ka naam **Luma Keyboard** hai. Package
 `com.lumakeys.android.restored` hai. Purani **Luma Keys** MVP alag app hai.
@@ -8,10 +8,10 @@ select karna zaroori hai. Sirf APK install karne se active keyboard nahi badalta
 | Feature | Data kahan se milega / kya karna hai |
 |---|---|
 | Themes aur DIY | Diye hue XAPK ke `assets/*_static.json` catalogs aur bundled default packs abhi source hain. Production ke liye apne licensed images/fonts/sounds aur apna storage/CDN use karein. |
-| Premium tab | Snapshot mein 20 premium-marked themes hain. Yeh catalog hai; paid purchase/restore ke liye apne Play Console products aur backend verification chahiye. |
+| Premium tab | Aapke nirdesh par build 100 mein 20 licensed Premium designs free hain. Crown se wahi collection khulti hai; theme Download/Apply ke liye subscription nahi chahiye. Yeh purchase ya subscription spoof nahi karta. |
 | Stickers | Snapshot mein 10 packs aur 229 recovered previews hain. Naye packs apne banayein ya redistribution ki written licence lein. |
 | GIF | [KLIPY documentation](https://docs.klipy.com/) se Partner Panel kholein; apni Android app/platform key aur production access banayein. Reference app ki key reuse nahi hui hai. Key milne ke baad API integration aur actual search/share testing karni hogi. |
-| AI writing/translation | [Google AI Studio key guide](https://ai.google.dev/gemini-api/docs/api-key) ya apna doosra provider use karein. Secret backend par rahe; app ko authenticated HTTPS endpoint mile. Abhi live generation configured nahi hai. |
+| AI writing/translation | [Google AI Studio key guide](https://ai.google.dev/gemini-api/docs/api-key) ya apna doosra provider use karein. Secret backend par rahe; app ko authenticated HTTPS endpoint mile. Build 100 mein owned HTTPS Composer client aur `services/ai/` backend starter hai. Abhi key, deployed endpoint aur live generation configured nahi hain; [setup guide](../services/ai/README.md) dekhein. |
 | Emoji | Missing image par Android system Unicode glyph fallback hai. Apna downloadable style dene ke liye us font/artwork ki licence chahiye. |
 | Account/notifications | Apna authentication/Firebase/FCM project aur deletion flow chahiye. Decoded reference ke project IDs aapka naya backend nahi banate. |
 
@@ -22,7 +22,7 @@ Git mein paste na karein.
 [Free package URLs](ASSET_AVAILABILITY.json) mein 209 free theme aur 10 Sticker
 ZIP links milenge. 27 October ko sabhi 219 ka HEAD response HTTP 200 tha. Har ZIP
 ka Apply test ya copyright licence is check se verify nahi hota; paid records
-is availability check mein include nahi hain.
+is purane availability check mein include nahi hain. Aapki free-distribution authorization ke baad [20 licensed design ZIPs](LICENSED_THEME_AVAILABILITY.json) ka bhi 28 October ko HEAD check hua: sabhi HTTP 200. Yeh availability hai, har pack ka Apply ya licence audit nahi.
 
 ## Licensed replacement data ke sources
 
