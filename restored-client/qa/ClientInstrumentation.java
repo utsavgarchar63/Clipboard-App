@@ -624,8 +624,7 @@ public final class ClientInstrumentation extends Instrumentation {
       if (letters != null && letters.isShown()) { tapView(letters); SystemClock.sleep(400); }
       openFontPanel();
       tapView(fontChoice("ⓒⓘⓡⓒⓛⓔⓢ"));
-      // The reference Back action explicitly selects Default. Keep the source
-      // strip open while exercising the selected style.
+      // Exercise the selected style while the source strip is open.
       check.put("before_first_keys", fontState());
       tapKey('a'); tapKey('b');
       check.put("after_first_keys", fontState());
@@ -650,8 +649,15 @@ public final class ClientInstrumentation extends Instrumentation {
       close = keyboardView("ivInstaFontBack");
       if (close == null || !close.isShown()) throw new AssertionError("Reference font reset control is missing");
       tapView(close);
+      tapKey('a'); expect(editor, "ⓐ");
+      check.put("font_back_preserves_selection", true);
+      // ivInstaFontBack is the strip-close action (source click case 14).
+      // The full-picker back action (case 11) has different reset semantics.
+      setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
+      openFontPanel(); tapView(fontChoice("Default"));
+      close = keyboardView("ivInstaFontBack");
+      if (close != null && close.isShown()) tapView(close);
       tapKey('a'); expect(editor, "a");
-      check.put("font_back_resets_default", true);
       check.put("passed", true);
     } catch (Throwable error) {
       check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
