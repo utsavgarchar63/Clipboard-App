@@ -62,8 +62,8 @@ if '\n- so\n' not in settings_text:
     settings_text=settings_text.replace('doNotCompress:\n','doNotCompress:\n- so\n')
     settings.write_text(settings_text,encoding='utf-8')
 settings_text=settings.read_text(encoding='utf-8')
-settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 100',settings_text)
-settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.4',settings_text)
+settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 101',settings_text)
+settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.5',settings_text)
 if version_count!=1 or name_count!=1:raise ValueError('Expected source version metadata')
 settings.write_text(settings_text,encoding='utf-8')
 # Density/ABI splits supply assets omitted from the base APK. Public IDs remain stable.
@@ -96,7 +96,7 @@ for folder in [out/'res',*out.glob('smali*')]:
         if text!=updated:
             file.write_text(updated,encoding='utf-8')
             changes.append(file.relative_to(out).as_posix())
-brand_receipt=finish_branding(out, ROOT/'store/assets/icon-512.png', '2.5.5-luma.4 (100)')
+brand_receipt=finish_branding(out, ROOT/'store/assets/icon-512.png', '2.5.5-luma.5 (101)')
 changes.extend(item['path'] for item in brand_receipt['changes'] if item['path'] not in changes)
 licensed_receipt=apply_licensed_free_themes(out)
 changes.extend(item['path'] for item in licensed_receipt['changes'] if item['path'] not in changes)

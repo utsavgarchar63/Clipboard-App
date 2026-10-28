@@ -38,6 +38,12 @@ def payload(path):
                 for item in archive.infolist() if not item.is_dir() and retained(item.filename)}
 
 
+licensed_receipt = ROOT / 'artifacts/LICENSED_FREE_THEMES.json'
+if not licensed_receipt.is_file() or json.loads(licensed_receipt.read_text()).get('themes') != 20:
+    raise SystemExit('Current adapters require the build-100 licensed-free catalogs; run a full source rebuild')
+with zipfile.ZipFile(source) as base:
+    if 'assets/luma_free_themes.json' not in base.namelist() or 'assets/luma_services.json' not in base.namelist():
+        raise SystemExit('Missing current owned catalog/service assets; run a full source rebuild')
 before = payload(source)
 if target.exists():
     raise SystemExit('Use a clean build workspace; bootstrap unsigned candidate already exists')

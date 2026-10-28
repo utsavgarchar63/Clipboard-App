@@ -13,6 +13,7 @@ import urllib.parse
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('--project',type=Path,required=True)
+parser.add_argument('--verified-cache',type=Path)
 args=parser.parse_args();project=args.project.resolve()
 if not project.is_relative_to((ROOT/'.restored-work').resolve()):raise SystemExit('Only a generated client project may be modified.')
 assets=project/'assets';folder=assets/'offline_previews';folder.mkdir(exist_ok=True)
@@ -34,10 +35,16 @@ for file in files:
     except (ValueError,UnicodeError):continue
     collect(documents[file])
 addresses=list(dict.fromkeys(addresses))
+verified = {item['url']: item for item in json.loads(args.verified_cache.read_text())['assets'] if item['cached']} if args.verified_cache else {}
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
 def fetch(address):
     try:
+        known=verified.get(address)
+        if known and (folder/known['file']).is_file():
+            data=(folder/known['file']).read_bytes()
+            if len(data)==known['bytes'] and hashlib.sha256(data).hexdigest()==known['sha256']:
+                return address,data,None
         request=urllib.request.Request(urllib.parse.quote(address,safe=':/%'),headers={'User-Agent':'Luma-Authorized-Asset-Review'})
         with urllib.request.build_opener(NoRedirect).open(request,timeout=20) as response:
             if response.status!=200 or not response.headers.get('Content-Type','').startswith('image/'):return address,None,'not an image'

@@ -288,6 +288,7 @@ public final class ClientInstrumentation extends Instrumentation {
         SystemClock.sleep(1000);
         tapView(activityView(home, "ivPremium"));
         int[] count = {-1};
+        int[] sharp = {0};
         long until = SystemClock.uptimeMillis() + 10000;
         do {
           runOnMainSync(() -> {
@@ -295,13 +296,16 @@ public final class ClientInstrumentation extends Instrumentation {
               View grid = activityView(home, "rvThemes");
               Object adapter = grid.getClass().getMethod("getAdapter").invoke(grid);
               count[0] = adapter == null ? -1 : (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
+              sharp[0] = gridResolutionPreviews(grid);
             } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
           });
-          if (count[0] == 24) break;
+          if (count[0] == 24 && sharp[0] >= 6) break;
           SystemClock.sleep(150);
         } while (SystemClock.uptimeMillis() < until);
         if (count[0] != 24) throw new AssertionError("Premium should show 20 licensed and 4 existing free designs, got " + count[0]);
+        if (sharp[0] < 6) throw new AssertionError("Premium thumbnails did not finish loading: " + sharp[0]);
         check.put("collection_records", count[0]);
+        check.put("grid_resolution_previews", sharp[0]);
         JSONArray licensedIds = assetJson("luma_free_themes.json").getJSONArray("theme_ids");
         java.util.Set<String> licensed = new java.util.HashSet<>();
         for (int i = 0; i < licensedIds.length(); i++) licensed.add(licensedIds.getString(i));

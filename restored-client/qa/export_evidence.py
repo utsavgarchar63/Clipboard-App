@@ -12,8 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
-parser.add_argument('--version-code', type=int, default=100)
-parser.add_argument('--version-name', default='2.5.5-luma.4')
+parser.add_argument('--version-code', type=int, default=101)
+parser.add_argument('--version-name', default='2.5.5-luma.5')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -43,7 +43,7 @@ if not summary.get('keyboard_ai_ui', {}).get('source_key_typing_and_delete_verif
     raise SystemExit('Actual Composer typing must pass before delivery export')
 if not summary.get('gif_typing', {}).get('actual_search_key_typing_and_delete'):
     raise SystemExit('Actual GIF search typing must pass before delivery export')
-if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records') != 20 for item in summary['premium']):
+if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records') != 20 or item.get('grid_resolution_previews', 0) < 6 for item in summary['premium']):
     raise SystemExit('Both Premium catalog checks must load source records')
 if len(summary.get('licensed_theme_flow_checks', [])) != 5 or any(not item.get('passed') for item in summary['licensed_theme_flow_checks']):
     raise SystemExit('Licensed free theme download/apply/typing must pass')
@@ -72,6 +72,13 @@ shutil.copyfile(source / 'restored-screen-summary.json', output / 'summary.json'
 bootstrap_rebuild = source / 'BOOTSTRAP_REBUILD.json'
 if bootstrap_rebuild.is_file():
     shutil.copyfile(bootstrap_rebuild, output / bootstrap_rebuild.name)
+for name in ['DRAFT_TRANSFER_BUILD.json', 'DRAFT_TRANSFER_DEVICE.json']:
+    receipt = source / name
+    if receipt.is_file():
+        transfer = json.loads(receipt.read_text(encoding='utf-8'))
+        if transfer.get('draft') is not True or transfer.get('published') is not False:
+            raise SystemExit('Expected unpublished QA transfer evidence')
+        shutil.copyfile(receipt, output / name)
 report = {
     'application_id': 'com.lumakeys.android.restored',
     'version_code': device['version_code'], 'version_name': device['version_name'],

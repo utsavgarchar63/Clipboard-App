@@ -7,6 +7,11 @@ on:
         required: false
         type: boolean
         default: false
+      preview_cache_run_id:
+        description: Optional prior source build for verified preview cache reuse
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: write
   actions: read
@@ -33,13 +38,23 @@ jobs:
           echo 'dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423  .tools/apktool.jar' | sha256sum -c -
           sdkmanager 'build-tools;35.0.0' 'platforms;android-36'
       - name: Recover exact client source and resources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_CACHE_RUN_ID: ${{ inputs.preview_cache_run_id }}
+          ARTIFACT_TRANSPORT: ${{ inputs.draft_artifacts && 'draft' || 'actions' }}
         run: |
           java -Xmx1536m -jar .tools/apktool.jar d .tools/reference-source/com.foto.ai.keyboard.apk -o .tools/restoration-reference/apktool/base -p .tools/framework -j 2
           java -jar .tools/apktool.jar if .tools/reference-source/com.foto.ai.keyboard.apk -p .tools/framework
           java -Xmx1024m -jar .tools/apktool.jar d .tools/reference-source/config.xhdpi.apk -o .tools/restoration-reference/apktool/config.xhdpi -p .tools/framework -j 2
           java -Xmx512m -jar .tools/apktool.jar d .tools/reference-source/config.armeabi_v7a.apk -o .tools/restoration-reference/apktool/config.armeabi_v7a -p .tools/framework -j 2
           python3 restored-client/prepare.py --reference-root .tools/restoration-reference
-          python3 restored-client/cache_previews.py --project .restored-work/client
+          if [ -n "$PREVIEW_CACHE_RUN_ID" ]; then
+            python3 restored-client/qa/fetch_candidate.py --run-id "$PREVIEW_CACHE_RUN_ID" --artifact-name Luma-restored-build --transport "$ARTIFACT_TRANSPORT"
+            python3 restored-client/reuse_previews.py --project .restored-work/client --apk artifacts/LumaKeyboard-restored-offline-debug.apk --receipt artifacts/PREVIEW_CACHE.json
+            python3 restored-client/cache_previews.py --project .restored-work/client --verified-cache artifacts/PREVIEW_CACHE.json
+          else
+            python3 restored-client/cache_previews.py --project .restored-work/client
+          fi
           python3 restored-client/cache_stickers.py --project .restored-work/client
           python3 restored-client/qa/verify_catalogs.py --project .restored-work/client
       - name: Build and sign recovered client APK

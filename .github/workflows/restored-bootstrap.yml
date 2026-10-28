@@ -6,6 +6,14 @@ on:
         description: Source build containing unchanged recovered DEX/resources and current hooks
         required: true
         type: string
+      artifact_transport:
+        description: Source candidate and evidence storage
+        required: false
+        type: choice
+        default: actions
+        options:
+          - actions
+          - draft
 permissions:
   contents: write
   actions: read
@@ -24,8 +32,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_BUILD_RUN_ID: ${{ inputs.base_build_run_id }}
+          ARTIFACT_TRANSPORT: ${{ inputs.artifact_transport }}
         run: |
-          python3 restored-client/qa/fetch_candidate.py --run-id "$BASE_BUILD_RUN_ID" --artifact-name Luma-restored-build
+          python3 restored-client/qa/fetch_candidate.py --run-id "$BASE_BUILD_RUN_ID" --artifact-name Luma-restored-build --transport "$ARTIFACT_TRANSPORT"
           sdkmanager 'build-tools;35.0.0' 'platforms;android-36'
           python3 restored-client/rebuild_bootstrap.py --base-run-id "$BASE_BUILD_RUN_ID"
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -P 16 -f 4 .tools/restored-bootstrap-unsigned.apk .tools/restored-bootstrap-aligned.apk
@@ -35,6 +44,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/LumaKeyboard-restored-offline-debug.apk
           python3 restored-client/qa/verify_apk.py --apk artifacts/LumaKeyboard-restored-offline-debug.apk --aapt "$ANDROID_HOME/build-tools/35.0.0/aapt"
       - name: Save built candidate for a fresh device runner
+        if: ${{ inputs.artifact_transport != 'draft' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: Luma-restored-build
@@ -60,11 +70,19 @@ jobs:
             artifacts/BRANDING.json
             artifacts/FONT_SUPPORT.json
             artifacts/EMOJI_FALLBACK.json
+            artifacts/LICENSED_FREE_THEMES.json
+            artifacts/SERVICES.json
           if-no-files-found: warn
           retention-days: 14
+      - name: Save candidate in an unpublished QA draft
+        if: ${{ inputs.artifact_transport == 'draft' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 restored-client/qa/draft_artifacts.py --artifact-name Luma-restored-build
   device:
     needs: restore
     uses: ./.github/workflows/restored-device.yml
     with:
       build_run_id: '${{ github.run_id }}'
       artifact_name: Luma-restored-build
+      artifact_transport: ${{ inputs.artifact_transport }}

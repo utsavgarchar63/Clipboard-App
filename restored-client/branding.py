@@ -32,6 +32,23 @@ def rebrand_text(path: Path, text: str) -> str:
 
 def finish(project: Path, icon: Path, version: str) -> dict:
     changes = []
+    # Loading states must not expose the reference app's bitmap wordmark.
+    placeholder = '''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="128dp" android:height="128dp" android:viewportWidth="128" android:viewportHeight="128">
+<path android:fillColor="#00000000" android:strokeColor="#CED4E1" android:strokeWidth="4" android:pathData="M28,44 L100,44 Q106,44 106,50 L106,80 Q106,86 100,86 L28,86 Q22,86 22,80 L22,50 Q22,44 28,44 Z" />
+<path android:fillColor="#CED4E1" android:pathData="M34,54h8v6h-8z M50,54h8v6h-8z M66,54h8v6h-8z M82,54h8v6h-8z M34,66h8v6h-8z M50,66h8v6h-8z M66,66h8v6h-8z M82,66h8v6h-8z M46,77h36v3h-36z" />
+</vector>'''
+    for name in ['ic_place_holder.png', 'ic_placeholder_1_1.webp', 'theme_detail_place_holder.webp', 'ic_place_holder_ai_creation.webp']:
+        path = project / 'res/drawable' / name
+        if not path.is_file():
+            raise ValueError('Expected source loading artwork: ' + name)
+        before = hashlib.sha256(path.read_bytes()).hexdigest()
+        path.unlink()  # One exact generated bitmap; never source/user data.
+        target = path.with_suffix('.xml')
+        target.write_text(placeholder, encoding='utf-8')
+        changes.append({'path': target.relative_to(project).as_posix(),
+                        'removed_generated_resource': path.relative_to(project).as_posix(),
+                        'before': before, 'after': hashlib.sha256(target.read_bytes()).hexdigest(),
+                        'scope': 'Neutral owned vector loading artwork; source drawable ID retained'})
     caller = project / 'res/drawable/ic_app_icon_caller.webp'
     if not caller.is_file():
         raise ValueError('Expected original caller app identity artwork')
