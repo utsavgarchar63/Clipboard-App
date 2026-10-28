@@ -45,6 +45,25 @@ def apply(project: Path) -> dict:
         changes.append({'path': file.relative_to(project).as_posix(),
                         'before': hashlib.sha256(before.encode()).hexdigest(),
                         'after': hashlib.sha256(after.encode()).hexdigest()})
+    descriptor = 'Lcom/grow/fotoaikeyboard/o0oo0Ooo/oO00O0o;'
+    files = [p for p in project.glob('smali*/com/grow/fotoaikeyboard/**/oO00O0o.smali')
+             if p.read_text(encoding='utf-8').splitlines()[0].endswith(' ' + descriptor)]
+    if len(files) != 1:
+        raise ValueError('Expected one original font controller')
+    file = files[0]; before = file.read_text(encoding='utf-8')
+    pattern = r'(?ms)^\.method public final OooOoO\(Lcom/example/basemodule/room/db_entities/ItemInstaFont;\)V\n.*?^\.end method'
+    replacement = '''.method public final OooOoO(Lcom/example/basemodule/room/db_entities/ItemInstaFont;)V
+    .locals 0
+    invoke-static/range {p0 .. p1}, Lcom/lumakeys/bootstrap/BundledFonts;->applyMapping(Ljava/lang/Object;Ljava/lang/Object;)V
+    return-void
+.end method'''
+    after, count = re.subn(pattern, replacement, before)
+    if count != 1:
+        raise ValueError('Expected one source asynchronous font mapper')
+    file.write_text(after, encoding='utf-8')
+    changes.append({'path': file.relative_to(project).as_posix(),
+                    'before': hashlib.sha256(before.encode()).hexdigest(),
+                    'after': hashlib.sha256(after.encode()).hexdigest()})
     receipt = {'path': path.relative_to(project).as_posix(),
                'before': hashlib.sha256(original.encode()).hexdigest(),
                'after': hashlib.sha256(updated.encode()).hexdigest(),

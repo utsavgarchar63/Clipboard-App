@@ -11,6 +11,35 @@ public final class BundledFonts {
   private static final java.util.WeakHashMap<Object, Object> pending = new java.util.WeakHashMap<>();
   private BundledFonts() { }
 
+  /** Source mapping algorithm, committed atomically before the next key event. */
+  public static void applyMapping(Object controller, Object item) {
+    try {
+      java.util.HashMap<Integer, String> mapping = new java.util.HashMap<>();
+      if (item != null) {
+        Context context = (Context) controller.getClass().getField("BsUTWEAMAI").get(controller);
+        Class<?> helper = Class.forName("com.grow.fotoaikeyboard.o0oo0o00.o000000O", true, context.getClassLoader());
+        Class<?> itemType = Class.forName("com.example.basemodule.room.db_entities.ItemInstaFont", true, context.getClassLoader());
+        if (Boolean.TRUE.equals(helper.getMethod("cWbN6pumKk", itemType, Context.class).invoke(null, item, context))) {
+          controller.getClass().getField("OooOoO0").set(controller, null);
+          return;
+        }
+        String[] data = (String[]) item.getClass().getMethod("getFontData").invoke(item);
+        if (data == null || data.length < 52) throw new IllegalArgumentException("Source font requires 52 entries");
+        for (int index = 0; index < 26; index++) {
+          mapping.put(97 + index, String.valueOf(data[index]));
+          mapping.put(65 + index, String.valueOf(data[26 + index]));
+        }
+        helper.getField("HISPj7KHQ7").set(null, mapping);
+      }
+      controller.getClass().getField("OooOoO0").set(controller, mapping);
+      Log.i("LumaCatalog", "Applied source font mapping atomically: " + mapping.size());
+    } catch (Exception error) {
+      try { controller.getClass().getField("OooOoO0").set(controller, null); }
+      catch (Exception ignored) { }
+      Log.e("LumaCatalog", "Cannot apply source font mapping", error);
+    }
+  }
+
   private static ArrayList<Object> merge(Object manager, Object incoming) throws Exception {
     Context context = (Context) manager.getClass().getField("OooOOo0").get(manager);
     ClassLoader loader = context.getClassLoader();
