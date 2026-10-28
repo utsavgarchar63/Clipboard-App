@@ -23,6 +23,7 @@ runtime acceptance. No app or listing has been uploaded to Play Console.
 
 The ZIP includes a `readiness/` folder with the Roman-Hindi setup guide, detailed
 Play/data report, catalog inventory, manifest inventory, 219 original free-package
-URL checks and 20 newly licensed theme URL checks. The AI endpoint/setup guide is
+URL checks, 20 newly licensed theme URL checks and their archive/key-artwork
+integrity audit. The AI endpoint/setup guide is
 included under `services/ai/`. These identify actual sources and remaining provider,
 permission/SDK and content-licensing requirements.

@@ -26,6 +26,11 @@ is purane availability check mein include nahi hain. Aapki free-distribution aut
 
 ## Licensed replacement data ke sources
 
+[20 licensed packs ke integrity audit](LICENSED_PACK_AUDIT.json) mein sabhi ZIP
+entries ke CRC, theme model aur portrait/landscape normal-key artwork pass hue.
+Yeh static package check hai; actual Apply/typing evidence delivery report mein
+alag diya jata hai. Isse copyright licence ya full visual parity verify nahi hoti.
+
 Yeh integration ke liye options hain; inke naye packs current APK mein add nahi hue:
 
 - **Fonts:** [Google Fonts FAQ](https://developers.google.com/fonts/faq) commercial
