@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import argparse
 import hashlib
 import json
+import re
 import urllib.request
 import urllib.parse
 
@@ -41,7 +42,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def fetch(address):
     try:
         known=verified.get(address)
-        if known and (folder/known['file']).is_file():
+        if known and re.fullmatch(r'[a-f0-9]{64}\.(png|jpg|jpeg|webp|gif)', known['file']) and (folder/known['file']).is_file():
             data=(folder/known['file']).read_bytes()
             if len(data)==known['bytes'] and hashlib.sha256(data).hexdigest()==known['sha256']:
                 return address,data,None

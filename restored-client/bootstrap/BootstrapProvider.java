@@ -28,6 +28,7 @@ import org.json.JSONObject;
 
 /** Installs only immutable, bundled DIY defaults; saved user themes are untouched. */
 public final class BootstrapProvider extends ContentProvider {
+  private static final java.util.WeakHashMap<Object, Object> fontBindings = new java.util.WeakHashMap<>();
   public static void enableOwnFontPlayground(Context context, EditorInfo info) {
     if (info == null || !context.getPackageName().equals(info.packageName)) return;
     int kind = info.inputType & InputType.TYPE_MASK_CLASS;
@@ -41,6 +42,12 @@ public final class BootstrapProvider extends ContentProvider {
         // Enabling the menu flag afterward alone leaves a freshly inflated,
         // visible strip with no manager/adapter, so the menu skips initialization.
         Object controller = context.getClass().getField("Oooo000").get(context);
+        Object binding = controller.getClass().getField("OooO0OO").get(controller);
+        Object existingManager = controller.getClass().getField("OoooO0O").get(controller);
+        Object existingAdapter = controller.getClass().getField("OoooO00").get(controller);
+        Object existingStrip = controller.getClass().getField("OooO").get(controller);
+        if (fontBindings.get(controller) == binding && existingManager != null
+            && existingAdapter != null && existingStrip instanceof android.view.View) return;
         Object lifecycle = context.getClass().getField("Oooo0o0").get(context);
         ClassLoader loader = context.getClassLoader();
         Class<?> lifecycleType = Class.forName("com.grow.fotoaikeyboard.o000OoOO.Oooo0", true, loader);
@@ -48,9 +55,27 @@ public final class BootstrapProvider extends ContentProvider {
         Object manager = managerType.getConstructor(Context.class, lifecycleType).newInstance(context, lifecycle);
         controller.getClass().getField("OoooO0O").set(controller, manager);
         controller.getClass().getMethod("OooOo00").invoke(controller);
+        // LiveData may synchronously deliver its cached list before the source
+        // initializer creates the adapter. Supply the same original adapter
+        // type first; the source initializer then installs its final instance.
+        Class<?> adapterType = Class.forName("com.grow.fotoaikeyboard.o0oo0o00.o000OOo", true, loader);
+        Class<?> callbackType = Class.forName("com.grow.fotoaikeyboard.o0oo0Ooo.oO000O0", true, loader);
+        Object callback = callbackType.getConstructor(controller.getClass(), int.class).newInstance(controller, 1);
+        Object[] values = new Object[9];
+        values[0] = context; values[1] = controller;
+        String[] colors = {"OooOOoo", "OooOo0O", "OooOo0o", "OooOo00", "OooOo0", "OooOo"};
+        for (int index = 0; index < colors.length; index++)
+          values[index + 2] = controller.getClass().getField(colors[index]).getInt(controller);
+        values[8] = callback;
+        java.lang.reflect.Constructor<?> constructor = null;
+        for (java.lang.reflect.Constructor<?> candidate : adapterType.getConstructors())
+          if (candidate.getParameterTypes().length == 9) { constructor = candidate; break; }
+        if (constructor == null) throw new NoSuchMethodException("Original font adapter constructor");
+        controller.getClass().getField("OoooO00").set(controller, constructor.newInstance(values));
         controller.getClass().getMethod("o000oOoO").invoke(controller);
         Object strip = controller.getClass().getField("OooO").get(controller);
         if (strip instanceof android.view.View) ((android.view.View) strip).setVisibility(android.view.View.GONE);
+        fontBindings.put(controller, binding);
         Log.i("LumaCatalog", "Initialized original font manager and strip for safe playground text");
       }
     }

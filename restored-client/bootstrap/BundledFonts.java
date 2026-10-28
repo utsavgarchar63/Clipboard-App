@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 
 /** Keep source built-in fonts available without waiting for a remote catalog/lifecycle. */
 public final class BundledFonts {
+  private static final java.util.WeakHashMap<Object, Object> pending = new java.util.WeakHashMap<>();
   private BundledFonts() { }
 
   private static ArrayList<Object> merge(Object manager, Object incoming) throws Exception {
@@ -34,10 +35,19 @@ public final class BundledFonts {
       Object current = manager.getClass().getField("OooOo00").get(manager);
       ArrayList<Object> records = merge(manager, current);
       manager.getClass().getField("OooOo00").set(manager, records);
+      Object token = new Object();
+      pending.put(manager, token);
       // The source creates its RecyclerView adapter immediately after asking
       // for data. Deliver after that setup, just like its original async query.
       new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
         try {
+          if (pending.get(manager) != token) return;
+          pending.remove(manager);
+          Object context = manager.getClass().getField("OooOOo0").get(manager);
+          if (context instanceof android.inputmethodservice.InputMethodService) {
+            Object controller = context.getClass().getField("Oooo000").get(context);
+            if (controller.getClass().getField("OoooO0O").get(controller) != manager) return;
+          }
           callback.getClass().getMethod("invoke", Object.class).invoke(callback, records);
           Log.i("LumaCatalog", "Delivered source font records: " + records.size());
         }

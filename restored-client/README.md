@@ -84,6 +84,15 @@ into `classes5.dex`; the generated folder alone is not an Android Studio Gradle
 project. It also includes the matching ARM64 native counterparts described
 below. Use the recipe above for a new clean reconstruction.
 
+If GitHub Actions artifact storage is full, dispatch **Rebuild recovered client**
+with `draft_artifacts=true`. Candidate/evidence ZIPs stay in an unpublished QA
+draft in this repository; the workflow never publishes or deletes a release.
+`preview_cache_run_id` optionally reuses artwork from an earlier owned build only
+after checking every image's size and SHA-256. Generated catalog changes remain
+intact. **Rebuild owned client adapters** can use `artifact_transport=draft` and a
+build-101-or-later base; its payload comparison prevents changes to source DEX,
+resources, catalogs or native libraries.
+
 Older generated folders and deliveries retain the recipes used when they were
 created. Re-run preparation and both cache commands for the current reconstruction;
 `RESTORATION.json` and the patch/cache receipts identify its actual contents.
