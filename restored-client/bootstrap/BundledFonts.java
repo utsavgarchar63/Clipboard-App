@@ -48,8 +48,12 @@ public final class BundledFonts {
             Object controller = context.getClass().getField("Oooo000").get(context);
             if (controller.getClass().getField("OoooO0O").get(controller) != manager) return;
           }
-          callback.getClass().getMethod("invoke", Object.class).invoke(callback, records);
-          Log.i("LumaCatalog", "Delivered source font records: " + records.size());
+          // The original observer clears/replaces the earlier ArrayList during
+          // synchronous delivery. Read the current list after adapter setup.
+          ArrayList<Object> latest = merge(manager, manager.getClass().getField("OooOo00").get(manager));
+          manager.getClass().getField("OooOo00").set(manager, latest);
+          callback.getClass().getMethod("invoke", Object.class).invoke(callback, latest);
+          Log.i("LumaCatalog", "Delivered source font records: " + latest.size());
         }
         catch (Exception error) { Log.e("LumaCatalog", "Cannot deliver source font records", error); }
       });

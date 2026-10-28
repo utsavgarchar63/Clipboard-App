@@ -28,7 +28,7 @@ import org.json.JSONObject;
 
 /** Installs only immutable, bundled DIY defaults; saved user themes are untouched. */
 public final class BootstrapProvider extends ContentProvider {
-  private static final java.util.WeakHashMap<Object, Object> fontBindings = new java.util.WeakHashMap<>();
+  private static final java.util.WeakHashMap<Object, java.lang.ref.WeakReference<Object>> fontBindings = new java.util.WeakHashMap<>();
   public static void enableOwnFontPlayground(Context context, EditorInfo info) {
     if (info == null || !context.getPackageName().equals(info.packageName)) return;
     int kind = info.inputType & InputType.TYPE_MASK_CLASS;
@@ -46,7 +46,8 @@ public final class BootstrapProvider extends ContentProvider {
         Object existingManager = controller.getClass().getField("OoooO0O").get(controller);
         Object existingAdapter = controller.getClass().getField("OoooO00").get(controller);
         Object existingStrip = controller.getClass().getField("OooO").get(controller);
-        if (fontBindings.get(controller) == binding && existingManager != null
+        java.lang.ref.WeakReference<Object> remembered = fontBindings.get(controller);
+        if (remembered != null && remembered.get() == binding && existingManager != null
             && existingAdapter != null && existingStrip instanceof android.view.View) return;
         Object lifecycle = context.getClass().getField("Oooo0o0").get(context);
         ClassLoader loader = context.getClassLoader();
@@ -75,7 +76,7 @@ public final class BootstrapProvider extends ContentProvider {
         controller.getClass().getMethod("o000oOoO").invoke(controller);
         Object strip = controller.getClass().getField("OooO").get(controller);
         if (strip instanceof android.view.View) ((android.view.View) strip).setVisibility(android.view.View.GONE);
-        fontBindings.put(controller, binding);
+        fontBindings.put(controller, new java.lang.ref.WeakReference<>(binding));
         Log.i("LumaCatalog", "Initialized original font manager and strip for safe playground text");
       }
     }
