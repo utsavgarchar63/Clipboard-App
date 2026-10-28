@@ -646,10 +646,23 @@ public final class ClientInstrumentation extends Instrumentation {
       check.put("default_restores_plain_typing", true);
       setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
       openFontPanel(); tapView(fontChoice("ⓒⓘⓡⓒⓛⓔⓢ"));
+      // Await this single real tap before hiding its RecyclerView; no retries.
+      long selectionDeadline = SystemClock.uptimeMillis() + 2500;
+      JSONObject selected = fontState();
+      while (!"dsvfaddfsda".equals(selected.optString("selected_font_id"))
+          && SystemClock.uptimeMillis() < selectionDeadline) {
+        SystemClock.sleep(50); selected = fontState();
+      }
+      check.put("before_strip_close", selected);
+      if (!"dsvfaddfsda".equals(selected.optString("selected_font_id")))
+        throw new AssertionError("Single Circles tap did not select the source font: " + selected);
       close = keyboardView("ivInstaFontBack");
-      if (close == null || !close.isShown()) throw new AssertionError("Reference font reset control is missing");
+      if (close == null || !close.isShown()) throw new AssertionError("Source font strip close control is missing");
       tapView(close);
-      tapKey('a'); expect(editor, "ⓐ");
+      check.put("after_strip_close", fontState());
+      tapKey('a');
+      check.put("after_strip_close_key", fontState());
+      expect(editor, "ⓐ");
       check.put("font_back_preserves_selection", true);
       // ivInstaFontBack is the strip-close action (source click case 14).
       // The full-picker back action (case 11) has different reset semantics.
@@ -670,15 +683,21 @@ public final class ClientInstrumentation extends Instrumentation {
 
   private JSONObject fontState() throws Exception {
     JSONObject state = new JSONObject();
-    Class<?> type = Class.forName("com.grow.fotoaikeyboard.o0oo0Ooo.oO00O0o", true, getTargetContext().getClassLoader());
-    Object controller = type.getField("Ooooooo").get(null);
-    Object service = type.getField("BsUTWEAMAI").get(controller);
-    state.put("font_allowed", service.getClass().getField("OooOoO0").getBoolean(service));
-    state.put("internal_editor", service.getClass().getField("OooOoO").getBoolean(service));
-    Object mapping = type.getField("OooOoO0").get(controller);
-    state.put("mapped_a", mapping instanceof java.util.Map ? String.valueOf(((java.util.Map<?, ?>) mapping).get(97)) : "plain");
-    Object adapter = type.getField("OoooO00").get(controller);
-    state.put("selected_font_id", adapter == null ? "no adapter" : String.valueOf(adapter.getClass().getField("OooO0OO").get(adapter)));
+    Throwable[] failure = new Throwable[1];
+    runOnMainSync(() -> { try {
+      Class<?> type = Class.forName("com.grow.fotoaikeyboard.o0oo0Ooo.oO00O0o", true, getTargetContext().getClassLoader());
+      Object controller = type.getField("Ooooooo").get(null);
+      Object service = type.getField("BsUTWEAMAI").get(controller);
+      state.put("font_allowed", service.getClass().getField("OooOoO0").getBoolean(service));
+      state.put("internal_editor", service.getClass().getField("OooOoO").getBoolean(service));
+      Object mapping = type.getField("OooOoO0").get(controller);
+      state.put("mapped_a", mapping instanceof java.util.Map ? String.valueOf(((java.util.Map<?, ?>) mapping).get(97)) : "plain");
+      Object adapter = type.getField("OoooO00").get(controller);
+      state.put("selected_font_id", adapter == null ? "no adapter" : String.valueOf(adapter.getClass().getField("OooO0OO").get(adapter)));
+      Class<?> helper = Class.forName("com.grow.fotoaikeyboard.o0oo0o00.o000000O", true, getTargetContext().getClassLoader());
+      state.put("saved_font_id", String.valueOf(helper.getMethod("R7N8DF4OVS", android.content.Context.class).invoke(null, service)));
+    } catch (Throwable error) { failure[0] = error; } });
+    if (failure[0] != null) throw new Exception("Cannot inspect source font state", failure[0]);
     return state;
   }
 
