@@ -13,6 +13,35 @@ def label(value):
     return BRAND.sub(lambda match: 'Luma Keyboard' if 'keyboard' in match[0].lower() else 'Luma', value)
 
 
+def catalog_labels(project: Path) -> list:
+    """Change reference display names, preserving IDs, URLs and user data."""
+    changes = []
+    visible = {'name', 'title', 'description', 'sectionTitle', 'sectionDescription', 'text', 'label'}
+    def rewrite(value):
+        if isinstance(value, dict):
+            for key, item in list(value.items()):
+                if key in visible and isinstance(item, str) and not item.startswith(('http:', 'https:', 'file:')):
+                    value[key] = label(item)
+                else:
+                    rewrite(item)
+        elif isinstance(value, list):
+            for item in value:
+                rewrite(item)
+    for path in sorted((project / 'assets').glob('*_static.json')):
+        before = path.read_bytes()
+        value = json.loads(before)
+        original = json.dumps(value, ensure_ascii=False)
+        rewrite(value)
+        if json.dumps(value, ensure_ascii=False) == original:
+            continue
+        after = (json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8')
+        path.write_bytes(after)
+        changes.append({'path': path.relative_to(project).as_posix(),
+                        'before': hashlib.sha256(before).hexdigest(), 'after': hashlib.sha256(after).hexdigest(),
+                        'scope': 'Reference brand removed from bundled catalog display labels; IDs and URLs retained'})
+    return changes
+
+
 def rebrand_text(path: Path, text: str) -> str:
     if path.suffix == '.smali':
         def quoted(match):
@@ -31,7 +60,7 @@ def rebrand_text(path: Path, text: str) -> str:
 
 
 def finish(project: Path, icon: Path, version: str) -> dict:
-    changes = []
+    changes = catalog_labels(project)
     # Loading states must not expose the reference app's bitmap wordmark.
     placeholder = '''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="128dp" android:height="128dp" android:viewportWidth="128" android:viewportHeight="128">
 <path android:fillColor="#00000000" android:strokeColor="#CED4E1" android:strokeWidth="4" android:pathData="M28,44 L100,44 Q106,44 106,50 L106,80 Q106,86 100,86 L28,86 Q22,86 22,80 L22,50 Q22,44 28,44 Z" />
