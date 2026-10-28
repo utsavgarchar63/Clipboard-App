@@ -624,8 +624,8 @@ public final class ClientInstrumentation extends Instrumentation {
       if (letters != null && letters.isShown()) { tapView(letters); SystemClock.sleep(400); }
       openFontPanel();
       tapView(fontChoice("ⓒⓘⓡⓒⓛⓔⓢ"));
-      View close = keyboardView("ivInstaFontBack");
-      if (close != null && close.isShown()) tapView(close);
+      // The reference Back action explicitly selects Default. Keep the source
+      // strip open while exercising the selected style.
       check.put("before_first_keys", fontState());
       tapKey('a'); tapKey('b');
       check.put("after_first_keys", fontState());
@@ -641,10 +641,17 @@ public final class ClientInstrumentation extends Instrumentation {
       check.put("password_remains_plain", true);
       setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
       openFontPanel(); tapView(fontChoice("Default"));
-      close = keyboardView("ivInstaFontBack");
+      View close = keyboardView("ivInstaFontBack");
       if (close != null && close.isShown()) tapView(close);
       tapKey('a'); expect(editor, "a");
       check.put("default_restores_plain_typing", true);
+      setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
+      openFontPanel(); tapView(fontChoice("ⓒⓘⓡⓒⓛⓔⓢ"));
+      close = keyboardView("ivInstaFontBack");
+      if (close == null || !close.isShown()) throw new AssertionError("Reference font reset control is missing");
+      tapView(close);
+      tapKey('a'); expect(editor, "a");
+      check.put("font_back_resets_default", true);
       check.put("passed", true);
     } catch (Throwable error) {
       check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
