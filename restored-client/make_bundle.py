@@ -37,7 +37,9 @@ def run(*command,environment=None):
         print(result.stdout,result.stderr);result.check_returncode()
     return result.stdout
 proto=work/'proto.apk';module=work/'base.zip'
-converter_version=run(aapt,'version').strip()
+converter_info=subprocess.run([str(aapt),'version'],capture_output=True,text=True,check=True)
+converter_version=(converter_info.stdout+converter_info.stderr).strip()
+if not converter_version:raise ValueError('Asset packager did not report its version')
 run(aapt,'convert','--output-format','proto','-o',proto,apk)
 abis=set()
 with zipfile.ZipFile(proto) as source,zipfile.ZipFile(module,'w',compression=zipfile.ZIP_DEFLATED) as target:

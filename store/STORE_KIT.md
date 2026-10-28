@@ -21,6 +21,7 @@ This kit is a draft. `RELEASE_STATUS.json` and `validation.json` list the missin
 owned integrations, support contact, privacy policy, Console access and remaining
 runtime acceptance. No app or listing has been uploaded to Play Console.
 
-The ZIP also includes `readiness/DATA_AND_PLAY_READINESS.md` and
-`readiness/DATA_INVENTORY.json`: actual catalog counts/sources, official provider
-signup links and outstanding publishing/content-licensing requirements.
+The ZIP includes a `readiness/` folder with the Roman-Hindi setup guide, detailed
+Play/data report, catalog inventory, manifest inventory and 219 free-package URL
+availability checks. These identify actual sources and remaining provider,
+permission/SDK and content-licensing requirements.

@@ -59,11 +59,23 @@ class ServerTest(unittest.TestCase):
         response = io.BytesIO(json.dumps({'candidates': [{'content': {'parts': [
             {'text': 'Internal', 'thought': True}, {'text': 'Final writing'}]}}]}).encode())
         with patch.dict(os.environ, {'GEMINI_API_KEY': 'test-only', 'GEMINI_MODEL': 'model-test'}), \
-             patch('server.urllib.request.urlopen', return_value=response) as call:
+             patch('server.provider_open', return_value=response) as call:
             self.assertEqual(generate({'text': 'Draft', 'format': 'Standard', 'tone': 'Polite'}), 'Final writing')
         request = call.call_args.args[0]
         self.assertNotIn('test-only', request.full_url)
         self.assertFalse(json.loads(request.data)['store'])
+
+    def test_provider_failure_and_empty_response_are_not_success(self):
+        with patch.dict(os.environ, {'GEMINI_API_KEY': 'test-only', 'GEMINI_MODEL': 'model-test'}):
+            for response in (b'{}', b'not-json', b'x' * 262145):
+                with patch('server.provider_open', return_value=io.BytesIO(response)):
+                    with self.assertRaises(RequestError) as error:
+                        generate({'text': 'Draft', 'format': 'Standard', 'tone': 'Polite'})
+                    self.assertEqual(error.exception.status, 502)
+            with patch('server.provider_open', side_effect=urllib.error.HTTPError('https://provider', 429, 'limit', {}, None)):
+                with self.assertRaises(RequestError) as error:
+                    generate({'text': 'Draft', 'format': 'Standard', 'tone': 'Polite'})
+                self.assertEqual(error.exception.status, 429)
 
 
 if __name__ == '__main__':

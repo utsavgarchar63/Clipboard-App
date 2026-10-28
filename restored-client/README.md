@@ -155,3 +155,20 @@ The recovered package does not contain server implementation or provider account
 It must not be uploaded as a completed Play release. Exact runtime parity, native
 feature behavior, and all lifecycle paths require testing. Decompilation is not
 equivalent to the original Android Studio source project.
+
+
+## Free licensed collection and owned AI integration (build 100)
+
+The owner requested their licensed Premium designs free. `licensed_free_themes.py`
+changes pricing metadata for those 20 IDs in the generated catalogs and retains
+four existing free Premium-category designs (24 entries total). The top crown
+opens that collection. Original download, extraction, Room registration and Apply
+callbacks run; account subscription state and purchase receipts are untouched.
+`LICENSED_FREE_THEMES.json` records the scope and changed hashes.
+
+`AiService` sends only an explicit Composer draft to a configured owned HTTPS
+endpoint, with bounded input/response sizes and timeouts. The default endpoint is
+empty because no provider key or backend was supplied. The Composer remains
+usable for draft typing, and Generate explains that the service is not set up.
+This does not certify live generation. [Backend/setup guide](../services/ai/README.md)
+explains the contract, key storage and remaining deployment/authentication work.

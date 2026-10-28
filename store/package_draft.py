@@ -31,11 +31,12 @@ for item in validation['assets'] + provenance['exports']:
 with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
     for path in files:
         archive.write(path, path.relative_to(store).as_posix())
-    for name in ['DATA_AND_PLAY_READINESS.md', 'DATA_SETUP_HI.md', 'DATA_INVENTORY.json', 'MANIFEST_REVIEW.json', 'ASSET_AVAILABILITY.json']:
+    for name in ['DATA_AND_PLAY_READINESS.md', 'DATA_SETUP_HI.md', 'DATA_INVENTORY.json', 'MANIFEST_REVIEW.json', 'ASSET_AVAILABILITY.json', 'LICENSED_THEME_AVAILABILITY.json']:
         archive.write(ROOT / 'reference' / name, 'readiness/' + name)
+    archive.write(ROOT / 'services/ai/README.md', 'services/ai/README.md')
 report = {'file': target.name, 'bytes': target.stat().st_size,
           'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
-          'files': len(files) + 5, 'screenshots': 8, 'release_ready': False,
+          'files': len(files) + 7, 'screenshots': 8, 'release_ready': False,
           'scope': 'Listing draft only; APK, AAB, credentials and private keys excluded'}
 (ROOT / 'artifacts/store-kit-summary.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
 print(json.dumps(report, indent=2))

@@ -15,6 +15,16 @@ FORMATS = {'Standard', 'Rewrite', 'Shorten', 'Expand', 'Fix grammar'}
 TONES = {'Polite', 'Friendly', 'Professional', 'Casual'}
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def provider_open(request):
+    # Do not forward the provider credential through an unexpected redirect.
+    return urllib.request.build_opener(NoRedirect).open(request, timeout=25)
+
+
 class RequestError(Exception):
     def __init__(self, status: int, message: str):
         self.status, self.message = status, message
@@ -52,7 +62,7 @@ def generate(value: dict) -> str:
         data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key},
         method='POST')
     try:
-        with urllib.request.urlopen(request, timeout=25) as response:
+        with provider_open(request) as response:
             data = response.read(262145)
         if len(data) > 262144:
             raise RequestError(502, 'AI response exceeds the expected limit.')
