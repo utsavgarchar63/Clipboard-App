@@ -60,6 +60,16 @@ def apply(project: Path) -> dict:
     after, count = re.subn(pattern, replacement, before)
     if count != 1:
         raise ValueError('Expected one source asynchronous font mapper')
+    entry = '.method public final Oooo0o0(Lcom/example/basemodule/room/db_entities/ItemInstaFont;ZJ)V\n    .locals 3\n'
+    if after.count(entry) != 1:
+        raise ValueError('Expected one source font selection entry')
+    after = after.replace(entry, entry + '''
+    invoke-static/range {p0 .. p4}, Lcom/lumakeys/bootstrap/BundledFonts;->selectPredefined(Ljava/lang/Object;Ljava/lang/Object;ZJ)Z
+    move-result v0
+    if-eqz v0, :luma_original_font_selection
+    return-void
+    :luma_original_font_selection
+''')
     file.write_text(after, encoding='utf-8')
     changes.append({'path': file.relative_to(project).as_posix(),
                     'before': hashlib.sha256(before.encode()).hexdigest(),

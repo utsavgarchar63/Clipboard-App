@@ -11,6 +11,31 @@ public final class BundledFonts {
   private static final java.util.WeakHashMap<Object, Object> pending = new java.util.WeakHashMap<>();
   private BundledFonts() { }
 
+  /** Built-in records are already available; their selection needs no DB wait. */
+  public static boolean selectPredefined(Object controller, Object item, boolean showKeyboard, long delay) {
+    try {
+      if (item == null || !Boolean.TRUE.equals(item.getClass().getMethod("isPredefineData").invoke(item))) return false;
+      Context context = (Context) controller.getClass().getField("BsUTWEAMAI").get(controller);
+      Class<?> helper = Class.forName("com.grow.fotoaikeyboard.o0oo0o00.o000000O", true, context.getClassLoader());
+      Class<?> itemType = Class.forName("com.example.basemodule.room.db_entities.ItemInstaFont", true, context.getClassLoader());
+      String id = (String) item.getClass().getMethod("get_id").invoke(item);
+      String type = (String) item.getClass().getMethod("getItemType").invoke(item);
+      helper.getMethod("SJowARcXwM", Context.class, String.class).invoke(null, context, id);
+      helper.getMethod("OyIbF7L6XB", Context.class, String.class).invoke(null, context, type);
+      Object holder = controller.getClass().getField("OooO0OO").get(controller);
+      Object views = holder.getClass().getField("eyd3OXAZgV").get(holder);
+      Object drawer = views.getClass().getField("eyd3OXAZgV").get(views);
+      if (drawer instanceof android.view.View) ((android.view.View) drawer).setVisibility(android.view.View.GONE);
+      controller.getClass().getMethod("OoooO0", itemType, Boolean.class, long.class)
+          .invoke(controller, item, Boolean.valueOf(showKeyboard), delay);
+      Log.i("LumaCatalog", "Selected predefined font immediately");
+      return true;
+    } catch (Exception error) {
+      Log.e("LumaCatalog", "Cannot select predefined font", error);
+      return false;
+    }
+  }
+
   /** Source mapping algorithm, committed atomically before the next key event. */
   public static void applyMapping(Object controller, Object item) {
     try {
