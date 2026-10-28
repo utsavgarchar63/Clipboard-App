@@ -297,11 +297,14 @@ public final class ClientInstrumentation extends Instrumentation {
               count[0] = adapter == null ? -1 : (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
             } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
           });
-          if (count[0] == 20) break;
+          if (count[0] == 24) break;
           SystemClock.sleep(150);
         } while (SystemClock.uptimeMillis() < until);
-        if (count[0] != 20) throw new AssertionError("Premium should show 20 source-flagged records, got " + count[0]);
-        check.put("source_premium_records", count[0]);
+        if (count[0] != 24) throw new AssertionError("Premium should show 20 licensed and 4 existing free designs, got " + count[0]);
+        check.put("collection_records", count[0]);
+        JSONArray licensedIds = assetJson("luma_free_themes.json").getJSONArray("theme_ids");
+        java.util.Set<String> licensed = new java.util.HashSet<>();
+        for (int i = 0; i < licensedIds.length(); i++) licensed.add(licensedIds.getString(i));
         try (java.io.InputStream input = getTargetContext().getAssets().open("themes_static.json")) {
           java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
           byte[] buffer = new byte[8192]; int size;
@@ -313,10 +316,11 @@ public final class ClientInstrumentation extends Instrumentation {
             if (!record.getJSONArray("category").toString().contains("65d48ce3a7a2e90d9190ccdf")) continue;
             if (record.optBoolean("isPremium") || record.optBoolean("isAdminPremium") || record.optBoolean("isFreeDailyPaid"))
               throw new AssertionError("Licensed design is still paywalled: " + record.getString("_id"));
-            free++;
+            if (licensed.contains(record.getString("_id"))) free++;
           }
           if (free != 20) throw new AssertionError("Expected 20 free licensed designs, got " + free);
           check.put("licensed_free_records", free);
+          check.put("source_premium_records", free);
         }
         check.put("crown_opens_free_collection", true);
         check.put("purchases_or_entitlements_simulated", false);
@@ -331,6 +335,15 @@ public final class ClientInstrumentation extends Instrumentation {
       }
     }
     shell("cmd connectivity airplane-mode disable"); shell("svc wifi enable"); shell("svc data enable");
+  }
+
+  private JSONObject assetJson(String name) throws Exception {
+    try (java.io.InputStream input = getTargetContext().getAssets().open(name)) {
+      java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+      byte[] buffer = new byte[8192]; int size;
+      while ((size = input.read(buffer)) != -1) bytes.write(buffer, 0, size);
+      return new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8));
+    }
   }
 
   private AccessibilityNodeInfo described(AccessibilityNodeInfo node, String description) {

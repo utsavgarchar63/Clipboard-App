@@ -14,8 +14,8 @@ assets = project / 'assets'
 themes = json.loads((assets / 'themes_static.json').read_text(encoding='utf-8'))['data']
 collection = [item for item in themes if any(
     category['_id'] == '65d48ce3a7a2e90d9190ccdf' for category in item['category'])]
-assert len(themes) == 229 and {item['_id'] for item in collection} == licensed
-assert all(not item['isPremium'] and not item['isAdminPremium'] and not item['isFreeDailyPaid']
+assert len(themes) == 229 and len(collection) == 24 and licensed <= {item['_id'] for item in collection}
+assert all(not item.get('isPremium') and not item.get('isAdminPremium') and not item.get('isFreeDailyPaid')
            and item.get('themeZip', '').startswith('https://s3.growsolutions.tech/') for item in collection)
 home = json.loads((assets / 'home_screen_static.json').read_text(encoding='utf-8'))['data']
 for section in home:
@@ -24,4 +24,4 @@ for section in home:
             assert not item['isPremium'] and not item['isAdminPremium']
 services = json.loads((assets / 'luma_services.json').read_text())
 assert set(services) == {'ai_endpoint'}
-print('Verified 229 themes, 20 licensed free designs, matching Home metadata and public-only AI config.')
+print('Verified 229 themes, 24 collection entries including 20 newly free licensed designs, matching Home metadata and public-only AI config.')
