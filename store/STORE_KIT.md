@@ -22,6 +22,7 @@ owned integrations, support contact, privacy policy, Console access and remainin
 runtime acceptance. No app or listing has been uploaded to Play Console.
 
 The ZIP includes a `readiness/` folder with the Roman-Hindi setup guide, detailed
-Play/data report, catalog inventory, manifest inventory and 219 free-package URL
-availability checks. These identify actual sources and remaining provider,
+Play/data report, catalog inventory, manifest inventory, 219 original free-package
+URL checks and 20 newly licensed theme URL checks. The AI endpoint/setup guide is
+included under `services/ai/`. These identify actual sources and remaining provider,
 permission/SDK and content-licensing requirements.

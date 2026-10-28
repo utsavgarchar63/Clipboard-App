@@ -14,6 +14,14 @@ on:
         options:
           - Luma-source-faithful-offline-client
           - Luma-restored-build
+      artifact_transport:
+        description: QA artifact storage
+        required: false
+        default: actions
+        type: choice
+        options:
+          - actions
+          - draft
   workflow_call:
     inputs:
       build_run_id:
@@ -23,8 +31,12 @@ on:
         required: false
         default: Luma-source-faithful-offline-client
         type: string
+      artifact_transport:
+        required: false
+        default: actions
+        type: string
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   device:
@@ -42,8 +54,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BUILD_RUN_ID: ${{ inputs.build_run_id }}
           ARTIFACT_NAME: ${{ inputs.artifact_name }}
+          ARTIFACT_TRANSPORT: ${{ inputs.artifact_transport }}
         run: |
-          python3 restored-client/qa/fetch_candidate.py --run-id "$BUILD_RUN_ID" --artifact-name "$ARTIFACT_NAME"
+          python3 restored-client/qa/fetch_candidate.py --run-id "$BUILD_RUN_ID" --artifact-name "$ARTIFACT_NAME" --transport "$ARTIFACT_TRANSPORT"
           sdkmanager 'build-tools;35.0.0' 'platforms;android-36'
           mkdir -p .tools
           keytool -genkeypair -keystore .tools/research-debug.p12 -storetype PKCS12 -alias research -keyalg RSA -keysize 2048 -validity 3650 -dname 'CN=Offline Research, O=Local Development, C=IN' -storepass android -keypass android
@@ -71,10 +84,15 @@ jobs:
             python3 restored-client/qa/run.py
             python3 restored-client/qa/validate.py
       - name: Save client and diagnostic evidence
-        if: always()
+        if: ${{ always() && inputs.artifact_transport != 'draft' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: Luma-source-faithful-offline-client
           path: artifacts/
           if-no-files-found: warn
           retention-days: 14
+      - name: Preserve evidence in the unpublished QA draft
+        if: ${{ always() && inputs.artifact_transport == 'draft' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 restored-client/qa/draft_artifacts.py --artifact-name Luma-source-faithful-offline-client

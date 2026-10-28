@@ -25,13 +25,16 @@ The same owned class exposes `isBundledPreview`: hash-named images under
 asset host `s3.growsolutions.tech` are accepted. The legacy method name is retained.
 `resolveAllowedHost` permits that host for actual theme and DIY package downloads;
 other OkHttp hosts fail with `UnknownHostException`. Android network security also
-restricts system TLS trust to that exact host and forbids cleartext traffic.
+restricts system TLS trust to that host and, when configured, the exact owned AI
+endpoint host. Cleartext traffic is forbidden.
 
 `useBundledOperation` lets the seven specific DIY catalog operations and the
 theme-detail lookup run without the original account/token scheduler. The
 existing bundled loaders and callbacks are retained. `themeDetails` resolves the
 selected actual theme record from the bundled catalog; unknown IDs remain empty.
-Account, billing, reactions and premium entitlement checks are unchanged.
+Account, billing, reactions and subscription state are unchanged. The owner chose
+free pricing for 20 licensed theme IDs in this new app's generated catalog;
+`LICENSED_FREE_THEMES.json` records that separate catalog transformation.
 
 Additional owned adapters preserve source UI/models:
 
@@ -39,7 +42,11 @@ Additional owned adapters preserve source UI/models:
 - `CatalogArtwork`: bounded background decoding of bundled preview images, with
   recycled-cell request tracking and a small bitmap cache.
 - `ReferenceAiPanel`: source Composer controls, internal typing connection,
-  password/editor-change cleanup and explicit unavailable-provider state.
+  password/editor-change cleanup and explicit missing-service state. `AiService`
+  implements owned HTTPS generation requests when a service is configured;
+  no endpoint/key was supplied for the current build.
+- `FreeThemeCollection`: crown navigation to 24 free collection designs (20 newly
+  free licensed themes plus four already free designs), using the source grid.
 - `EmojiGlyph`: Android system Unicode rendering when optional image artwork is absent.
 - `BundledFonts`: original built-in font records, merged with actual incoming
   source records without altering paid or downloaded status.

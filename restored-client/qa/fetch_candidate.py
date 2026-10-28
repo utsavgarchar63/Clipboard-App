@@ -14,6 +14,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--run-id', type=int, required=True)
 parser.add_argument('--artifact-name', choices=['Luma-source-faithful-offline-client', 'Luma-restored-build'],
                     default='Luma-source-faithful-offline-client')
+parser.add_argument('--transport', choices=['actions', 'draft'], default='actions')
 args = parser.parse_args()
 if args.run_id <= 0:
     raise SystemExit('A positive Actions build run ID is required')
@@ -35,21 +36,25 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 run = get('actions/runs/' + str(args.run_id))
-artifacts = get('actions/runs/' + str(args.run_id) + '/artifacts')['artifacts']
-artifact = next((item for item in artifacts if item['name'] == args.artifact_name
-                 and not item['expired']), None)
-if artifact is None:
-    raise SystemExit('The requested run has no retained restored client artifact')
-request = urllib.request.Request(base + 'actions/artifacts/' + str(artifact['id']) + '/zip', headers=headers)
-try:
-    response = urllib.request.build_opener(NoRedirect).open(request, timeout=30)
-except urllib.error.HTTPError as error:
-    if error.code != 302:
-        raise
-    # Never forward the repository token to the signed artifact-storage URL.
-    response = urllib.request.urlopen(error.headers['Location'], timeout=90)
-with response:
-    data = response.read(220 * 1024 * 1024 + 1)
+if args.transport == 'draft':
+    from draft_artifacts import DraftArtifacts
+    data = DraftArtifacts(repository, os.environ['GH_TOKEN']).download(args.run_id, args.artifact_name)
+else:
+    artifacts = get('actions/runs/' + str(args.run_id) + '/artifacts')['artifacts']
+    artifact = next((item for item in artifacts if item['name'] == args.artifact_name
+                     and not item['expired']), None)
+    if artifact is None:
+        raise SystemExit('The requested run has no retained restored client artifact')
+    request = urllib.request.Request(base + 'actions/artifacts/' + str(artifact['id']) + '/zip', headers=headers)
+    try:
+        response = urllib.request.build_opener(NoRedirect).open(request, timeout=30)
+    except urllib.error.HTTPError as error:
+        if error.code != 302:
+            raise
+        # Never forward the repository token to the signed artifact-storage URL.
+        response = urllib.request.urlopen(error.headers['Location'], timeout=90)
+    with response:
+        data = response.read(220 * 1024 * 1024 + 1)
 if len(data) > 220 * 1024 * 1024:
     raise ValueError('Candidate artifact exceeds the expected bound')
 out = ROOT / 'artifacts'
@@ -69,6 +74,7 @@ if not apk.exists():
     raise SystemExit('Build artifact did not contain the expected APK')
 receipt = {'source_run': run['html_url'], 'source_commit': run['head_sha'],
            'source_apk_sha256': hashlib.sha256(apk.read_bytes()).hexdigest(),
+           'artifact_transport': args.transport,
            'reuse_scope': 'Device-only QA; no claim that the source run passed runtime tests'}
 (out / 'TEST_SOURCE.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
 print(json.dumps(receipt, indent=2))

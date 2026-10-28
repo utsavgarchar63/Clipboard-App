@@ -1,8 +1,14 @@
 name: Rebuild recovered client
 on:
   workflow_dispatch:
+    inputs:
+      draft_artifacts:
+        description: Use unpublished draft assets when Actions storage is full
+        required: false
+        type: boolean
+        default: false
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   restore:
@@ -66,6 +72,7 @@ jobs:
           cp .restored-work/client/LICENSED_FREE_THEMES.json artifacts/LICENSED_FREE_THEMES.json
           cp .restored-work/client/SERVICES.json artifacts/SERVICES.json
       - name: Save built candidate for a fresh device runner
+        if: ${{ !inputs.draft_artifacts }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: Luma-restored-build
@@ -94,9 +101,15 @@ jobs:
             artifacts/SERVICES.json
           if-no-files-found: warn
           retention-days: 14
+      - name: Save candidate as an unpublished QA draft
+        if: ${{ inputs.draft_artifacts }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 restored-client/qa/draft_artifacts.py --artifact-name Luma-restored-build
   device:
     needs: restore
     uses: ./.github/workflows/restored-device.yml
     with:
       build_run_id: '${{ github.run_id }}'
       artifact_name: Luma-restored-build
+      artifact_transport: ${{ inputs.draft_artifacts && 'draft' || 'actions' }}
