@@ -12,8 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
-parser.add_argument('--version-code', type=int, default=99)
-parser.add_argument('--version-name', default='2.5.5-luma.3')
+parser.add_argument('--version-code', type=int, default=100)
+parser.add_argument('--version-name', default='2.5.5-luma.4')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -45,6 +45,8 @@ if not summary.get('gif_typing', {}).get('actual_search_key_typing_and_delete'):
     raise SystemExit('Actual GIF search typing must pass before delivery export')
 if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records') != 20 for item in summary['premium']):
     raise SystemExit('Both Premium catalog checks must load source records')
+if len(summary.get('licensed_theme_flow_checks', [])) != 5 or any(not item.get('passed') for item in summary['licensed_theme_flow_checks']):
+    raise SystemExit('Licensed free theme download/apply/typing must pass')
 if (source / 'restored-client-crashes.txt').read_text(encoding='utf-8').strip():
     raise SystemExit('Inspect the nonempty crash record before exporting delivery')
 device = json.loads((source / 'restored-client-qa/device-context.json').read_text(encoding='utf-8'))
@@ -54,7 +56,7 @@ if output.exists():
     raise SystemExit('Choose a new evidence folder to preserve previous deliveries')
 output.mkdir(parents=True)
 for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.json',
-             'theme-acceptance.json', 'diy-tabs.json', 'diy-save-acceptance.json',
+             'theme-acceptance.json', 'licensed-theme-acceptance.json', 'diy-tabs.json', 'diy-save-acceptance.json',
              'device-context.json', 'navigation-acceptance.json', 'keyboard-ai-acceptance.json',
              'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json',
              'search-acceptance.json', 'expressive-keyboard-acceptance.json', 'font-acceptance.json',
@@ -64,7 +66,7 @@ for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.jso
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
              'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',
              'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json', 'OFFLINE_SEARCH.json',
-             'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json']:
+             'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json', 'LICENSED_FREE_THEMES.json', 'SERVICES.json']:
     shutil.copyfile(source / name, output / name)
 shutil.copyfile(source / 'restored-screen-summary.json', output / 'summary.json')
 bootstrap_rebuild = source / 'BOOTSTRAP_REBUILD.json'
@@ -80,7 +82,7 @@ report = {
     'test_details': str(output / 'summary.json'),
     'owned_adapter_rebuild_receipt': 'BOOTSTRAP_REBUILD.json' if bootstrap_rebuild.is_file() else None,
     'composer_key_typing_verified': True, 'gif_search_key_typing_verified': True,
-    'premium_catalog_online_offline_verified': True, 'emoji_missing_artwork_fallback_verified': True,
+    'premium_catalog_online_offline_verified': True, 'licensed_premium_free_apply_verified': True, 'emoji_missing_artwork_fallback_verified': True,
     'live_gif_provider_results_verified': False,
     'branding_checked_screens': [item['screen'] for item in summary.get('branding', []) if item.get('passed')],
     'ai_generation_verified': False, 'full_feature_parity_verified': False,

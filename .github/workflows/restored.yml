@@ -35,6 +35,7 @@ jobs:
           python3 restored-client/prepare.py --reference-root .tools/restoration-reference
           python3 restored-client/cache_previews.py --project .restored-work/client
           python3 restored-client/cache_stickers.py --project .restored-work/client
+          python3 restored-client/qa/verify_catalogs.py --project .restored-work/client
       - name: Build and sign recovered client APK
         run: |
           mkdir -p artifacts
@@ -62,6 +63,8 @@ jobs:
           cp .restored-work/client/BRANDING.json artifacts/BRANDING.json
           cp .restored-work/client/FONT_SUPPORT.json artifacts/FONT_SUPPORT.json
           cp .restored-work/client/EMOJI_FALLBACK.json artifacts/EMOJI_FALLBACK.json
+          cp .restored-work/client/LICENSED_FREE_THEMES.json artifacts/LICENSED_FREE_THEMES.json
+          cp .restored-work/client/SERVICES.json artifacts/SERVICES.json
       - name: Save built candidate for a fresh device runner
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -87,6 +90,8 @@ jobs:
             artifacts/BRANDING.json
             artifacts/FONT_SUPPORT.json
             artifacts/EMOJI_FALLBACK.json
+            artifacts/LICENSED_FREE_THEMES.json
+            artifacts/SERVICES.json
           if-no-files-found: warn
           retention-days: 14
   device:

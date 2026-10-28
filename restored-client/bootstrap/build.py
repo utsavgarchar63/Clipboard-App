@@ -45,6 +45,6 @@ with zipfile.ZipFile(apk, 'a') as archive:
     archive.write(dex / 'classes.dex', name, compress_type=zipfile.ZIP_STORED)
 receipt = {'class': 'com.lumakeys.bootstrap.BootstrapProvider', 'dex': name,
            'sha256': hashlib.sha256((dex / 'classes.dex').read_bytes()).hexdigest(),
-           'scope': 'Verify bundled DIY defaults; named bundled catalog/detail/recommendation operations; public asset DNS/images; original Composer UI with unavailable-provider state; no entitlement changes or simulated AI results'}
+           'scope': 'Verify bundled DIY defaults; named bundled catalog/detail/recommendation operations; public asset DNS/images; original Composer UI and explicit owned HTTPS AI requests (unconfigured by default); licensed catalog pricing is free; no subscription spoofing or simulated AI results'}
 (ROOT / 'artifacts/BOOTSTRAP_DEX.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
 print(json.dumps(receipt, indent=2))

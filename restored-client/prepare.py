@@ -27,6 +27,8 @@ from offline_search import apply as apply_offline_search
 from branding import rebrand_text, finish as finish_branding
 from local_font_support import apply as apply_local_font_support
 from emoji_fallback import apply as apply_emoji_fallback
+from licensed_free_themes import apply as apply_licensed_free_themes
+from services_config import prepare as prepare_services
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -60,8 +62,8 @@ if '\n- so\n' not in settings_text:
     settings_text=settings_text.replace('doNotCompress:\n','doNotCompress:\n- so\n')
     settings.write_text(settings_text,encoding='utf-8')
 settings_text=settings.read_text(encoding='utf-8')
-settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 99',settings_text)
-settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.3',settings_text)
+settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 100',settings_text)
+settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.4',settings_text)
 if version_count!=1 or name_count!=1:raise ValueError('Expected source version metadata')
 settings.write_text(settings_text,encoding='utf-8')
 # Density/ABI splits supply assets omitted from the base APK. Public IDs remain stable.
@@ -94,8 +96,10 @@ for folder in [out/'res',*out.glob('smali*')]:
         if text!=updated:
             file.write_text(updated,encoding='utf-8')
             changes.append(file.relative_to(out).as_posix())
-brand_receipt=finish_branding(out, ROOT/'store/assets/icon-512.png', '2.5.5-luma.3 (99)')
+brand_receipt=finish_branding(out, ROOT/'store/assets/icon-512.png', '2.5.5-luma.4 (100)')
 changes.extend(item['path'] for item in brand_receipt['changes'] if item['path'] not in changes)
+licensed_receipt=apply_licensed_free_themes(out)
+changes.extend(item['path'] for item in licensed_receipt['changes'] if item['path'] not in changes)
 catalog_receipt=apply_offline_catalogs(out)
 changes.extend(item['path'] for item in catalog_receipt['changes'] if item['path'] not in changes)
 diy_receipt=apply_offline_diy(out)
@@ -135,10 +139,17 @@ if not any(child.get(android+'name')=='android.permission.INTERNET' for child in
 application.set(android+'networkSecurityConfig','@xml/luma_network_security')
 application.set(android+'usesCleartextTraffic','false')
 network=out/'res/xml/luma_network_security.xml';network.parent.mkdir(exist_ok=True)
+ai_host=prepare_services(out, ROOT/'.signing/services.json')
 network.write_text('''<network-security-config>
 <base-config cleartextTrafficPermitted="false"><trust-anchors><certificates src="@raw/luma_deny_anchor" /></trust-anchors></base-config>
 <domain-config cleartextTrafficPermitted="false"><domain includeSubdomains="false">s3.growsolutions.tech</domain><trust-anchors><certificates src="system" /></trust-anchors></domain-config>
 </network-security-config>''',encoding='utf-8')
+if ai_host and ai_host!='s3.growsolutions.tech':
+    network_tree=ET.parse(network)
+    domain_config=ET.SubElement(network_tree.getroot(),'domain-config',{'cleartextTrafficPermitted':'false'})
+    ET.SubElement(domain_config,'domain',{'includeSubdomains':'false'}).text=ai_host
+    ET.SubElement(ET.SubElement(domain_config,'trust-anchors'),'certificates',{'src':'system'})
+    ET.indent(network_tree);network_tree.write(network,encoding='utf-8')
 anchor=out/'res/raw/luma_deny_anchor.pem';anchor.parent.mkdir(exist_ok=True)
 shutil.copyfile(ROOT/'restored-client/network/deny-anchor.pem',anchor)
 for name in ['firebase_analytics_collection_enabled','firebase_crashlytics_collection_enabled','firebase_messaging_auto_init_enabled','google_analytics_adid_collection_enabled','com.facebook.sdk.AutoInitEnabled','com.facebook.sdk.AutoLogAppEventsEnabled','com.facebook.sdk.AdvertiserIDCollectionEnabled']:

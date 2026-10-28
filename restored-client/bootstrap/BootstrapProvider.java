@@ -195,6 +195,7 @@ public final class BootstrapProvider extends ContentProvider {
   public boolean onCreate() {
     Context context = getContext();
     if (context == null) return false;
+    FreeThemeCollection.install(context);
     try {
       JSONObject manifest;
       try (InputStream input = context.getAssets().open("luma_bootstrap/manifest.json")) {

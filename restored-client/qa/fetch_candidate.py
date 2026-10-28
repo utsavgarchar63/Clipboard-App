@@ -56,7 +56,7 @@ out = ROOT / 'artifacts'
 out.mkdir(exist_ok=True)
 allowed = {'LumaKeyboard-restored-offline-debug.apk', 'RESTORATION.json', 'TEMPLATE.json',
            'PREVIEW_CACHE.json', 'OFFLINE_CATALOGS.json', 'APK_STRUCTURE.json', 'BOOTSTRAP.json', 'BOOTSTRAP_DEX.json', 'OFFLINE_TRANSPORT.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json',
-           'OFFLINE_STORE.json', 'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json', 'OFFLINE_SEARCH.json', 'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json', 'BOOTSTRAP_REBUILD.json'}
+           'OFFLINE_STORE.json', 'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json', 'OFFLINE_SEARCH.json', 'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json', 'BOOTSTRAP_REBUILD.json', 'LICENSED_FREE_THEMES.json', 'SERVICES.json'}
 with zipfile.ZipFile(io.BytesIO(data)) as archive:
     for item in archive.infolist():
         if item.filename not in allowed:

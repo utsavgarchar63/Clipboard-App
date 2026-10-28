@@ -184,6 +184,7 @@ public final class ClientInstrumentation extends Instrumentation {
       }
       thumbnailNavigation();
       themeFlow();
+      themeFlow("67c5aa2c84bf7a4b625f3640", "happy_easter", "licensed-theme-acceptance.json", "licensed-", true);
       diySaveFlow();
       stickerPackFlow();
       localKeyboardPanels();
@@ -252,7 +253,9 @@ public final class ClientInstrumentation extends Instrumentation {
       Activity about = activity;
       java.util.ArrayList<String> labels = new java.util.ArrayList<>();
       runOnMainSync(() -> visibleLabels(about.getWindow().getDecorView(), labels));
-      if (!labels.toString().contains("2.5.5-luma.3 (99)")) throw new AssertionError("About does not identify build 99: " + labels);
+      android.content.pm.PackageInfo identity = getTargetContext().getPackageManager().getPackageInfo(getTargetContext().getPackageName(), 0);
+      String expected = identity.versionName + " (" + identity.getLongVersionCode() + ")";
+      if (!labels.toString().contains(expected)) throw new AssertionError("About does not identify " + expected + ": " + labels);
       String label = getTargetContext().getApplicationInfo().loadLabel(getTargetContext().getPackageManager()).toString();
       if (!label.equals("Luma Keyboard")) throw new AssertionError("Wrong application label: " + label);
       inspectBranding(about, "about");
@@ -281,12 +284,9 @@ public final class ClientInstrumentation extends Instrumentation {
         runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
         activity = await(name);
         Activity home = activity;
-        tapView(activityView(home, "navigation_themes"));
+        // The actual top crown must route to the free collection, not a paywall.
         SystemClock.sleep(1000);
-        View[] premium = new View[1];
-        runOnMainSync(() -> premium[0] = visibleText(home.getWindow().getDecorView(), "Premium"));
-        if (premium[0] == null) throw new AssertionError("Premium category chip is missing");
-        tapView(premium[0]);
+        tapView(activityView(home, "ivPremium"));
         int[] count = {-1};
         long until = SystemClock.uptimeMillis() + 10000;
         do {
@@ -302,6 +302,23 @@ public final class ClientInstrumentation extends Instrumentation {
         } while (SystemClock.uptimeMillis() < until);
         if (count[0] != 20) throw new AssertionError("Premium should show 20 source-flagged records, got " + count[0]);
         check.put("source_premium_records", count[0]);
+        try (java.io.InputStream input = getTargetContext().getAssets().open("themes_static.json")) {
+          java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+          byte[] buffer = new byte[8192]; int size;
+          while ((size = input.read(buffer)) != -1) bytes.write(buffer, 0, size);
+          JSONArray records = new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8)).getJSONArray("data");
+          int free = 0;
+          for (int i = 0; i < records.length(); i++) {
+            JSONObject record = records.getJSONObject(i);
+            if (!record.getJSONArray("category").toString().contains("65d48ce3a7a2e90d9190ccdf")) continue;
+            if (record.optBoolean("isPremium") || record.optBoolean("isAdminPremium") || record.optBoolean("isFreeDailyPaid"))
+              throw new AssertionError("Licensed design is still paywalled: " + record.getString("_id"));
+            free++;
+          }
+          if (free != 20) throw new AssertionError("Expected 20 free licensed designs, got " + free);
+          check.put("licensed_free_records", free);
+        }
+        check.put("crown_opens_free_collection", true);
         check.put("purchases_or_entitlements_simulated", false);
         check.put("passed", true);
         capture("premium-catalog-" + (offline ? "offline" : "online"));
@@ -601,10 +618,13 @@ public final class ClientInstrumentation extends Instrumentation {
   }
 
   private void themeFlow() throws Exception {
+    themeFlow("67985da8e78891c5389666a4", "ramadan_theme", "theme-acceptance.json", "", false);
+  }
+
+  private void themeFlow(String id, String selectedName, String reportName, String prefix, boolean licensed) throws Exception {
     JSONArray checks = new JSONArray();
     Activity detail = null;
     try {
-      String id = "67985da8e78891c5389666a4";
       String detailClass = "com.grow.fotoaikeyboard.presentation.theme_details.views.ThemeDetailsActivity";
       Class<?> target = Class.forName(detailClass, true, getTargetContext().getClassLoader());
       Intent intent = new Intent(getTargetContext(), target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -617,9 +637,14 @@ public final class ClientInstrumentation extends Instrumentation {
         SystemClock.sleep(150);
       Object metadata = detail.getClass().getField("Oooo00o").get(detail);
       if (metadata == null) throw new AssertionError("Theme details did not load from the bundled catalog");
+      if (licensed) {
+        if (!Boolean.FALSE.equals(metadata.getClass().getMethod("isPremium").invoke(metadata)))
+          throw new AssertionError("Licensed theme detail still requires Premium");
+        addFlowCheck(checks, "licensed source design is free in detail metadata", true);
+      }
       awaitThemeReady(detail);
       addFlowCheck(checks, "selected theme metadata loaded", true);
-      capture("theme-detail");
+      capture(prefix + "theme-detail");
       Object binding = detail.getClass().getField("OooOo0o").get(detail);
       Object downloadBinding = binding.getClass().getField("OyIbF7L6XB").get(binding);
       View download = (View) downloadBinding.getClass().getField("eyd3OXAZgV").get(downloadBinding);
@@ -635,7 +660,7 @@ public final class ClientInstrumentation extends Instrumentation {
         SystemClock.sleep(250);
       }
       if (downloaded == null) {
-        capture("theme-download-failure");
+        capture(prefix + "theme-download-failure");
         throw new AssertionError("Public theme package did not finish download/extraction/database registration");
       }
       String path = (String) downloaded.getClass().getMethod("getThemePath").invoke(downloaded);
@@ -654,7 +679,7 @@ public final class ClientInstrumentation extends Instrumentation {
       Class<?> preferences = Class.forName("com.grow.fotoaikeyboard.o00ooo0o.o0O00O0o", true, getTargetContext().getClassLoader());
       String selected = String.valueOf(preferences.getMethod("Wja3o2vx62", Object.class, String.class)
           .invoke(null, "", "pref_theme_model"));
-      if (!selected.contains("ramadan_theme") || !selected.contains("theme_path"))
+      if (!selected.contains(selectedName) || !selected.contains("theme_path"))
         throw new AssertionError("Apply did not select the downloaded theme: " + selected);
       addFlowCheck(checks, "original apply flow selected downloaded theme", true);
       String editorClass = "com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
@@ -675,7 +700,7 @@ public final class ClientInstrumentation extends Instrumentation {
       expect(editor, "");
       addFlowCheck(checks, "typing and deletion work after theme application", true);
       setEditor(editor, InputType.TYPE_CLASS_TEXT, "Make every tap yours.");
-      capture("applied-theme-keyboard");
+      capture(prefix + "applied-theme-keyboard");
       runOnMainSync(editorActivity::finish);
     } catch (Throwable error) {
       JSONObject failed = new JSONObject();
@@ -683,9 +708,9 @@ public final class ClientInstrumentation extends Instrumentation {
       failed.put("passed", false);
       failed.put("error", android.util.Log.getStackTraceString(error));
       checks.put(failed);
-      capture("theme-flow-failure");
+      capture(prefix + "theme-flow-failure");
     } finally {
-      write("theme-acceptance.json", checks.toString(2));
+      write(reportName, checks.toString(2));
       if (detail != null) {
         Activity done = detail;
         runOnMainSync(done::finish);
@@ -1331,7 +1356,6 @@ public final class ClientInstrumentation extends Instrumentation {
     item.put("check", name);
     item.put("passed", passed);
     checks.put(item);
-    write("theme-acceptance.json", checks.toString(2));
   }
 
   private JSONObject templateState() throws Exception {

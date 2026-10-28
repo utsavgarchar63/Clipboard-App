@@ -29,6 +29,10 @@ public final class ReferenceAiPanel {
   private boolean previousFontMode;
   private EditorInfo openedEditor;
   private int typingMinimumHeight;
+  private AiService request;
+  private int requestVersion;
+  private String generatedText;
+  private boolean sending;
 
   private ReferenceAiPanel(View root, InputMethodService ime) {
     this.root = root;
@@ -193,13 +197,13 @@ public final class ReferenceAiPanel {
         field.setOnFocusChangeListener((v, focused) -> { if (focused) beginTyping(field); });
       }
       click("iv_composer_back", v -> close());
-      click("iv_composer_info", v -> unavailable());
-      click("btn_composer_generate", v -> unavailable());
+      click("iv_composer_info", v -> android.widget.Toast.makeText(root.getContext(),
+          "Generate sends only this draft to the configured AI service. Review before inserting. Password fields are excluded.",
+          android.widget.Toast.LENGTH_LONG).show());
+      click("btn_composer_generate", v -> generate());
       click("tv_composer_retry_error", v -> showInput());
       click("tv_composer_retry_no_internet", v -> showInput());
-      click("tv_composer_refresh", v -> unavailable());
-      // No provider/account is configured. In particular, no original service
-      // credential, canned result, invented quota or purchase state is used.
+      click("tv_composer_refresh", v -> generate());
       click("tv_composer_insert", v -> insertResult());
       choices("tv_composer_format", new String[] {"Standard", "Rewrite", "Shorten", "Expand", "Fix grammar"});
       choices("tv_composer_tone", new String[] {"Polite", "Friendly", "Professional", "Casual"});
@@ -295,12 +299,15 @@ public final class ReferenceAiPanel {
   }
 
   private void showInput() {
+    generatedText = null;
+    View result = view("tv_composer_result");
+    if (result instanceof TextView) ((TextView) result).setText("");
     for (String state : new String[] {"loading", "output", "no_internet", "limit", "error"})
       visible("con_composer_" + state + "_state", false);
     visible("con_composer_input_state", true);
   }
 
-  private void unavailable() {
+  private void failure(String message) {
     endTyping();
     visible("clLayKeyboard", false);
     showInput();
@@ -308,19 +315,71 @@ public final class ReferenceAiPanel {
     visible("con_composer_error_state", true);
     View hint = view("tv_composer_error_hint");
     if (hint instanceof TextView)
-      ((TextView) hint).setText("AI is currently unavailable. Your text has not been sent.");
+      ((TextView) hint).setText(message);
+  }
+
+  private String selection(String name, String fallback) {
+    View value = view(name);
+    return value instanceof TextView ? ((TextView) value).getText().toString() : fallback;
+  }
+
+  private void generate() {
+    if (sending || sensitiveEditor() || openedEditor != serviceInfo(ime)) return;
+    View field = view("et_composer_input");
+    String input = field instanceof EditText ? ((EditText) field).getText().toString().trim() : "";
+    if (input.isEmpty() || input.length() > AiService.MAX_TEXT) {
+      if (field instanceof EditText) ((EditText) field).setError("Enter 1–4000 characters.");
+      return;
+    }
+    final AiService client;
+    try { client = AiService.configured(root.getContext()); }
+    catch (Exception error) { failure("AI service configuration is invalid. Your text has not been sent."); return; }
+    if (client == null) { failure("AI service is not set up yet. Your text has not been sent."); return; }
+    endTyping();
+    visible("clLayKeyboard", false);
+    showInput(); visible("con_composer_input_state", false); visible("con_composer_loading_state", true);
+    final int version = ++requestVersion;
+    final EditorInfo editor = openedEditor;
+    String format = selection("tv_composer_format", "Standard");
+    String tone = selection("tv_composer_tone", "Polite");
+    request = client; sending = true;
+    new Thread(() -> {
+      String answer = null;
+      String problem = null;
+      try { answer = client.compose(input, format, tone); }
+      catch (Exception error) { problem = "AI request failed. Check your connection and try again."; }
+      final String result = answer;
+      final String error = problem;
+      root.post(() -> {
+        if (version != requestVersion || editor != serviceInfo(ime) || sensitiveEditor()
+            || composer == null || !composer.isShown()) return;
+        request = null; sending = false;
+        if (error != null) { failure(error); return; }
+        showInput(); visible("con_composer_input_state", false); visible("con_composer_output_state", true);
+        generatedText = result;
+        View output = view("tv_composer_result");
+        if (output instanceof TextView) ((TextView) output).setText(result);
+      });
+    }, "LumaComposerRequest").start();
   }
 
   private void insertResult() {
     View result = view("tv_composer_result");
     InputConnection connection = ime.getCurrentInputConnection();
-    if (result instanceof TextView && connection != null && ((TextView) result).length() > 0) {
-      connection.commitText(((TextView) result).getText(), 1);
+    if (!sensitiveEditor() && openedEditor == serviceInfo(ime) && generatedText != null
+        && result instanceof TextView && connection != null && ((TextView) result).length() > 0) {
+      connection.commitText(generatedText, 1);
       close();
     }
   }
 
   private void close() {
+    requestVersion++;
+    if (request != null) request.cancel();
+    request = null; sending = false;
+    generatedText = null;
+    View result = view("tv_composer_result");
+    if (result instanceof TextView) ((TextView) result).setText("");
     endTyping();
     openedEditor = null;
     if (composer != null) composer.animate().cancel();

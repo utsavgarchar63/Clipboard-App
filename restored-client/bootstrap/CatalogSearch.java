@@ -80,7 +80,6 @@ public final class CatalogSearch {
       Object items = model.getClass().getField("OooOoO").get(model);
       if (!(items instanceof Collection)) return matches;
       boolean all = category == null || category.isEmpty() || category.equals("669e53b1d2993209fd292282");
-      boolean premium = "65d48ce3a7a2e90d9190ccdf".equals(category);
       String search = normalize(query);
       for (Object item : (Collection<?>) items) {
         String name = normalize(item.getClass().getMethod("getName").invoke(item));
@@ -88,9 +87,7 @@ public final class CatalogSearch {
         if (!search.isEmpty()) for (String token : search.split(" "))
           if (!name.contains(token)) { textMatches = false; break; }
         if (!textMatches) continue;
-        if (premium) {
-          if (!Boolean.TRUE.equals(item.getClass().getMethod("isPremium").invoke(item))) continue;
-        } else if (!all && !sourceFieldMatches(item, "getCategory", category)) continue;
+        if (!all && !sourceFieldMatches(item, "getCategory", category)) continue;
         if (color != null && !color.isEmpty() && !sourceFieldMatches(item, "getColor", color)) continue;
         matches.add(item);
       }
