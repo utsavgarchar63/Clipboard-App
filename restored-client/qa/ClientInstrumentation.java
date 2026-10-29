@@ -75,9 +75,8 @@ public final class ClientInstrumentation extends Instrumentation {
       // Exercise the reported input regressions first. Stop with their evidence
       // on failure instead of spending minutes on unrelated catalog navigation.
       keyboardAiPanel();
-      fontKeyboardAcceptance();
       gifTypingAcceptance();
-      for (String report : new String[] {"keyboard-ai-acceptance.json", "font-acceptance.json", "gif-typing-acceptance.json"}) {
+      for (String report : new String[] {"keyboard-ai-acceptance.json", "gif-typing-acceptance.json"}) {
         JSONObject inputCheck = new JSONObject(new String(java.nio.file.Files.readAllBytes(
             new File(output, report).toPath()), StandardCharsets.UTF_8));
         if (!inputCheck.optBoolean("passed")) {
@@ -94,6 +93,13 @@ public final class ClientInstrumentation extends Instrumentation {
           result.putString("stream", "FAIL: inspect premium-acceptance.json");
           finish(Activity.RESULT_CANCELED, result); return;
         }
+      }
+      fontKeyboardAcceptance();
+      JSONObject fontCheck = new JSONObject(new String(java.nio.file.Files.readAllBytes(
+          new File(output, "font-acceptance.json").toPath()), StandardCharsets.UTF_8));
+      if (!fontCheck.optBoolean("passed")) {
+        result.putString("stream", "FAIL: inspect font-acceptance.json");
+        finish(Activity.RESULT_CANCELED, result); return;
       }
       String[][] screens = {
         {"home", "com.grow.fotoaikeyboard.activity.HomeActivity"},
@@ -601,7 +607,13 @@ public final class ClientInstrumentation extends Instrumentation {
     long until = SystemClock.uptimeMillis() + 8000;
     do {
       View root = keyboardRoot();
-      runOnMainSync(() -> choice[0] = visibleText(root, text));
+      runOnMainSync(() -> {
+        View target = visibleText(root, text);
+        while (target != null && target != root && !target.hasOnClickListeners())
+          target = target.getParent() instanceof View ? (View) target.getParent() : null;
+        choice[0] = target != null && target.hasOnClickListeners() && target.isEnabled()
+            && target.isShown() && target.getAlpha() >= 0.99f ? target : null;
+      });
       if (choice[0] != null) return choice[0];
       SystemClock.sleep(150);
     } while (SystemClock.uptimeMillis() < until);
@@ -1379,12 +1391,20 @@ public final class ClientInstrumentation extends Instrumentation {
   }
 
   private void tapPoint(float x, float y) {
-    long now = SystemClock.uptimeMillis();
-    MotionEvent down = MotionEvent.obtain(now, now, MotionEvent.ACTION_DOWN, x, y, 0);
-    MotionEvent up = MotionEvent.obtain(now, now + 50, MotionEvent.ACTION_UP, x, y, 0);
-    down.setSource(InputDevice.SOURCE_TOUCHSCREEN); up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
-    getUiAutomation().injectInputEvent(down, true); getUiAutomation().injectInputEvent(up, true);
-    down.recycle(); up.recycle();
+    long downTime = SystemClock.uptimeMillis();
+    MotionEvent down = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, x, y, 0);
+    down.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+    boolean accepted = getUiAutomation().injectInputEvent(down, true);
+    down.recycle();
+    if (!accepted) throw new AssertionError("Touch DOWN was rejected");
+    // Use actual elapsed contact time. A future-dated UP injected immediately
+    // can put the next gesture's DOWN before that UP in event-time order.
+    SystemClock.sleep(50);
+    MotionEvent up = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y, 0);
+    up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+    accepted = getUiAutomation().injectInputEvent(up, true);
+    up.recycle();
+    if (!accepted) throw new AssertionError("Touch UP was rejected");
   }
 
   private void diySaveFlow() throws Exception {
@@ -2008,17 +2028,7 @@ public final class ClientInstrumentation extends Instrumentation {
           }
         });
     if (error[0] != null) throw new Exception("Could not locate source key " + code, error[0]);
-    long time = SystemClock.uptimeMillis();
-    MotionEvent down =
-        MotionEvent.obtain(time, time, MotionEvent.ACTION_DOWN, point[0], point[1], 0);
-    down.setSource(InputDevice.SOURCE_TOUCHSCREEN);
-    MotionEvent up =
-        MotionEvent.obtain(time, time + 40, MotionEvent.ACTION_UP, point[0], point[1], 0);
-    up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
-    getUiAutomation().injectInputEvent(down, true);
-    getUiAutomation().injectInputEvent(up, true);
-    down.recycle();
-    up.recycle();
+    tapPoint(point[0], point[1]);
     SystemClock.sleep(220);
   }
 
