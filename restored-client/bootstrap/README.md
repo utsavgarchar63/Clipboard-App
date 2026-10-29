@@ -47,6 +47,11 @@ Additional owned adapters preserve source UI/models:
   no endpoint/key was supplied for the current build.
 - `FreeThemeCollection`: crown navigation to 24 free collection designs (20 newly
   free licensed themes plus four already free designs), using the source grid.
+- `OwnedThemes`: checksum-verified installation of the two bundled My Themes packs
+  into private `files/OwnedThemes`, then source Room entity registration. The
+  existing detail screen and Apply callback select the packs. Installation runs
+  on a single worker; lifecycle binding returns to the main thread. ZIP paths,
+  expanded size and entry count are bounded; saved DIY themes are preserved.
 - `EmojiGlyph`: Android system Unicode rendering when optional image artwork is absent.
 - `BundledFonts`: original built-in font records, merged with actual incoming
   source records without altering paid or downloaded status.

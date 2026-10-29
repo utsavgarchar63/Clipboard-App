@@ -760,10 +760,31 @@ public final class ClientInstrumentation extends Instrumentation {
       runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
       home = await(name); Activity current = home;
       runOnMainSync(() -> activityView(current, "navigation_themes").performClick());
+      // Wait for the initial All catalog to bind before taking a category's
+      // touch target. An attaching RecyclerView can replace that first holder.
+      int[] initial={0}; Throwable[] initialProblem=new Throwable[1];
+      long initialUntil=SystemClock.uptimeMillis()+10000;
+      do {
+        runOnMainSync(() -> {try {
+          View grid=activityView(current,"rvThemes");
+          Object adapter=grid.getClass().getMethod("getAdapter").invoke(grid);
+          initial[0]=adapter==null?0:(Integer)adapter.getClass().getMethod("getItemCount").invoke(adapter);
+        } catch(Throwable error) {initialProblem[0]=error;} });
+        if(initialProblem[0]!=null) throw new Exception("Cannot await initial Themes catalog",initialProblem[0]);
+        if(initial[0]==231) break;
+        SystemClock.sleep(100);
+      } while(SystemClock.uptimeMillis()<initialUntil);
+      if(initial[0]!=231) throw new AssertionError("Initial Themes catalog did not bind: "+initial[0]);
+      SystemClock.sleep(500);
       View[] chip = new View[1];
       long until = SystemClock.uptimeMillis()+10000;
       do {
-        runOnMainSync(() -> chip[0] = visibleText(current.getWindow().getDecorView(), "My Themes"));
+        runOnMainSync(() -> {
+          View target=visibleText(current.getWindow().getDecorView(), "My Themes");
+          while(target!=null && !target.hasOnClickListeners())
+            target=target.getParent() instanceof View?(View)target.getParent():null;
+          chip[0]=target!=null && target.isShown() && target.isEnabled() && target.getAlpha()>=0.99f?target:null;
+        });
         if (chip[0] != null) break;
         SystemClock.sleep(100);
       } while (SystemClock.uptimeMillis()<until);
@@ -783,7 +804,8 @@ public final class ClientInstrumentation extends Instrumentation {
         if(count[0]==2 && loaded[0]==2) break;
         SystemClock.sleep(100);
       } while(SystemClock.uptimeMillis()<until);
-      if(count[0]!=2 || loaded[0]!=2) throw new AssertionError("Two actual owned theme previews did not load");
+      result.put("observed_grid_items",count[0]);result.put("observed_matching_previews",loaded[0]);
+      if(count[0]!=2 || loaded[0]!=2) throw new AssertionError("Two actual owned theme previews did not load: items="+count[0]+", matching="+loaded[0]);
       result.put("tab_items",count[0]); result.put("previews_match_pack_assets",loaded[0]);
       result.put("offline",true); capture("my-themes-tab");
       runOnMainSync(current::finish);home=null;

@@ -56,17 +56,20 @@ diy_save = json.loads((folder / 'diy-save-acceptance.json').read_text(encoding='
 if len(themes) != 4 or len(diy_save) != 2 or any(not item.get('passed') for item in themes + diy_save):
     raise SystemExit('Actual theme download/apply/typing and DIY Save/typing must pass before listing export')
 out = ROOT / 'store/screenshots/phone'
+owned = summary.get('my_themes', {})
+if not owned.get('passed') or len(owned.get('themes', [])) != 2 or any(not item.get('offline_apply_and_typing') for item in owned['themes']):
+    raise SystemExit('Owned theme Apply/typing must pass before exporting their screenshots')
 out.mkdir(parents=True, exist_ok=True)
 profile = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
 exports = []
 for source_name, target_name in [
-    ('applied-theme-keyboard.png', '01-keyboard.png'),
+    ('owned-golden_claw_v1-applied-theme-keyboard.png', '01-keyboard.png'),
     ('catalog-themes.png', '02-themes.png'),
     ('diy.png', '03-customization.png'),
     ('typing.png', '04-typing-settings.png'),
     ('languages.png', '05-languages.png'),
-    ('catalog-home.png', '06-home.png'),
-    ('keyboard.png', '07-luma-classic.png'),
+    ('my-themes-tab.png', '06-home.png'),
+    ('owned-web_weaver_v1-applied-theme-keyboard.png', '07-luma-classic.png'),
     ('saved-diy-keyboard.png', '08-saved-customization.png'),
 ]:
     source = folder / source_name

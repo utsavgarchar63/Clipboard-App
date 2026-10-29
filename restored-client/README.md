@@ -42,6 +42,16 @@ archive remains identified as `Default` to match the source bootstrap contract.
 `TEMPLATE.json` records its hash. Format validation is separate from the device
 check that confirms the selected model and extracted portrait/landscape keys.
 
+`themes/my-themes/` supplies two generated ready designs, Golden Claw and Web
+Weaver, under **Themes → My Themes**. `owned_themes.py` validates and packages
+their 82-file archives and previews. `OwnedThemes.java` installs these immutable
+packs into private storage and registers them through the source Room DAO, using
+the original detail/Apply controls. User-created DIY themes are outside that
+directory. `OWNED_THEMES.json` records package integrity; separate device checks
+require both actual previews and both offline Apply/type/delete flows.
+The background prompts and original PNGs are preserved with the packs. These
+are ready assets; no in-app image-generation endpoint is added.
+
 `offline_catalogs.py` changes the Home/Themes fragments and render observers to execute
 their existing bundled JSON loaders without a network prerequisite. It suppresses
 the corresponding remote refresh calls. It does not change global connectivity,

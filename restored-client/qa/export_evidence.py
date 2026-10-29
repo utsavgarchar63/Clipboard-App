@@ -47,6 +47,9 @@ if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records'
     raise SystemExit('Both Premium catalog checks must load source records')
 if len(summary.get('licensed_theme_flow_checks', [])) != 5 or any(not item.get('passed') for item in summary['licensed_theme_flow_checks']):
     raise SystemExit('Licensed free theme download/apply/typing must pass')
+owned = summary.get('my_themes', {})
+if not owned.get('passed') or owned.get('tab_items') != 2 or owned.get('previews_match_pack_assets') != 2 or len(owned.get('themes', [])) != 2 or any(not item.get('offline_apply_and_typing') or item.get('installed_files') != 82 for item in owned['themes']):
+    raise SystemExit('Both owned themes must pass actual offline previews, Apply and typing')
 if (source / 'restored-client-crashes.txt').read_text(encoding='utf-8').strip():
     raise SystemExit('Inspect the nonempty crash record before exporting delivery')
 device = json.loads((source / 'restored-client-qa/device-context.json').read_text(encoding='utf-8'))
@@ -89,6 +92,7 @@ report = {
     'test_details': str(output / 'summary.json'),
     'owned_adapter_rebuild_receipt': 'BOOTSTRAP_REBUILD.json' if bootstrap_rebuild.is_file() else None,
     'composer_key_typing_verified': True, 'gif_search_key_typing_verified': True,
+    'my_themes_offline_apply_typing_verified': True, 'owned_ready_themes': 2,
     'premium_catalog_online_offline_verified': True, 'licensed_premium_free_apply_verified': True, 'emoji_missing_artwork_fallback_verified': True,
     'live_gif_provider_results_verified': False,
     'branding_checked_screens': [item['screen'] for item in summary.get('branding', []) if item.get('passed')],
