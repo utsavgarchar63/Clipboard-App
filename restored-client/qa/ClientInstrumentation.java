@@ -85,6 +85,16 @@ public final class ClientInstrumentation extends Instrumentation {
           finish(Activity.RESULT_CANCELED, result); return;
         }
       }
+      premiumCatalogAcceptance();
+      JSONArray premiumChecks = new JSONArray(new String(java.nio.file.Files.readAllBytes(
+          new File(output, "premium-acceptance.json").toPath()), StandardCharsets.UTF_8));
+      if (premiumChecks.length() != 2) throw new AssertionError("Incomplete Premium checks");
+      for (int index = 0; index < premiumChecks.length(); index++) {
+        if (!premiumChecks.getJSONObject(index).optBoolean("passed")) {
+          result.putString("stream", "FAIL: inspect premium-acceptance.json");
+          finish(Activity.RESULT_CANCELED, result); return;
+        }
+      }
       String[][] screens = {
         {"home", "com.grow.fotoaikeyboard.activity.HomeActivity"},
         {"settings", "com.grow.fotoaikeyboard.presentation.setting.SettingActivity"},
@@ -190,7 +200,6 @@ public final class ClientInstrumentation extends Instrumentation {
       localKeyboardPanels();
       searchAcceptance();
       expressiveKeyboardAcceptance();
-      premiumCatalogAcceptance();
       aboutIdentityAcceptance();
       result.putString(
           "stream",
@@ -293,6 +302,7 @@ public final class ClientInstrumentation extends Instrumentation {
         tapView(activityView(home, "ivPremium"));
         int[] count = {-1};
         int[] sharp = {0};
+        Throwable[] previewFailure = new Throwable[1];
         long until = SystemClock.uptimeMillis() + 10000;
         do {
           runOnMainSync(() -> {
@@ -301,8 +311,9 @@ public final class ClientInstrumentation extends Instrumentation {
               Object adapter = grid.getClass().getMethod("getAdapter").invoke(grid);
               count[0] = adapter == null ? -1 : (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
               sharp[0] = verifiedThemePreviews(grid, expectedPreviews);
-            } catch (Exception error) { throw new IllegalStateException(error); }
+            } catch (Throwable error) { previewFailure[0] = error; }
           });
+          if (previewFailure[0] != null) throw new Exception("Cannot inspect visible theme previews", previewFailure[0]);
           if (count[0] == 24 && sharp[0] >= 6) break;
           SystemClock.sleep(150);
         } while (SystemClock.uptimeMillis() < until);
@@ -1628,7 +1639,10 @@ public final class ClientInstrumentation extends Instrumentation {
     int count = 0;
     for (int index = 0; index < ((ViewGroup) grid).getChildCount(); index++) {
       View child = ((ViewGroup) grid).getChildAt(index);
-      int position = (Integer) grid.getClass().getMethod("getChildAdapterPosition", View.class).invoke(grid, child);
+      // This R8 build renamed RecyclerView.getChildViewHolderInt to OooOooo.
+      Object holder = grid.getClass().getMethod("OooOooo", View.class).invoke(null, child);
+      if (holder == null) continue;
+      int position = (Integer) holder.getClass().getMethod("getBindingAdapterPosition").invoke(holder);
       if (position < 0 || position >= items.size()) continue;
       View view = child.findViewById(id);
       if (!(view instanceof ImageView) || !view.isShown()) continue;

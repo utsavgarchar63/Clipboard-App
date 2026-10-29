@@ -36,7 +36,7 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
         # Keep bounded, synthetic input-test results in the run log as well as
         # artifacts, so an input regression can be diagnosed without a full APK
         # transfer. No personal editor content or provider credentials are used.
-        for name in ['font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json']:
+        for name in ['font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json']:
             report = out / 'restored-client-qa' / name
             if report.is_file() and report.stat().st_size <= 65536:
                 print(name + ':\n' + report.read_text(encoding='utf8'), flush=True)
@@ -49,5 +49,8 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
             with (out / name).open('w', encoding='utf-8') as diagnostic:
                 subprocess.run(prefix + command, stdout=diagnostic, stderr=subprocess.STDOUT,
                     timeout=30, check=False)
+        crash_report = out / 'restored-client-crashes.txt'
+        if crash_report.is_file() and crash_report.stat().st_size <= 65536:
+            print('Crash-buffer evidence:\n' + crash_report.read_text(encoding='utf8'), flush=True)
 if timed_out:
     raise SystemExit('Client inspection timed out. Partial evidence was preserved.')
