@@ -9,6 +9,12 @@ if not adb:
     raise SystemExit('adb is required')
 prefix = [adb, '-s', 'emulator-5554']
 out = ROOT / 'artifacts'
+# The disposable API 30 Google APIs image can leave its Pixel Launcher ANR
+# dialog above the foreground client after the probe. It blocked focus in run
+# 40860229281. Close that observed emulator package before tests; retain all
+# client focus/crash assertions and do not dismiss application error dialogs.
+subprocess.run(prefix + ['shell', 'am', 'force-stop',
+    'com.google.android.apps.nexuslauncher'], capture_output=True, timeout=20, check=True)
 # Content downloads are exercised against the specifically allowed public asset
 # host. Initial onboarding observation still runs with radio/network disabled.
 for command in [['shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'],
