@@ -90,7 +90,7 @@ draft in this repository; the workflow never publishes or deletes a release.
 `preview_cache_run_id` optionally reuses artwork from an earlier owned build only
 after checking every image's size and SHA-256. Generated catalog changes remain
 intact. **Rebuild owned client adapters** can use `artifact_transport=draft` and a
-build-103-or-later base; its payload comparison prevents changes to source DEX,
+build-105-or-later base; its payload comparison prevents changes to source DEX,
 resources, catalogs or native libraries.
 
 Older generated folders and deliveries retain the recipes used when they were
@@ -141,7 +141,10 @@ named device checks; no live AI/GIF results or purchases are simulated.
 threads with bounded dimensions and a 16 MB cache. Request tokens protect recycled
 cells from late results; GIF animation and public remote assets retain the source
 pipeline. This prevents a small intermediate thumbnail becoming the final theme
-grid image. The catalog check requires at least six grid bitmaps at usable resolution.
+grid image. The Premium check matches at least six visible row bitmaps pixel-for-pixel to
+their own bundled catalog assets; a large loading bitmap cannot count as content.
+Ten known reference loading/default designs are replaced by neutral keyboard
+vectors through their original drawable IDs.
 
 `BundledFonts` immediately binds the original Default/Circles/Lovely records and
 merges incoming source records by ID. The original adapter is initialized before

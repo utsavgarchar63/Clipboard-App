@@ -277,6 +277,7 @@ public final class ClientInstrumentation extends Instrumentation {
     for (boolean offline : new boolean[] {false, true}) {
       Activity activity = null;
       JSONObject check = new JSONObject(); check.put("offline", offline);
+      java.util.Map<String, Bitmap> expectedPreviews = new java.util.HashMap<>();
       try {
         shell("cmd connectivity airplane-mode " + (offline ? "enable" : "disable"));
         shell("svc wifi " + (offline ? "disable" : "enable"));
@@ -299,8 +300,8 @@ public final class ClientInstrumentation extends Instrumentation {
               View grid = activityView(home, "rvThemes");
               Object adapter = grid.getClass().getMethod("getAdapter").invoke(grid);
               count[0] = adapter == null ? -1 : (Integer) adapter.getClass().getMethod("getItemCount").invoke(adapter);
-              sharp[0] = gridResolutionPreviews(grid);
-            } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+              sharp[0] = verifiedThemePreviews(grid, expectedPreviews);
+            } catch (Exception error) { throw new IllegalStateException(error); }
           });
           if (count[0] == 24 && sharp[0] >= 6) break;
           SystemClock.sleep(150);
@@ -309,6 +310,7 @@ public final class ClientInstrumentation extends Instrumentation {
         if (sharp[0] < 6) throw new AssertionError("Premium thumbnails did not finish loading: " + sharp[0]);
         check.put("collection_records", count[0]);
         check.put("grid_resolution_previews", sharp[0]);
+        check.put("visible_previews_match_catalog_assets", true);
         JSONArray licensedIds = assetJson("luma_free_themes.json").getJSONArray("theme_ids");
         java.util.Set<String> licensed = new java.util.HashSet<>();
         for (int i = 0; i < licensedIds.length(); i++) licensed.add(licensedIds.getString(i));
@@ -337,6 +339,7 @@ public final class ClientInstrumentation extends Instrumentation {
         check.put("passed", false); check.put("error", android.util.Log.getStackTraceString(error));
         capture("premium-catalog-failure");
       } finally {
+        for (Bitmap preview : expectedPreviews.values()) preview.recycle();
         checks.put(check); write("premium-acceptance.json", checks.toString(2));
         if (activity != null) { Activity done = activity; runOnMainSync(done::finish); }
       }
@@ -1605,6 +1608,53 @@ public final class ClientInstrumentation extends Instrumentation {
     if (view instanceof ViewGroup) {
       ViewGroup group = (ViewGroup) view;
       for (int i = 0; i < group.getChildCount(); i++) count += loadedPreviews(group.getChildAt(i));
+    }
+    return count;
+  }
+
+  /** Match visible row pixels to that row's actual bundled source preview. */
+  private int verifiedThemePreviews(View grid, java.util.Map<String, Bitmap> expected) throws Exception {
+    if (!(grid instanceof ViewGroup)) return 0;
+    Object adapter = grid.getClass().getMethod("getAdapter").invoke(grid);
+    if (adapter == null) return 0;
+    Object records = adapter.getClass().getField("BsUTWEAMAI").get(adapter);
+    if (!(records instanceof java.util.List)) throw new AssertionError("Missing original theme adapter records");
+    java.util.List<?> items = (java.util.List<?>) records;
+    int id = getTargetContext().getResources().getIdentifier("imgSmallPreview", "id", getTargetContext().getPackageName());
+    int count = 0;
+    for (int index = 0; index < ((ViewGroup) grid).getChildCount(); index++) {
+      View child = ((ViewGroup) grid).getChildAt(index);
+      int position = (Integer) grid.getClass().getMethod("getChildAdapterPosition", View.class).invoke(grid, child);
+      if (position < 0 || position >= items.size()) continue;
+      View view = child.findViewById(id);
+      if (!(view instanceof ImageView) || !view.isShown()) continue;
+      Drawable drawable = ((ImageView) view).getDrawable();
+      if (!(drawable instanceof android.graphics.drawable.BitmapDrawable)) continue;
+      Bitmap actual = ((android.graphics.drawable.BitmapDrawable) drawable).getBitmap();
+      if (actual.getWidth() < 256 || actual.getHeight() < 128) continue;
+      Object item = items.get(position);
+      String address = (String) item.getClass().getMethod("getSmallImg").invoke(item);
+      if (address == null || !address.matches("file:///android_asset/offline_previews/[a-f0-9]{64}\\.(?:png|jpg|jpeg|webp)"))
+        throw new AssertionError("Theme row does not use its bundled preview");
+      Bitmap reference = expected.get(address);
+      if (reference == null) {
+        String asset = address.substring("file:///android_asset/".length());
+        android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        try (java.io.InputStream input = getTargetContext().getAssets().open(asset)) {
+          android.graphics.BitmapFactory.decodeStream(input, null, options);
+        }
+        options.inSampleSize = 1;
+        while (Math.max(options.outWidth, options.outHeight) / options.inSampleSize > 1280) options.inSampleSize *= 2;
+        options.inJustDecodeBounds = false;
+        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+        try (java.io.InputStream input = getTargetContext().getAssets().open(asset)) {
+          reference = android.graphics.BitmapFactory.decodeStream(input, null, options);
+        }
+        if (reference == null) throw new AssertionError("Cannot decode source theme preview");
+        expected.put(address, reference);
+      }
+      if (actual.sameAs(reference)) count++;
     }
     return count;
   }

@@ -66,12 +66,15 @@ def finish(project: Path, icon: Path, version: str) -> dict:
 <path android:fillColor="#00000000" android:strokeColor="#CED4E1" android:strokeWidth="4" android:pathData="M28,44 L100,44 Q106,44 106,50 L106,80 Q106,86 100,86 L28,86 Q22,86 22,80 L22,50 Q22,44 28,44 Z" />
 <path android:fillColor="#CED4E1" android:pathData="M34,54h8v6h-8z M50,54h8v6h-8z M66,54h8v6h-8z M82,54h8v6h-8z M34,66h8v6h-8z M50,66h8v6h-8z M66,66h8v6h-8z M82,66h8v6h-8z M46,77h36v3h-36z" />
 </vector>'''
-    for name in ['ic_place_holder.png', 'ic_placeholder_1_1.webp', 'theme_detail_place_holder.webp', 'ic_place_holder_ai_creation.webp']:
+    for name in ['ic_place_holder.png', 'ic_placeholder_1_1.webp', 'theme_detail_place_holder.webp', 'ic_place_holder_ai_creation.webp',
+                 'homescreen_features_banner_loading.webp', 'shimmer_keyboard_loading.png', 'ic_default.jpg',
+                 'data_placeholder.xml', 'loading_data.xml', 'shimmer_banner_loading.xml']:
         path = project / 'res/drawable' / name
         if not path.is_file():
             raise ValueError('Expected source loading artwork: ' + name)
         before = hashlib.sha256(path.read_bytes()).hexdigest()
-        path.unlink()  # One exact generated bitmap; never source/user data.
+        if path.suffix != '.xml':
+            path.unlink()  # One exact generated bitmap; never source/user data.
         target = path.with_suffix('.xml')
         target.write_text(placeholder, encoding='utf-8')
         changes.append({'path': target.relative_to(project).as_posix(),

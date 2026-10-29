@@ -12,8 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
-parser.add_argument('--version-code', type=int, default=104)
-parser.add_argument('--version-name', default='2.5.5-luma.8')
+parser.add_argument('--version-code', type=int, default=105)
+parser.add_argument('--version-name', default='2.5.5-luma.9')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -43,7 +43,7 @@ if not summary.get('keyboard_ai_ui', {}).get('source_key_typing_and_delete_verif
     raise SystemExit('Actual Composer typing must pass before delivery export')
 if not summary.get('gif_typing', {}).get('actual_search_key_typing_and_delete'):
     raise SystemExit('Actual GIF search typing must pass before delivery export')
-if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records') != 20 or item.get('grid_resolution_previews', 0) < 6 for item in summary['premium']):
+if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records') != 20 or item.get('grid_resolution_previews', 0) < 6 or not item.get('visible_previews_match_catalog_assets') for item in summary['premium']):
     raise SystemExit('Both Premium catalog checks must load source records')
 if len(summary.get('licensed_theme_flow_checks', [])) != 5 or any(not item.get('passed') for item in summary['licensed_theme_flow_checks']):
     raise SystemExit('Licensed free theme download/apply/typing must pass')

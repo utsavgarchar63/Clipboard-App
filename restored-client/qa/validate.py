@@ -52,7 +52,7 @@ if not emoji.get('settled_inserted_text_verified') or not emoji.get('unicode_cod
 if not emoji.get('missing_artwork_fallback_rendered') or not emoji.get('fallback_nonempty_pixels'):failed.append('missing Emoji artwork fallback did not render')
 premium_report=folder/'premium-acceptance.json'
 premium=json.loads(premium_report.read_text(encoding='utf-8')) if premium_report.exists() else []
-if len(premium)!=2 or any(not item.get('passed') or item.get('source_premium_records')!=20 or item.get('collection_records')!=24 or item.get('grid_resolution_previews',0)<6 or item.get('licensed_free_records')!=20 or not item.get('crown_opens_free_collection') for item in premium):failed.append('online/offline free Premium collection or crown route failed')
+if len(premium)!=2 or any(not item.get('passed') or item.get('source_premium_records')!=20 or item.get('collection_records')!=24 or item.get('grid_resolution_previews',0)<6 or not item.get('visible_previews_match_catalog_assets') or item.get('licensed_free_records')!=20 or not item.get('crown_opens_free_collection') for item in premium):failed.append('online/offline free Premium collection or crown route failed')
 gif_report=folder/'gif-typing-acceptance.json'
 gif=json.loads(gif_report.read_text(encoding='utf-8')) if gif_report.exists() else {}
 if not gif.get('passed') or not gif.get('actual_search_key_typing_and_delete') or not gif.get('external_recipient_unchanged'):failed.append('GIF search internal typing failed')

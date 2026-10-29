@@ -42,8 +42,8 @@ licensed_receipt = ROOT / 'artifacts/LICENSED_FREE_THEMES.json'
 if not licensed_receipt.is_file() or json.loads(licensed_receipt.read_text()).get('themes') != 20:
     raise SystemExit('Current adapters require the build-100 licensed-free catalogs; run a full source rebuild')
 branding = json.loads((ROOT / 'artifacts/BRANDING.json').read_text())
-if sum(item.get('scope', '').startswith('Neutral owned vector loading artwork') for item in branding['changes']) != 4:
-    raise SystemExit('Use a build-101 or later base with the four reference loading logos replaced')
+if sum(item.get('scope', '').startswith('Neutral owned vector loading artwork') for item in branding['changes']) != 10:
+    raise SystemExit('Use a build-105 or later base with all ten known reference loading/default designs replaced')
 version = re.search(r'\((\d+)\)$', branding.get('version_display', ''))
 if version is None or int(version.group(1)) < 103:
     raise SystemExit('Current adapters require the build-103 synchronous font hooks; run a full source rebuild')

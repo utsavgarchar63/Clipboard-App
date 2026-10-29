@@ -25,3 +25,11 @@ for section in home:
 services = json.loads((assets / 'luma_services.json').read_text())
 assert set(services) == {'ai_endpoint'}
 print('Verified 229 themes, 24 collection entries including 20 newly free licensed designs, matching Home metadata and public-only AI config.')
+
+branding = json.loads((project / 'BRANDING.json').read_text())
+replacements = [item for item in branding['changes'] if item.get('scope', '').startswith('Neutral owned vector loading artwork')]
+assert len(replacements) == 10
+for item in replacements:
+    path = project / item['path']
+    assert path.suffix == '.xml' and '<vector ' in path.read_text(encoding='utf8')
+print('Verified ten neutral loading/default vector replacements with original drawable names.')
