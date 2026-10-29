@@ -16,6 +16,8 @@ import android.view.inputmethod.EditorInfo;
 
 /** Connects the supplied Composer layout to its otherwise hidden toolbar slot. */
 public final class ReferenceAiPanel {
+  private static final String[] FORMATS = {"Standard", "Rewrite", "Shorten", "Expand", "Fix grammar"};
+  private static final String[] TONES = {"Polite", "Friendly", "Professional", "Casual"};
   private final View root;
   private final InputMethodService ime;
   private View composer;
@@ -205,8 +207,8 @@ public final class ReferenceAiPanel {
       click("tv_composer_retry_no_internet", v -> showInput());
       click("tv_composer_refresh", v -> generate());
       click("tv_composer_insert", v -> insertResult());
-      choices("tv_composer_format", new String[] {"Standard", "Rewrite", "Shorten", "Expand", "Fix grammar"});
-      choices("tv_composer_tone", new String[] {"Polite", "Friendly", "Professional", "Casual"});
+      choices("tv_composer_format", FORMATS);
+      choices("tv_composer_tone", TONES);
       if (ValueAnimator.areAnimatorsEnabled()) {
         composer.setAlpha(0f);
         composer.animate().alpha(1f).setDuration(160).start();
@@ -320,7 +322,12 @@ public final class ReferenceAiPanel {
 
   private String selection(String name, String fallback) {
     View value = view(name);
-    return value instanceof TextView ? ((TextView) value).getText().toString() : fallback;
+    String label = value instanceof TextView ? ((TextView) value).getText().toString() : "";
+    // The source localizes its default labels (for example मानक / विनम्र).
+    // The owned endpoint accepts stable protocol values, never translated UI text.
+    String[] allowed = "tv_composer_format".equals(name) ? FORMATS : TONES;
+    for (String option : allowed) if (option.equals(label)) return option;
+    return fallback;
   }
 
   private void generate() {

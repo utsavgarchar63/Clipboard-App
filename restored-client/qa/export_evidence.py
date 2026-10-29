@@ -12,8 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
-parser.add_argument('--version-code', type=int, default=105)
-parser.add_argument('--version-name', default='2.5.5-luma.9')
+parser.add_argument('--version-code', type=int, default=106)
+parser.add_argument('--version-name', default='2.5.5-luma.10')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -39,7 +39,7 @@ if not emoji.get('unicode_codepoints') or not emoji.get('settled_inserted_text_v
     raise SystemExit('Nonempty, settled Emoji insertion must be verified before delivery export')
 if not emoji.get('missing_artwork_fallback_rendered'):
     raise SystemExit('Missing Emoji artwork fallback must render before delivery export')
-if not summary.get('keyboard_ai_ui', {}).get('source_key_typing_and_delete_verified'):
+if not summary.get('keyboard_ai_ui', {}).get('source_key_typing_and_delete_verified') or not summary.get('keyboard_ai_ui', {}).get('localized_labels_keep_wire_options'):
     raise SystemExit('Actual Composer typing must pass before delivery export')
 if not summary.get('gif_typing', {}).get('actual_search_key_typing_and_delete'):
     raise SystemExit('Actual GIF search typing must pass before delivery export')

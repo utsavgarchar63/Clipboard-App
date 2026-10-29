@@ -40,7 +40,7 @@ store_routes=[item for item in navigation if item.get('route')=='store-stickers'
 if len(store_routes)!=2 or any(len(item.get('tabs',[]))!=4 or any(not tab.get('passed') for tab in item['tabs']) for item in store_routes):failed.append('one or more Store tabs remain empty')
 ai_report=folder/'keyboard-ai-acceptance.json'
 ai=json.loads(ai_report.read_text(encoding='utf-8')) if ai_report.exists() else {}
-if not ai.get('passed') or not ai.get('source_key_typing_and_delete_verified') or not ai.get('external_editor_unchanged_while_composing'):failed.append('keyboard Composer typing/error/privacy acceptance failed')
+if not ai.get('passed') or not ai.get('localized_labels_keep_wire_options') or not ai.get('source_key_typing_and_delete_verified') or not ai.get('external_editor_unchanged_while_composing'):failed.append('keyboard Composer typing/error/privacy acceptance failed')
 sticker_report=folder/'sticker-pack-acceptance.json'
 stickers=json.loads(sticker_report.read_text(encoding='utf-8')) if sticker_report.exists() else {}
 if not stickers.get('passed'):failed.append('Sticker detail/preview/Add flow failed')

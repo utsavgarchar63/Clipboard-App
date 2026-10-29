@@ -187,3 +187,8 @@ empty because no provider key or backend was supplied. The Composer remains
 usable for draft typing, and Generate explains that the service is not set up.
 This does not certify live generation. [Backend/setup guide](../services/ai/README.md)
 explains the contract, key storage and remaining deployment/authentication work.
+
+The Composer request uses stable format/tone protocol values even when the
+source default labels are localized. A device regression loads the actual Hindi
+and Arabic strings, verifies Standard/Polite wire values, and checks explicit
+Rewrite/Friendly choices. This verifies request options, not provider generation.

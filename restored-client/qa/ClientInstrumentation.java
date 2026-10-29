@@ -1008,6 +1008,41 @@ public final class ClientInstrumentation extends Instrumentation {
     return root[0];
   }
 
+  private void composerWireOptions(View root, View ai) throws Exception {
+    Throwable[] failure = new Throwable[1];
+    runOnMainSync(() -> { try {
+      int marker = getTargetContext().getResources().getIdentifier("flAskAiSlot", "id", getTargetContext().getPackageName());
+      Object panel = ai.getTag(marker);
+      if (panel == null) throw new AssertionError("Composer controller is unavailable");
+      Method selection = panel.getClass().getDeclaredMethod("selection", String.class, String.class);
+      selection.setAccessible(true);
+      android.widget.TextView format = (android.widget.TextView) root.findViewById(
+          getTargetContext().getResources().getIdentifier("tv_composer_format", "id", getTargetContext().getPackageName()));
+      android.widget.TextView tone = (android.widget.TextView) root.findViewById(
+          getTargetContext().getResources().getIdentifier("tv_composer_tone", "id", getTargetContext().getPackageName()));
+      CharSequence oldFormat = format.getText(), oldTone = tone.getText();
+      try {
+        for (String language : new String[] {"hi", "ar"}) {
+          android.content.res.Configuration configuration = new android.content.res.Configuration(getTargetContext().getResources().getConfiguration());
+          configuration.setLocale(java.util.Locale.forLanguageTag(language));
+          android.content.Context localized = getTargetContext().createConfigurationContext(configuration);
+          format.setText(localized.getString(getTargetContext().getResources().getIdentifier("composer_format_standard", "string", getTargetContext().getPackageName())));
+          tone.setText(localized.getString(getTargetContext().getResources().getIdentifier("composer_tone_polite", "string", getTargetContext().getPackageName())));
+          if ("hi".equals(language) && "Standard".contentEquals(format.getText()))
+            throw new AssertionError("Hindi resource fixture did not localize the Composer label");
+          if (!"Standard".equals(selection.invoke(panel, "tv_composer_format", "Standard"))
+              || !"Polite".equals(selection.invoke(panel, "tv_composer_tone", "Polite")))
+            throw new AssertionError("Localized Composer labels leaked into the request protocol: " + language);
+        }
+        format.setText("Rewrite"); tone.setText("Friendly");
+        if (!"Rewrite".equals(selection.invoke(panel, "tv_composer_format", "Standard"))
+            || !"Friendly".equals(selection.invoke(panel, "tv_composer_tone", "Polite")))
+          throw new AssertionError("Explicit Composer choices were lost");
+      } finally { format.setText(oldFormat); tone.setText(oldTone); }
+    } catch (Throwable error) { failure[0] = error; } });
+    if (failure[0] != null) throw new Exception("Composer option protocol failed", failure[0]);
+  }
+
   private void keyboardAiPanel() throws Exception {
     JSONObject check = new JSONObject();
     Activity editorActivity = null;
@@ -1030,6 +1065,8 @@ public final class ClientInstrumentation extends Instrumentation {
       check.put("control_visible", true);
       tapView(ai);
       SystemClock.sleep(1000);
+      composerWireOptions(root, ai);
+      check.put("localized_labels_keep_wire_options", true);
       View input = root.findViewById(getTargetContext().getResources().getIdentifier("et_composer_input", "id", getTargetContext().getPackageName()));
       if (!(input instanceof EditText) || !input.isShown()) throw new AssertionError("Original Composer layout did not open");
       expect((EditText) input, selected);
