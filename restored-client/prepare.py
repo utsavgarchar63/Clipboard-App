@@ -29,6 +29,7 @@ from local_font_support import apply as apply_local_font_support
 from emoji_fallback import apply as apply_emoji_fallback
 from licensed_free_themes import apply as apply_licensed_free_themes
 from services_config import prepare as prepare_services
+from owned_themes import apply as apply_owned_themes
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -62,8 +63,8 @@ if '\n- so\n' not in settings_text:
     settings_text=settings_text.replace('doNotCompress:\n','doNotCompress:\n- so\n')
     settings.write_text(settings_text,encoding='utf-8')
 settings_text=settings.read_text(encoding='utf-8')
-settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 106',settings_text)
-settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.10',settings_text)
+settings_text, version_count=re.subn(r'(?m)^(\s*versionCode:)\s*.*$',r'\g<1> 107',settings_text)
+settings_text, name_count=re.subn(r'(?m)^(\s*versionName:)\s*.*$',r'\g<1> 2.5.5-luma.11',settings_text)
 if version_count!=1 or name_count!=1:raise ValueError('Expected source version metadata')
 settings.write_text(settings_text,encoding='utf-8')
 # Density/ABI splits supply assets omitted from the base APK. Public IDs remain stable.
@@ -96,10 +97,13 @@ for folder in [out/'res',*out.glob('smali*')]:
         if text!=updated:
             file.write_text(updated,encoding='utf-8')
             changes.append(file.relative_to(out).as_posix())
-brand_receipt=finish_branding(out, ROOT/'store/assets/icon-512.png', '2.5.5-luma.10 (106)')
+brand_receipt=finish_branding(out, ROOT/'store/assets/icon-512.png', '2.5.5-luma.11 (107)')
 changes.extend(item['path'] for item in brand_receipt['changes'] if item['path'] not in changes)
 licensed_receipt=apply_licensed_free_themes(out)
 changes.extend(item['path'] for item in licensed_receipt['changes'] if item['path'] not in changes)
+owned_receipt=apply_owned_themes(out)
+for owned_path in ['assets/themes_static.json','assets/themes_color_category_static.json','assets/luma_my_themes.json']:
+    if owned_path not in changes:changes.append(owned_path)
 catalog_receipt=apply_offline_catalogs(out)
 changes.extend(item['path'] for item in catalog_receipt['changes'] if item['path'] not in changes)
 diy_receipt=apply_offline_diy(out)

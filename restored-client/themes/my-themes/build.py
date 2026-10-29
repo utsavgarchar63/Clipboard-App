@@ -1,0 +1,170 @@
+"""Render native key assets and package two original, offline keyboard themes.
+
+The generated artwork is preserved. Pillow only exports its Android JPEG format
+and renders the keyboard UI previews/key shapes from the theme configuration.
+CI consumes the checked-in packs after validating their hashes.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import io
+import json
+import zipfile
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+SPECS = [
+    dict(id="luma_golden_claw_v1", folder="golden_claw_v1", name="Golden Claw",
+         art="golden-claw.png", normal="#101D31", hover="#543D1D",
+         accent="#E8B74F", enter="#795018", background="#0B1425"),
+    dict(id="luma_web_weaver_v1", folder="web_weaver_v1", name="Web Weaver",
+         art="web-weaver.png", normal="#101B30", hover="#57283C",
+         accent="#E85D75", enter="#194C87", background="#0B1425"),
+]
+
+
+def rgb(value):
+    return tuple(bytes.fromhex(value.removeprefix("#")))
+
+
+def encoded(image, kind="PNG"):
+    out = io.BytesIO()
+    image.save(out, kind, **({"quality": 94, "subsampling": 0} if kind == "JPEG" else {}))
+    return out.getvalue()
+
+
+def key_image(size, fill, accent):
+    image = Image.new("RGBA", size)
+    draw = ImageDraw.Draw(image)
+    inset = max(2, round(min(size) * .035))
+    draw.rounded_rectangle((inset, inset, size[0]-inset-1, size[1]-inset-1),
+                           radius=max(6, round(min(size)*.14)),
+                           fill=rgb(fill)+(218,), outline=rgb(accent)+(145,),
+                           width=max(1, round(min(size)*.015)))
+    return image
+
+
+def preview(artwork, spec, font_bytes, icons):
+    # Declarative English key layout for the catalog preview. Runtime captures
+    # are separate evidence; these are not presented as Android screenshots.
+    image = artwork.resize((720, 500), Image.Resampling.LANCZOS).convert("RGBA")
+    overlay = Image.new("RGBA", image.size)
+    draw = ImageDraw.Draw(overlay)
+    font = ImageFont.truetype(io.BytesIO(font_bytes), 29)
+    small = ImageFont.truetype(io.BytesIO(font_bytes), 21)
+    draw.rectangle((0, 0, 720, 58), fill=rgb(spec["background"])+(232,))
+    def icon(filename, x, y, size=30):
+        with Image.open(io.BytesIO(icons[filename])) as original:
+            image_icon = original.convert("RGBA")
+            image_icon.thumbnail((size, size), Image.Resampling.LANCZOS)
+        overlay.alpha_composite(image_icon, (round(x-image_icon.width/2), round(y-image_icon.height/2)))
+    for index, filename in enumerate(["ic_ai_normal.png", "ic_sticker_normal.png", "ic_insta_font_normal.png",
+                                      "ic_theme_normal.png", "ic_menu_normal.png", "ic_voice_normal.png"]):
+        x = 60 + index*120
+        draw.ellipse((x-19, 8, x+19, 46), fill=rgb(spec["normal"])+(245,),
+                     outline=rgb(spec["accent"])+(180,), width=1)
+        icon(filename, x, 27, 28)
+
+    def key(x, y, width, label, special=False):
+        fill = spec["enter"] if special else spec["normal"]
+        draw.rounded_rectangle((x, y, x+width, y+86), radius=12,
+                               fill=rgb(fill)+(220,), outline=rgb(spec["accent"])+(155,), width=1)
+        symbols = {"↑":"key_icon_shift.png", "⌫":"key_icon_backspace.png",
+                   "☺":"key_icon_emoji.png", "↵":"key_icon_enter.png"}
+        if label in symbols:
+            icon(symbols[label], x+width/2, y+43, 32)
+        else:
+            draw.text((x+width/2, y+43), label, font=font if len(label)<3 else small,
+                      fill="#FAFCFF", anchor="mm")
+
+    for row, (letters, left) in enumerate([("qwertyuiop", 8), ("asdfghjkl", 44)]):
+        for index, char in enumerate(letters):
+            key(left+index*71, 70+row*101, 63, char)
+    key(8, 272, 80, "↑")
+    for index, char in enumerate("zxcvbnm"):
+        key(96+index*75, 272, 67, char)
+    key(629, 272, 83, "⌫")
+    x = 8
+    for width, label, special in [(92, "?123", False), (42, ",", False),
+                                   (59, "☺", False), (350, "English", False),
+                                   (42, ".", False), (79, "↵", True)]:
+        key(x, 373, width, label, special)
+        x += width+8
+    return Image.alpha_composite(image, overlay).convert("RGB")
+
+
+def build(source):
+    with zipfile.ZipFile(source) as archive:
+        baseline = {n: archive.read(n) for n in archive.namelist() if not n.endswith("/")}
+    assert len(baseline) == 82 and "Default/data.json" in baseline
+    packs = HERE/"packs"; packs.mkdir(exist_ok=True)
+    previews = HERE/"previews"; previews.mkdir(exist_ok=True)
+    records = []
+    for spec in SPECS:
+        files = {n.replace("Default/", spec["folder"]+"/", 1): data for n, data in baseline.items()}
+        prefix = spec["folder"]+"/"
+        model = json.loads(files[prefix+"data.json"])
+        model["theme_name"] = spec["folder"]
+        model["theme_type"] = "online_theme"
+        model["keyboard_key_data"].update(key_font_color="#FAFCFF", num_pad_key_bg_color=spec["normal"],
+            num_pad_function_key_bg_color=spec["enter"], key_popup_text_color="#FAFCFF",
+            symbol_popup_bg_color=spec["background"], symbol_popup_text_color="#FAFCFF",
+            symbol_popup_hover_bg=spec["hover"])
+        model["keyboard_color_data"].update(background_color=spec["background"],
+            selected_item_tint=spec["accent"], unselected_item_tint="#FAFCFF",
+            primary_color=spec["enter"], secondary_color=spec["normal"],
+            secondary_varient=spec["background"], stroke_color=spec["accent"])
+        model["keyboard_suggestion_data"].update(suggestion_text_color="#FAFCFF",
+            suggestion_hover_bg_color=spec["hover"], suggestion_divider_color=spec["accent"])
+        model["keyboard_topbar_data"].update(main_topbar_bg_type="color",
+            main_topbar_bg=spec["background"], convienent_topbar_bg_type="color",
+            convienent_topbar_bg=spec["background"])
+        model["keyboard_swipe_data"]["keyboard_swipe_path_color"] = spec["accent"]
+        files[prefix+"data.json"] = (json.dumps(model, indent=2)+"\n").encode()
+        art_file = HERE/"artwork"/spec["art"]
+        with Image.open(art_file) as original:
+            artwork = original.convert("RGB")
+            background = encoded(artwork, "JPEG")
+            thumb = encoded(preview(artwork, spec, files[prefix+"Roboto-Regular.ttf"],
+                {Path(n).name:data for n,data in files.items() if "/key/drawable/" in n}), "JPEG")
+        for name, data in list(files.items()):
+            leaf = Path(name).name
+            if leaf == "main_background.jpg":
+                files[name] = background
+            elif "/key/" in name and (leaf.endswith("_normal.png") or leaf.endswith("_hover.png")
+                                      or leaf in ["normal_key.png", "hover_key.png", "key_popup.png", "symbol_popup_hover_bg.png"]):
+                if leaf.startswith("ic_"): continue
+                with Image.open(io.BytesIO(data)) as old:
+                    fill = spec["hover"] if "hover" in leaf else spec["enter"] if leaf.startswith("enter_") else spec["normal"]
+                    files[name] = encoded(key_image(old.size, fill, spec["accent"]))
+        files[prefix+"bigPreview.jpg"] = thumb
+        files[prefix+"smallPreview.jpg"] = thumb
+        preview_name = hashlib.sha256(thumb).hexdigest()+".jpg"
+        (previews/preview_name).write_bytes(thumb)
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+            for name, data in sorted(files.items()):
+                info = zipfile.ZipInfo(name, (2026, 10, 29, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, data)
+        filename = spec["folder"]+".zip"
+        payload = buffer.getvalue(); (packs/filename).write_bytes(payload)
+        records.append(dict(id=spec["id"], name=spec["name"], folder=spec["folder"],
+            asset="owned_themes/"+filename, sha256=hashlib.sha256(payload).hexdigest(),
+            bytes=len(payload), files=len(files), preview=preview_name,
+            preview_sha256=hashlib.sha256(thumb).hexdigest(),
+            artwork="artwork/"+spec["art"], artwork_sha256=hashlib.sha256(art_file.read_bytes()).hexdigest(),
+            colors={key:spec[key] for key in ["normal", "hover", "accent", "enter", "background"]}))
+    result = dict(category_id="luma_my_themes", category_name="My Themes", themes=records,
+                  template_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                  preview_scope="Native keyboard UI rendered from theme colors; runtime captures are separate",
+                  runtime_verified=False)
+    (HERE/"themes.json").write_text(json.dumps(result, indent=2), encoding="utf8")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, required=True)
+    build(parser.parse_args().source)

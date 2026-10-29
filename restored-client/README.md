@@ -90,7 +90,7 @@ draft in this repository; the workflow never publishes or deletes a release.
 `preview_cache_run_id` optionally reuses artwork from an earlier owned build only
 after checking every image's size and SHA-256. Generated catalog changes remain
 intact. **Rebuild owned client adapters** can use `artifact_transport=draft` and a
-build-105-or-later base; its payload comparison prevents changes to source DEX,
+build-107-or-later base; its payload comparison prevents changes to source DEX,
 resources, catalogs or native libraries.
 
 Older generated folders and deliveries retain the recipes used when they were

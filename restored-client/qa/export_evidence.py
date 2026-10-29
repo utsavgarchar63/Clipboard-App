@@ -12,8 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
-parser.add_argument('--version-code', type=int, default=106)
-parser.add_argument('--version-name', default='2.5.5-luma.10')
+parser.add_argument('--version-code', type=int, default=107)
+parser.add_argument('--version-name', default='2.5.5-luma.11')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -60,13 +60,13 @@ for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.jso
              'device-context.json', 'navigation-acceptance.json', 'keyboard-ai-acceptance.json',
              'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json',
              'search-acceptance.json', 'expressive-keyboard-acceptance.json', 'font-acceptance.json',
-             'premium-acceptance.json', 'gif-typing-acceptance.json',
+             'premium-acceptance.json', 'my-themes-acceptance.json', 'owned-golden_claw_v1-acceptance.json', 'owned-web_weaver_v1-acceptance.json', 'gif-typing-acceptance.json',
              'branding-acceptance.json', 'about-identity-acceptance.json']:
     shutil.copyfile(source / 'restored-client-qa' / name, output / name)
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
              'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',
              'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json', 'OFFLINE_SEARCH.json',
-             'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json', 'LICENSED_FREE_THEMES.json', 'SERVICES.json']:
+             'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json', 'LICENSED_FREE_THEMES.json', 'OWNED_THEMES.json', 'SERVICES.json']:
     shutil.copyfile(source / name, output / name)
 shutil.copyfile(source / 'restored-screen-summary.json', output / 'summary.json')
 bootstrap_rebuild = source / 'BOOTSTRAP_REBUILD.json'

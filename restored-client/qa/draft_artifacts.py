@@ -21,7 +21,7 @@ BUILD_FILES = {'LumaKeyboard-restored-offline-debug.apk', 'RESTORATION.json', 'T
     'BOOTSTRAP_DEX.json', 'OFFLINE_TRANSPORT.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json',
     'OFFLINE_STORE.json', 'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json',
     'CLIPBOARD_FEATURES.json', 'OFFLINE_SEARCH.json', 'BRANDING.json', 'FONT_SUPPORT.json',
-    'EMOJI_FALLBACK.json', 'BOOTSTRAP_REBUILD.json', 'LICENSED_FREE_THEMES.json', 'SERVICES.json'}
+    'EMOJI_FALLBACK.json', 'BOOTSTRAP_REBUILD.json', 'LICENSED_FREE_THEMES.json', 'OWNED_THEMES.json', 'SERVICES.json'}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

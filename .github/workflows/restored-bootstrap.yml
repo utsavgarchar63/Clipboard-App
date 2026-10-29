@@ -71,6 +71,7 @@ jobs:
             artifacts/FONT_SUPPORT.json
             artifacts/EMOJI_FALLBACK.json
             artifacts/LICENSED_FREE_THEMES.json
+            artifacts/OWNED_THEMES.json
             artifacts/SERVICES.json
           if-no-files-found: warn
           retention-days: 14

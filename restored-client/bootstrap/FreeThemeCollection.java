@@ -40,7 +40,10 @@ public final class FreeThemeCollection implements Application.ActivityLifecycleC
     if (chip != null) {
       View target = chip;
       while (!target.isClickable() && target.getParent() instanceof View) target = (View) target.getParent();
-      if (target.isClickable()) target.performClick();
+      if (target.isClickable()) {
+        target.performClick();
+        chip.requestRectangleOnScreen(new android.graphics.Rect(0, 0, chip.getWidth(), chip.getHeight()), false);
+      }
       return;
     }
     if (SystemClock.uptimeMillis() < deadline)

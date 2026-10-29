@@ -85,6 +85,7 @@ jobs:
           cp .restored-work/client/FONT_SUPPORT.json artifacts/FONT_SUPPORT.json
           cp .restored-work/client/EMOJI_FALLBACK.json artifacts/EMOJI_FALLBACK.json
           cp .restored-work/client/LICENSED_FREE_THEMES.json artifacts/LICENSED_FREE_THEMES.json
+          cp .restored-work/client/OWNED_THEMES.json artifacts/OWNED_THEMES.json
           cp .restored-work/client/SERVICES.json artifacts/SERVICES.json
       - name: Save built candidate for a fresh device runner
         if: ${{ !inputs.draft_artifacts }}
@@ -113,6 +114,7 @@ jobs:
             artifacts/FONT_SUPPORT.json
             artifacts/EMOJI_FALLBACK.json
             artifacts/LICENSED_FREE_THEMES.json
+            artifacts/OWNED_THEMES.json
             artifacts/SERVICES.json
           if-no-files-found: warn
           retention-days: 14

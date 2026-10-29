@@ -36,7 +36,7 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
         # Keep bounded, synthetic input-test results in the run log as well as
         # artifacts, so an input regression can be diagnosed without a full APK
         # transfer. No personal editor content or provider credentials are used.
-        for name in ['font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json']:
+        for name in ['font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json', 'my-themes-acceptance.json']:
             report = out / 'restored-client-qa' / name
             if report.is_file() and report.stat().st_size <= 65536:
                 print(name + ':\n' + report.read_text(encoding='utf8'), flush=True)
@@ -45,12 +45,18 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
                               ('restored-template-files.txt', ['shell', 'find', '/data/user/0/com.lumakeys.android.restored/files', '-maxdepth', '6', '-type', 'f']),
                               ('restored-client-logcat.txt', ['logcat', '-d', '-t', '1500']),
                               ('restored-feature-logcat.txt', ['logcat', '-d', '-v', 'threadtime', '-s',
-                                  'LumaAi:I', 'LumaCatalog:I', 'ClientQA:D', 'AndroidRuntime:E'])]:
+                                  'LumaAi:I', 'LumaCatalog:I', 'LumaOwnedThemes:I', 'ClientQA:D', 'AndroidRuntime:E'])]:
             with (out / name).open('w', encoding='utf-8') as diagnostic:
                 subprocess.run(prefix + command, stdout=diagnostic, stderr=subprocess.STDOUT,
                     timeout=30, check=False)
         crash_report = out / 'restored-client-crashes.txt'
         if crash_report.is_file() and crash_report.stat().st_size <= 65536:
             print('Crash-buffer evidence:\n' + crash_report.read_text(encoding='utf8'), flush=True)
+owned_report = out / 'restored-client-qa/my-themes-acceptance.json'
+if owned_report.is_file():
+    import json
+    if not json.loads(owned_report.read_text(encoding='utf8')).get('passed'):
+        features = out / 'restored-feature-logcat.txt'
+        if features.is_file(): print('Owned-theme diagnostic tail:\n' + features.read_text(encoding='utf8')[-16000:], flush=True)
 if timed_out:
     raise SystemExit('Client inspection timed out. Partial evidence was preserved.')

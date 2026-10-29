@@ -94,6 +94,13 @@ public final class ClientInstrumentation extends Instrumentation {
           finish(Activity.RESULT_CANCELED, result); return;
         }
       }
+      myThemesAcceptance();
+      JSONObject ownedCheck = new JSONObject(new String(java.nio.file.Files.readAllBytes(
+          new File(output, "my-themes-acceptance.json").toPath()), StandardCharsets.UTF_8));
+      if (!ownedCheck.optBoolean("passed")) {
+        result.putString("stream", "FAIL: inspect my-themes-acceptance.json");
+        finish(Activity.RESULT_CANCELED, result); return;
+      }
       fontKeyboardAcceptance();
       JSONObject fontCheck = new JSONObject(new String(java.nio.file.Files.readAllBytes(
           new File(output, "font-acceptance.json").toPath()), StandardCharsets.UTF_8));
@@ -498,7 +505,7 @@ public final class ClientInstrumentation extends Instrumentation {
         runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
         activity = await(name);
         Activity search = activity;
-        awaitSearch(search, 229);
+        awaitSearch(search, 231);
         EditText field = (EditText) activityView(search, "etSearch");
         for (String[] query : new String[][] {{"  rAmAdAn  ", "4"}, {"black classic", "18"},
             {"#classic", "86"}, {"luma_no_such_theme_92831", "0"}, {"cat", "2"}}) {
@@ -517,7 +524,7 @@ public final class ClientInstrumentation extends Instrumentation {
         check.put("latest_query_wins", true);
         capture("search-results-" + (offline ? "offline" : "online"));
         tapView(activityView(search, "ivClearText"));
-        awaitSearch(search, 229);
+        awaitSearch(search, 231);
         check.put("clear_restores_catalog", true);
         View[] tag = new View[1];
         runOnMainSync(() -> tag[0] = visibleText(search.getWindow().getDecorView(), "festival"));
@@ -574,17 +581,24 @@ public final class ClientInstrumentation extends Instrumentation {
         java.util.ArrayList<View> cells = new java.util.ArrayList<>();
         int cellId = getTargetContext().getResources().getIdentifier(panel[2], "id", getTargetContext().getPackageName());
         long until = SystemClock.uptimeMillis() + 10000;
+        View prior = null; Rect previousBounds = new Rect(); int stable = 0;
         do {
-          View root = keyboardRoot();
-          runOnMainSync(() -> { cells.clear(); visibleViews(root, cellId, cells); });
-          if (!cells.isEmpty()) break;
-          SystemClock.sleep(150);
+          View root = keyboardRoot(); Rect bounds = new Rect();
+          runOnMainSync(() -> { cells.clear(); visibleViews(root, cellId, cells);
+            if (!cells.isEmpty()) cells.get(0).getGlobalVisibleRect(bounds); });
+          View candidate = cells.isEmpty() ? null : cells.get(0);
+          if (candidate != null && candidate == prior && !bounds.isEmpty() && bounds.equals(previousBounds)) stable++;
+          else stable = 0;
+          if (stable >= 2) break;
+          prior=candidate;previousBounds.set(bounds);SystemClock.sleep(100);
         } while (SystemClock.uptimeMillis() < until);
         if (cells.isEmpty()) throw new AssertionError("Original " + panel[0] + " panel has no visible content");
         View cell = cells.get(0);
         String expected = String.valueOf(cell.getClass().getField("OooOOo0").get(cell));
         if (expected.isEmpty() || expected.equals("null")) throw new AssertionError("Empty source expressive-text cell");
+        check.put("before_cell_tap", fontState());
         tapView(cell);
+        check.put("after_cell_tap", fontState());
         expect(editor, expected);
         SystemClock.sleep(300); expect(editor, expected);
         check.put("actual_source_text", expected); check.put("settled_insert_verified", true);
@@ -734,11 +748,78 @@ public final class ClientInstrumentation extends Instrumentation {
     return state;
   }
 
+  private void myThemesAcceptance() throws Exception {
+    JSONObject result = new JSONObject();
+    Activity home = null;
+    java.util.Map<String, Bitmap> previews = new java.util.HashMap<>();
+    try {
+      shell("cmd connectivity airplane-mode enable"); shell("svc wifi disable"); shell("svc data disable");
+      String name = "com.grow.fotoaikeyboard.activity.HomeActivity";
+      Intent intent = new Intent(getTargetContext(), Class.forName(name, true, getTargetContext().getClassLoader()))
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+      home = await(name); Activity current = home;
+      runOnMainSync(() -> activityView(current, "navigation_themes").performClick());
+      View[] chip = new View[1];
+      long until = SystemClock.uptimeMillis()+10000;
+      do {
+        runOnMainSync(() -> chip[0] = visibleText(current.getWindow().getDecorView(), "My Themes"));
+        if (chip[0] != null) break;
+        SystemClock.sleep(100);
+      } while (SystemClock.uptimeMillis()<until);
+      if (chip[0] == null) throw new AssertionError("My Themes tab is missing");
+      runOnMainSync(() -> chip[0].requestRectangleOnScreen(new Rect(0, 0, chip[0].getWidth(), chip[0].getHeight()), false));
+      SystemClock.sleep(400); tapView(chip[0]);
+      int[] count={-1}, loaded={0}; Throwable[] problem=new Throwable[1];
+      until=SystemClock.uptimeMillis()+10000;
+      do {
+        runOnMainSync(() -> { try {
+          View grid=activityView(current,"rvThemes");
+          Object adapter=grid.getClass().getMethod("getAdapter").invoke(grid);
+          count[0]=(Integer)adapter.getClass().getMethod("getItemCount").invoke(adapter);
+          loaded[0]=verifiedThemePreviews(grid,previews);
+        } catch(Throwable error) {problem[0]=error;} });
+        if(problem[0]!=null) throw new Exception("My Themes grid inspection failed",problem[0]);
+        if(count[0]==2 && loaded[0]==2) break;
+        SystemClock.sleep(100);
+      } while(SystemClock.uptimeMillis()<until);
+      if(count[0]!=2 || loaded[0]!=2) throw new AssertionError("Two actual owned theme previews did not load");
+      result.put("tab_items",count[0]); result.put("previews_match_pack_assets",loaded[0]);
+      result.put("offline",true); capture("my-themes-tab");
+      runOnMainSync(current::finish);home=null;
+      JSONArray packs=assetJson("luma_my_themes.json").getJSONArray("themes");
+      JSONArray flows=new JSONArray();
+      for(int index=0;index<packs.length();index++) {
+        JSONObject item=packs.getJSONObject(index);String prefix="owned-"+item.getString("folder")+"-";
+        String report=prefix+"acceptance.json";
+        themeFlow(item.getString("id"),item.getString("folder"),report,prefix,false,true);
+        JSONArray checks=new JSONArray(new String(java.nio.file.Files.readAllBytes(new File(output,report).toPath()),StandardCharsets.UTF_8));
+        if(checks.length()!=5) throw new AssertionError("Incomplete owned theme Apply checks: "+item.getString("name"));
+        for(int check=0;check<checks.length();check++)
+          if(!checks.getJSONObject(check).optBoolean("passed")) throw new AssertionError("Owned theme Apply/typing failed: "+checks);
+        JSONObject flow=new JSONObject();flow.put("id",item.getString("id"));flow.put("name",item.getString("name"));
+        flow.put("installed_files",item.getInt("files"));flow.put("offline_apply_and_typing",true);flows.put(flow);
+      }
+      result.put("themes",flows);result.put("passed",true);
+    } catch(Throwable error) {
+      result.put("passed",false);result.put("error",android.util.Log.getStackTraceString(error));capture("my-themes-failure");
+    } finally {
+      for(Bitmap preview:previews.values()) preview.recycle();
+      write("my-themes-acceptance.json",result.toString(2));
+      if(home!=null){Activity done=home;runOnMainSync(done::finish);}
+      shell("cmd connectivity airplane-mode disable");shell("svc wifi enable");shell("svc data enable");
+    }
+  }
+
   private void themeFlow() throws Exception {
     themeFlow("67985da8e78891c5389666a4", "ramadan_theme", "theme-acceptance.json", "", false);
   }
 
   private void themeFlow(String id, String selectedName, String reportName, String prefix, boolean licensed) throws Exception {
+    themeFlow(id,selectedName,reportName,prefix,licensed,false);
+  }
+
+  private void themeFlow(String id, String selectedName, String reportName, String prefix, boolean licensed, boolean bundled) throws Exception {
     JSONArray checks = new JSONArray();
     Activity detail = null;
     try {
@@ -763,15 +844,25 @@ public final class ClientInstrumentation extends Instrumentation {
         SystemClock.sleep(150);
       Object metadata = detail.getClass().getField("Oooo00o").get(detail);
       if (metadata == null) throw new AssertionError("Theme details did not load from the bundled catalog");
-      if (licensed) {
+      if (licensed || bundled) {
         if (!Boolean.FALSE.equals(metadata.getClass().getMethod("isPremium").invoke(metadata)))
           throw new AssertionError("Licensed theme detail still requires Premium");
-        addFlowCheck(checks, "licensed source design is free in detail metadata", true);
+        addFlowCheck(checks, bundled ? "owned bundled design is free in detail metadata" : "licensed source design is free in detail metadata", true);
       }
       awaitThemeReady(detail);
       addFlowCheck(checks, "selected theme metadata loaded", true);
       capture(prefix + "theme-detail");
       Object binding = detail.getClass().getField("OooOo0o").get(detail);
+      Object downloaded = null;
+      if (bundled) {
+        until = SystemClock.uptimeMillis()+15000;
+        while(SystemClock.uptimeMillis()<until) {
+          downloaded=detail.getClass().getField("Oooo0o").get(detail);
+          if(downloaded!=null) break;
+          SystemClock.sleep(100);
+        }
+        if(downloaded==null) throw new AssertionError("Bundled theme was not installed and registered offline");
+      } else {
       Object downloadBinding = binding.getClass().getField("OyIbF7L6XB").get(binding);
       View download = (View) downloadBinding.getClass().getField("eyd3OXAZgV").get(downloadBinding);
       until = SystemClock.uptimeMillis() + 15000;
@@ -779,7 +870,7 @@ public final class ClientInstrumentation extends Instrumentation {
       if (!download.isShown()) throw new AssertionError("Original download button is not visible");
       tapView(download);
       until = SystemClock.uptimeMillis() + 60000;
-      Object downloaded = null;
+
       while (SystemClock.uptimeMillis() < until) {
         downloaded = detail.getClass().getField("Oooo0o").get(detail);
         if (downloaded != null) break;
@@ -789,11 +880,12 @@ public final class ClientInstrumentation extends Instrumentation {
         capture(prefix + "theme-download-failure");
         throw new AssertionError("Public theme package did not finish download/extraction/database registration");
       }
+      }
       String path = (String) downloaded.getClass().getMethod("getThemePath").invoke(downloaded);
       if (!new File(path, "data.json").isFile()
           || !new File(path, "key/drawable/normal_key.png").isFile())
         throw new AssertionError("Downloaded theme has no usable model/key artwork: " + path);
-      addFlowCheck(checks, "real theme package downloaded and extracted", true);
+      addFlowCheck(checks, bundled ? "bundled pack installed and registered offline" : "real theme package downloaded and extracted", true);
       binding = detail.getClass().getField("OooOo0o").get(detail);
       Object applyBinding = binding.getClass().getField("cWbN6pumKk").get(binding);
       View apply = (View) applyBinding.getClass().getField("eyd3OXAZgV").get(applyBinding);
