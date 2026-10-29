@@ -94,13 +94,6 @@ public final class ClientInstrumentation extends Instrumentation {
           finish(Activity.RESULT_CANCELED, result); return;
         }
       }
-      myThemesAcceptance();
-      JSONObject ownedCheck = new JSONObject(new String(java.nio.file.Files.readAllBytes(
-          new File(output, "my-themes-acceptance.json").toPath()), StandardCharsets.UTF_8));
-      if (!ownedCheck.optBoolean("passed")) {
-        result.putString("stream", "FAIL: inspect my-themes-acceptance.json");
-        finish(Activity.RESULT_CANCELED, result); return;
-      }
       fontKeyboardAcceptance();
       JSONObject fontCheck = new JSONObject(new String(java.nio.file.Files.readAllBytes(
           new File(output, "font-acceptance.json").toPath()), StandardCharsets.UTF_8));
@@ -204,6 +197,14 @@ public final class ClientInstrumentation extends Instrumentation {
         }
         checks.put(check);
         write("screens.json", checks.toString(2));
+      }
+      // Check the fresh-install Classic template before either owned theme changes selection.
+      myThemesAcceptance();
+      JSONObject ownedCheck = new JSONObject(new String(java.nio.file.Files.readAllBytes(
+          new File(output, "my-themes-acceptance.json").toPath()), StandardCharsets.UTF_8));
+      if (!ownedCheck.optBoolean("passed")) {
+        result.putString("stream", "FAIL: inspect my-themes-acceptance.json");
+        finish(Activity.RESULT_CANCELED, result); return;
       }
       thumbnailNavigation();
       themeFlow();
