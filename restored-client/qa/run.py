@@ -33,6 +33,13 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
         subprocess.run(prefix + ['wait-for-device'], timeout=30, check=True)
         subprocess.run(prefix + ['pull', '/sdcard/Android/data/com.lumakeys.android.restored/files/client-qa',
             str(out / 'restored-client-qa')], timeout=60, check=False)
+        # Keep bounded, synthetic input-test results in the run log as well as
+        # artifacts, so an input regression can be diagnosed without a full APK
+        # transfer. No personal editor content or provider credentials are used.
+        for name in ['font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json']:
+            report = out / 'restored-client-qa' / name
+            if report.is_file() and report.stat().st_size <= 65536:
+                print(name + ':\n' + report.read_text(encoding='utf8'), flush=True)
         for name, command in [('restored-client-crashes.txt', ['logcat', '-b', 'crash', '-d']),
                               ('restored-activity-state.txt', ['shell', 'dumpsys', 'activity', 'activities']),
                               ('restored-template-files.txt', ['shell', 'find', '/data/user/0/com.lumakeys.android.restored/files', '-maxdepth', '6', '-type', 'f']),
