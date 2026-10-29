@@ -212,7 +212,10 @@ public final class ClientInstrumentation extends Instrumentation {
           && current.hasWindowFocus()) return current;
       SystemClock.sleep(100);
     }
-    throw new AssertionError("Activity did not gain focus: " + className);
+    Activity last = resumed;
+    throw new AssertionError("Activity did not gain focus: " + className
+        + "; last resumed=" + (last == null ? "none" : last.getClass().getName())
+        + "; focused=" + (last != null && last.hasWindowFocus()));
   }
 
   private View activityView(Activity activity, String name) {
@@ -713,7 +716,16 @@ public final class ClientInstrumentation extends Instrumentation {
       Class<?> target = Class.forName(detailClass, true, getTargetContext().getClassLoader());
       Intent intent = new Intent(getTargetContext(), target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       intent.putExtra("themeId", id);
-      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
+      // Start each independent download case from the focused Home screen.
+      // Apply can leave its own playground below the explicit typing recipient;
+      // finish() is asynchronous, so a new app-context launch can otherwise race
+      // that activity's resume and Android's background-start restrictions.
+      String homeClass = "com.grow.fotoaikeyboard.activity.HomeActivity";
+      Intent homeIntent = new Intent(getTargetContext(), Class.forName(homeClass, true, getTargetContext().getClassLoader()))
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+      runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(homeIntent); });
+      Activity home = await(homeClass);
+      runOnMainSync(() -> { resumed = null; home.startActivity(intent); });
       detail = await(detailClass);
       Activity current = detail;
       long until = SystemClock.uptimeMillis() + 20000;
