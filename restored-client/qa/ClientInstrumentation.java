@@ -597,6 +597,19 @@ public final class ClientInstrumentation extends Instrumentation {
     throw new AssertionError("Original font choice is not visible: " + text);
   }
 
+  private void selectFont(String label, String id) throws Exception {
+    tapView(fontChoice(label));
+    // RecyclerView posts its click callback after touch delivery. Await the
+    // selected ID from this one tap, without retrying or waiting for the map.
+    long until = SystemClock.uptimeMillis() + 2500;
+    JSONObject state = fontState();
+    while (!id.equals(state.optString("selected_font_id")) && SystemClock.uptimeMillis() < until) {
+      SystemClock.sleep(25); state = fontState();
+    }
+    if (!id.equals(state.optString("selected_font_id")))
+      throw new AssertionError("Single " + label + " tap did not select its source row: " + state);
+  }
+
   private void openFontPanel() throws Exception {
     tapView(keyboardView("ivMenu"));
     SystemClock.sleep(500);
@@ -629,7 +642,7 @@ public final class ClientInstrumentation extends Instrumentation {
       View letters = keyboardView("ivKeyboard");
       if (letters != null && letters.isShown()) { tapView(letters); SystemClock.sleep(400); }
       openFontPanel();
-      tapView(fontChoice("ⓒⓘⓡⓒⓛⓔⓢ"));
+      selectFont("ⓒⓘⓡⓒⓛⓔⓢ", "dsvfaddfsda");
       // Exercise the selected style while the source strip is open.
       check.put("before_first_keys", fontState());
       tapKey('a'); tapKey('b');
@@ -645,23 +658,14 @@ public final class ClientInstrumentation extends Instrumentation {
       tapKey('a'); expect(editor, "a");
       check.put("password_remains_plain", true);
       setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
-      openFontPanel(); tapView(fontChoice("Default"));
+      openFontPanel(); selectFont("Default", "default_instafont_id");
       View close = keyboardView("ivInstaFontBack");
       if (close != null && close.isShown()) tapView(close);
       tapKey('a'); expect(editor, "a");
       check.put("default_restores_plain_typing", true);
       setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
-      openFontPanel(); tapView(fontChoice("ⓒⓘⓡⓒⓛⓔⓢ"));
-      // Await this single real tap before hiding its RecyclerView; no retries.
-      long selectionDeadline = SystemClock.uptimeMillis() + 2500;
-      JSONObject selected = fontState();
-      while (!"dsvfaddfsda".equals(selected.optString("selected_font_id"))
-          && SystemClock.uptimeMillis() < selectionDeadline) {
-        SystemClock.sleep(50); selected = fontState();
-      }
-      check.put("before_strip_close", selected);
-      if (!"dsvfaddfsda".equals(selected.optString("selected_font_id")))
-        throw new AssertionError("Single Circles tap did not select the source font: " + selected);
+      openFontPanel(); selectFont("ⓒⓘⓡⓒⓛⓔⓢ", "dsvfaddfsda");
+      check.put("before_strip_close", fontState());
       close = keyboardView("ivInstaFontBack");
       if (close == null || !close.isShown()) throw new AssertionError("Source font strip close control is missing");
       tapView(close);
@@ -673,7 +677,7 @@ public final class ClientInstrumentation extends Instrumentation {
       // ivInstaFontBack is the strip-close action (source click case 14).
       // The full-picker back action (case 11) has different reset semantics.
       setEditor(editor, InputType.TYPE_CLASS_TEXT, "");
-      openFontPanel(); tapView(fontChoice("Default"));
+      openFontPanel(); selectFont("Default", "default_instafont_id");
       close = keyboardView("ivInstaFontBack");
       if (close != null && close.isShown()) tapView(close);
       tapKey('a'); expect(editor, "a");
