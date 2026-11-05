@@ -15,6 +15,18 @@ out = ROOT / 'artifacts'
 # client focus/crash assertions and do not dismiss application error dialogs.
 subprocess.run(prefix + ['shell', 'am', 'force-stop',
     'com.google.android.apps.nexuslauncher'], capture_output=True, timeout=20, check=True)
+# The observation probe may not reach Android's keyboard setup within its
+# bounded onboarding steps. Prepare the explicitly targeted test IME instead
+# of accidentally testing Gboard (observed in run 41965204481).
+component='com.lumakeys.android.restored/com.grow.fotoaikeyboard.keyboardBase.latin.LatinIME'
+with (out/'restored-ime-setup.txt').open('w',encoding='utf8') as setup:
+    for action in ['enable','set']:
+        result=subprocess.run(prefix+['shell','ime',action,component],capture_output=True,text=True,timeout=20,check=True)
+        setup.write(result.stdout+result.stderr)
+    selected=subprocess.run(prefix+['shell','settings','get','secure','default_input_method'],
+        capture_output=True,text=True,timeout=20,check=True).stdout.strip()
+    setup.write('Selected test IME: '+selected+'\n')
+    if selected!=component:raise SystemExit('The intended Luma test IME was not selected.')
 # Content downloads are exercised against the specifically allowed public asset
 # host. Initial onboarding observation still runs with radio/network disabled.
 for command in [['shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'],
