@@ -1626,6 +1626,29 @@ public final class ClientInstrumentation extends Instrumentation {
 
   private void tapView(View view) {
     Rect bounds = new Rect();
+    if(view==null) throw new AssertionError("Cannot tap a missing source view");
+    // IME panel resizing can update the Java view tree before InputDispatcher
+    // receives the corresponding window geometry. Await stable screen bounds
+    // and two presented frames before sending one physical DOWN/UP gesture.
+    Rect previous=new Rect();int stable=0;
+    long until=SystemClock.uptimeMillis()+4000;
+    do {
+      Rect current=new Rect();
+      runOnMainSync(() -> {
+        if(!view.isAttachedToWindow() || !view.isShown() || view.isLayoutRequested()) return;
+        int[] position=new int[2];view.getLocationOnScreen(position);
+        current.set(position[0],position[1],position[0]+view.getWidth(),position[1]+view.getHeight());
+      });
+      if(!current.isEmpty() && current.equals(previous)) stable++;else stable=0;
+      if(stable>=3) break;
+      previous.set(current);SystemClock.sleep(75);
+    } while(SystemClock.uptimeMillis()<until);
+    if(stable<3) throw new AssertionError("Source touch target did not settle");
+    java.util.concurrent.CountDownLatch frames=new java.util.concurrent.CountDownLatch(1);
+    runOnMainSync(() -> view.postOnAnimation(() -> view.postOnAnimation(frames::countDown)));
+    try {
+      if(!frames.await(3,java.util.concurrent.TimeUnit.SECONDS)) throw new AssertionError("Source touch target frame was not presented");
+    } catch(InterruptedException error) {Thread.currentThread().interrupt();throw new AssertionError(error);}
     runOnMainSync(() -> {
       if (view == null || !view.isShown() || !view.getGlobalVisibleRect(bounds)) return;
       // View's global rectangle is in its root/window coordinate space. The
