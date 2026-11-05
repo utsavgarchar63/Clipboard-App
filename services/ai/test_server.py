@@ -77,6 +77,36 @@ class ServerTest(unittest.TestCase):
                     generate({'text': 'Draft', 'format': 'Standard', 'tone': 'Polite'})
                 self.assertEqual(error.exception.status, 429)
 
+    def test_provider_statuses_keep_actionable_safe_codes(self):
+        with patch.dict(os.environ, {'GEMINI_API_KEY': 'test-only', 'GEMINI_MODEL': 'model-test'}):
+            for upstream, status, code in [(401,403,'access_denied'), (403,403,'access_denied'),
+                    (400,503,'provider_unconfigured'), (404,503,'provider_unconfigured'),
+                    (429,429,'quota_exceeded'), (504,504,'timeout'), (503,502,'service_unavailable')]:
+                with self.subTest(upstream=upstream), patch('server.provider_open', side_effect=
+                        urllib.error.HTTPError('https://provider', upstream, 'secret-provider-detail', {}, None)):
+                    with self.assertRaises(RequestError) as error:
+                        generate({'text':'Draft','format':'Standard','tone':'Polite'})
+                    self.assertEqual((error.exception.status,error.exception.code),(status,code))
+                    self.assertNotIn('secret-provider-detail',error.exception.message)
+
+    def test_blocked_or_truncated_writing_is_not_a_complete_result(self):
+        cases = [({'promptFeedback':{'blockReason':'SAFETY'}}, 'response_blocked'),
+                 ({'candidates':[{'finishReason':'SAFETY','content':{'parts':[{'text':'partial'}]}}]},'response_blocked'),
+                 ({'candidates':[{'finishReason':'MAX_TOKENS','content':{'parts':[{'text':'partial'}]}}]},'response_incomplete')]
+        with patch.dict(os.environ, {'GEMINI_API_KEY':'test-only','GEMINI_MODEL':'model-test'}):
+            for value, code in cases:
+                with self.subTest(code=code), patch('server.provider_open',return_value=io.BytesIO(json.dumps(value).encode())):
+                    with self.assertRaises(RequestError) as error:
+                        generate({'text':'Draft','format':'Standard','tone':'Polite'})
+                    self.assertEqual((error.exception.status,error.exception.code),(422,code))
+
+    def test_http_errors_use_codes_without_leaking_provider_details(self):
+        def rejected(value):
+            raise RequestError(503,'AI provider is not configured.','provider_unconfigured')
+        self.server.compose=rejected
+        self.assertEqual(self.call({'text':'Draft','format':'Rewrite','tone':'Polite'}),
+                         (503,{'error':'AI provider is not configured.','code':'provider_unconfigured'}))
+
 
 if __name__ == '__main__':
     unittest.main()

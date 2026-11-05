@@ -115,6 +115,10 @@ public final class ReferenceAiPanel {
             panel.composerContainer.setMinimumHeight(panel.typingMinimumHeight);
         }
       });
+      root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+        public void onViewAttachedToWindow(View view) { }
+        public void onViewDetachedFromWindow(View view) { panel.close(); }
+      });
       Log.i("LumaAi", "Reference Composer attached to source IME");
     } catch (Exception error) {
       Log.e("LumaAi", "Could not attach the reference Composer control", error);
@@ -315,6 +319,10 @@ public final class ReferenceAiPanel {
     showInput();
     visible("con_composer_input_state", false);
     visible("con_composer_error_state", true);
+    View title = view("tv_composer_error_title");
+    if (title instanceof TextView) ((TextView) title).setText("No AI result");
+    View retry = view("tv_composer_retry_error");
+    if (retry instanceof TextView) ((TextView) retry).setText("Edit draft");
     View hint = view("tv_composer_error_hint");
     if (hint instanceof TextView)
       ((TextView) hint).setText(message);
@@ -341,7 +349,7 @@ public final class ReferenceAiPanel {
     final AiService client;
     try { client = AiService.configured(root.getContext()); }
     catch (Exception error) { failure("AI service configuration is invalid. Your text has not been sent."); return; }
-    if (client == null) { failure("AI service is not set up yet. Your text has not been sent."); return; }
+    if (client == null) { failure("AI service is not set up yet. Your text has not been sent. Return to your draft and try again after setup."); return; }
     endTyping();
     visible("clLayKeyboard", false);
     showInput(); visible("con_composer_input_state", false); visible("con_composer_loading_state", true);
@@ -354,7 +362,8 @@ public final class ReferenceAiPanel {
       String answer = null;
       String problem = null;
       try { answer = client.compose(input, format, tone); }
-      catch (Exception error) { problem = "AI request failed. Check your connection and try again."; }
+      catch (AiService.Failure error) { problem = AiService.message(error.code); }
+      catch (Exception error) { problem = AiService.message("connection"); }
       final String result = answer;
       final String error = problem;
       root.post(() -> {
@@ -362,12 +371,21 @@ public final class ReferenceAiPanel {
             || composer == null || !composer.isShown()) return;
         request = null; sending = false;
         if (error != null) { failure(error); return; }
-        showInput(); visible("con_composer_input_state", false); visible("con_composer_output_state", true);
-        generatedText = result;
-        View output = view("tv_composer_result");
-        if (output instanceof TextView) ((TextView) output).setText(result);
+        showResult(result);
       });
     }, "LumaComposerRequest").start();
+  }
+
+  private void showResult(String result) {
+    if (sensitiveEditor() || openedEditor != serviceInfo(ime) || composer == null || !composer.isShown()) return;
+    if (result == null || result.trim().isEmpty() || result.length() > 8000) {
+      failure(AiService.message("invalid_response")); return;
+    }
+    endTyping(); visible("clLayKeyboard", false);
+    showInput(); visible("con_composer_input_state", false); visible("con_composer_output_state", true);
+    generatedText = result.trim();
+    View output = view("tv_composer_result");
+    if (output instanceof TextView) ((TextView) output).setText(generatedText);
   }
 
   private void insertResult() {
@@ -375,8 +393,9 @@ public final class ReferenceAiPanel {
     InputConnection connection = ime.getCurrentInputConnection();
     if (!sensitiveEditor() && openedEditor == serviceInfo(ime) && generatedText != null
         && result instanceof TextView && connection != null && ((TextView) result).length() > 0) {
-      connection.commitText(generatedText, 1);
-      close();
+      if (connection.commitText(generatedText, 1)) close();
+      else android.widget.Toast.makeText(root.getContext(), "Could not insert here. Your result is still available.",
+          android.widget.Toast.LENGTH_LONG).show();
     }
   }
 

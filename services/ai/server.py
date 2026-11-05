@@ -26,8 +26,8 @@ def provider_open(request):
 
 
 class RequestError(Exception):
-    def __init__(self, status: int, message: str):
-        self.status, self.message = status, message
+    def __init__(self, status: int, message: str, code: str = 'request_rejected'):
+        self.status, self.message, self.code = status, message, code
 
 
 def validate(value: object) -> dict:
@@ -47,7 +47,7 @@ def generate(value: dict) -> str:
     key = os.environ.get('GEMINI_API_KEY', '')
     model = os.environ.get('GEMINI_MODEL', '')
     if not key or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]{1,99}', model):
-        raise RequestError(503, 'AI provider is not configured.')
+        raise RequestError(503, 'AI provider is not configured.', 'provider_unconfigured')
     instructions = ("You are a keyboard writing assistant. Return only the requested writing, "
                     "without a preamble. Use the input language unless asked otherwise. "
                     f"Task: {value['format']}. Tone: {value['tone']}. "
@@ -67,17 +67,37 @@ def generate(value: dict) -> str:
         if len(data) > 262144:
             raise RequestError(502, 'AI response exceeds the expected limit.')
         result = json.loads(data)
+        feedback = result.get('promptFeedback', {})
+        if feedback.get('blockReason') not in (None, '', 'BLOCK_REASON_UNSPECIFIED'):
+            raise RequestError(422, 'AI could not return this writing.', 'response_blocked')
         candidates = result.get('candidates', [])
-        parts = candidates[0].get('content', {}).get('parts', []) if candidates else []
+        candidate = candidates[0] if candidates else {}
+        finish = candidate.get('finishReason')
+        if finish == 'MAX_TOKENS':
+            raise RequestError(422, 'AI did not finish the response. Try a shorter request.', 'response_incomplete')
+        if finish not in (None, '', 'STOP'):
+            raise RequestError(422, 'AI could not return this writing.', 'response_blocked')
+        parts = candidate.get('content', {}).get('parts', [])
         text = ''.join(part['text'] for part in parts if not part.get('thought') and isinstance(part.get('text'), str)).strip()
         if not text or len(text) > 8000:
-            raise RequestError(502, 'AI returned no usable writing. Try a different request.')
+            raise RequestError(502, 'AI returned no usable writing. Try a different request.', 'invalid_response')
         return text
     except urllib.error.HTTPError as error:
-        raise RequestError(429 if error.code == 429 else 502,
-                           'AI request limit reached.' if error.code == 429 else 'AI provider request failed.') from None
-    except (urllib.error.URLError, TimeoutError, socket.timeout, ValueError, KeyError, TypeError, AttributeError):
-        raise RequestError(502, 'AI provider is temporarily unavailable.') from None
+        status, message, code = {
+            429: (429, 'AI request limit reached.', 'quota_exceeded'),
+            401: (403, 'AI provider access is not configured correctly.', 'access_denied'),
+            403: (403, 'AI provider access is not configured correctly.', 'access_denied'),
+            400: (503, 'AI provider configuration needs attention.', 'provider_unconfigured'),
+            404: (503, 'AI provider model is not available.', 'provider_unconfigured'),
+            408: (504, 'AI provider timed out.', 'timeout'),
+            504: (504, 'AI provider timed out.', 'timeout'),
+        }.get(error.code, (502, 'AI provider is temporarily unavailable.', 'service_unavailable'))
+        error.close()
+        raise RequestError(status, message, code) from None
+    except (TimeoutError, socket.timeout):
+        raise RequestError(504, 'AI provider timed out.', 'timeout') from None
+    except (urllib.error.URLError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+        raise RequestError(502, 'AI provider is temporarily unavailable.', 'service_unavailable') from None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -125,7 +145,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise RequestError(400, 'Invalid JSON.') from None
             self.reply(200, {'text': self.server.compose(value)})
         except RequestError as error:
-            self.reply(error.status, {'error': error.message})
+            self.reply(error.status, {'error': error.message, 'code': error.code})
         except (TimeoutError, socket.timeout):
             self.reply(408, {'error': 'Request timed out.'})
         except Exception:

@@ -1,6 +1,6 @@
 # AI Composer setup
 
-Build 100 has a real HTTPS request/response path in the original Composer panel.
+The client has a real HTTPS request/response path in the original Composer panel.
 Its default endpoint is empty because no owned AI account/key was supplied.
 The delivered build therefore says the service is not set up and sends no draft.
 This is not a live-generation acceptance claim.
@@ -35,8 +35,14 @@ Protocol: `POST /v1/compose` with JSON `text` (1–4000 characters), `format`
 (`Standard`, `Rewrite`, `Shorten`, `Expand`, `Fix grammar`) and `tone`
 (`Polite`, `Friendly`, `Professional`, `Casual`). Return `200 application/json`
 with `{"text":"generated writing"}`. Errors use non-200 status and no generated text.
+Errors also carry a safe `code`, such as `provider_unconfigured`, `access_denied`,
+`quota_exceeded`, `timeout`, `response_blocked` or `response_incomplete`. The client
+uses fixed messages and never displays arbitrary provider diagnostics. Editing
+after an error preserves the draft. Blocked/truncated provider output is rejected.
 The client rejects redirects, oversized/empty responses and late results after
 the editor changes or Composer closes. It inserts only after the user's Insert tap.
 
 The client/backend do not implement GIF search, photo generation, avatars or
 translation accounts; each still needs its own owned provider integration.
+The source/account diagnosis and current limits are in
+[AI_GENERATE_STATUS.md](../../reference/AI_GENERATE_STATUS.md).

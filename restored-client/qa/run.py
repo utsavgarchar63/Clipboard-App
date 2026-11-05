@@ -42,7 +42,7 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
         # Keep bounded, synthetic input-test results in the run log as well as
         # artifacts, so an input regression can be diagnosed without a full APK
         # transfer. No personal editor content or provider credentials are used.
-        for name in ['font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json', 'my-themes-acceptance.json']:
+        for name in ['ai-transport-acceptance.json', 'font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json', 'my-themes-acceptance.json']:
             report = out / 'restored-client-qa' / name
             if report.is_file() and report.stat().st_size <= 65536:
                 print(name + ':\n' + report.read_text(encoding='utf8'), flush=True)
@@ -66,3 +66,12 @@ if owned_report.is_file():
         if features.is_file(): print('Owned-theme diagnostic tail:\n' + features.read_text(encoding='utf8')[-16000:], flush=True)
 if timed_out:
     raise SystemExit('Client inspection timed out. Partial evidence was preserved.')
+import json
+transport_path=out/'restored-client-qa/ai-transport-acceptance.json'
+transport=json.loads(transport_path.read_text(encoding='utf8')) if transport_path.is_file() else {}
+if not transport.get('passed') or transport.get('cases',0)<16 or transport.get('live_generation_verified') is not False:
+    raise SystemExit('AI transport/error/cancellation contract checks failed; no live provider was used.')
+composer_path=out/'restored-client-qa/keyboard-ai-acceptance.json'
+composer=json.loads(composer_path.read_text(encoding='utf8')) if composer_path.is_file() else {}
+if not composer.get('error_returns_to_saved_draft') or not composer.get('explicit_insert_with_transport_fixture'):
+    raise SystemExit('Composer error recovery or explicit result insertion failed.')

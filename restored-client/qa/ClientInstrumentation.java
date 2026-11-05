@@ -67,6 +67,7 @@ public final class ClientInstrumentation extends Instrumentation {
       device.put("native_library_directory", getTargetContext().getApplicationInfo().nativeLibraryDir);
       device.put("page_size", android.system.Os.sysconf(android.system.OsConstants._SC_PAGESIZE));
       write("device-context.json", device.toString(2));
+      write("ai-transport-acceptance.json", AiTransportChecks.run(getTargetContext()).toString(2));
       AccessibilityServiceInfo info = getUiAutomation().getServiceInfo();
       info.flags |=
           AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
@@ -1207,6 +1208,29 @@ public final class ClientInstrumentation extends Instrumentation {
       if (failure == null || !failure.isShown()) throw new AssertionError("Unconfigured AI must settle into a bounded error state");
       check.put("bounded_unavailable_state_verified", true);
       capture("keyboard-composer-unavailable");
+      View errorHint=keyboardView("tv_composer_error_hint");
+      if(!(errorHint instanceof android.widget.TextView)
+          || !((android.widget.TextView)errorHint).getText().toString().contains("not been sent"))
+        throw new AssertionError("Missing-provider state must explain that the draft was not sent");
+      String savedDraft=((EditText)input).getText().toString();
+      tapView(keyboardView("tv_composer_retry_error"));SystemClock.sleep(300);
+      expect((EditText)input,savedDraft);expect(editor,selected);
+      check.put("error_returns_to_saved_draft",true);
+      // Inject a labelled transport fixture into the ordinary result renderer,
+      // then physically tap the original Insert control. No provider is faked.
+      Object panel=ai.getTag(getTargetContext().getResources().getIdentifier("flAskAiSlot","id",getTargetContext().getPackageName()));
+      Method showResult=panel.getClass().getDeclaredMethod("showResult",String.class);showResult.setAccessible(true);
+      Throwable[] renderError=new Throwable[1];
+      runOnMainSync(() -> {try {showResult.invoke(panel,"Composer insertion fixture");}
+        catch(Throwable error){renderError[0]=error;} });
+      if(renderError[0]!=null) throw new Exception("Cannot render transport result fixture",renderError[0]);
+      expect(editor,selected);
+      tapView(keyboardView("tv_composer_insert"));
+      expect(editor,"Composer insertion fixture");
+      check.put("explicit_insert_with_transport_fixture",true);
+      check.put("insert_fixture_is_live_generation",false);
+      // Reopen for the independent Back/lifecycle checks below.
+      tapView(keyboardRoot().findViewById(buttonId));SystemClock.sleep(300);
       View back = root.findViewById(getTargetContext().getResources().getIdentifier("iv_composer_back", "id", getTargetContext().getPackageName()));
       tapView(back);
       View keyboard = root.findViewById(getTargetContext().getResources().getIdentifier("clLayKeyboard", "id", getTargetContext().getPackageName()));
