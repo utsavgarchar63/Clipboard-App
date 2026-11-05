@@ -79,3 +79,15 @@ the tested scope. The full acceptance matrix and missing owned integrations abov
 remain applicable. The current prepared local source is
 `.restored-work/client-feature-fix/`; its 20 patched files, LF-normalized manifest
 and 1,025 cached images match the build receipts. Bootstrap Java stays separate.
+
+
+## Build 107 acceptance — 5 November 2026
+
+[Run 41966022343](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/41966022343) passes the complete named source-client suite, including the
+new My Themes tab, two actual preview matches and both offline Apply/type/delete
+flows. Composer/GIF typing, localized request options, 24 free collection entries,
+licensed theme Apply, source fonts, Emoji/Clipboard, Kaomoji/Text Art, Search,
+DIY/theme/Sticker routes and nine-screen branding checks pass. The local prepared
+source is `.restored-work/client-build107/`; source matching is recorded in
+`artifacts/SOURCE_RECONSTRUCTION.json`. AI generation, live GIF results, full parity,
+physical-device acceptance and Play setup remain outstanding.

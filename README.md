@@ -41,13 +41,11 @@ Physical ARM64/16 KB runtime acceptance remains pending. AI, GIF services, accou
 Play publishing still require owned integrations and release verification.
 Listing copy and graphics in [`store/`](store/ASO_RESEARCH.md) remain drafts.
 
-Current local delivery: `artifacts/LumaKeyboard-build97-preview.apk` (version 97).
-The matching signed draft is `artifacts/LumaKeyboard-build97-DRAFT.aab`; it is not
-ready for Play upload. [Device evidence](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40318891326) and
-[`artifacts/VALIDATION.md`](artifacts/VALIDATION.md) cover actual online/offline
-thumbnail taps, four Store tabs, theme/DIY application, Sticker installation,
-Clipboard paste, Emoji insertion and original Composer UI/password safeguards.
-Actual AI generation and owned service integrations remain unavailable.
+Current local delivery: `artifacts/LumaKeyboard-build107-ai-r1-preview.apk` (version 107).
+Open **Themes → My Themes** for the bundled **Golden Claw** and **Web Weaver**
+ready themes; both pass offline Apply and typing. [Device evidence](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/41966022343) and
+[delivery notes](artifacts/DELIVERY.md) cover the other verified source features.
+Signed AAB and store assets are drafts. Actual AI generation and owned service integrations remain unavailable.
 
 ## Install and select the active keyboard
 

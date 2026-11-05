@@ -9,7 +9,7 @@
       "limit": 80
     },
     "full-description": {
-      "characters": 1160,
+      "characters": 1301,
       "limit": 4000
     }
   },
@@ -41,7 +41,9 @@
     "all_features_verified",
     "native_64bit_verified",
     "native_16kb_verified",
-    "physical_device_verified"
+    "physical_device_verified",
+    "content_rights_verified",
+    "sdk_permission_runtime_review_verified"
   ],
   "note": "Asset format validation is separate from app functionality, native ABI, signing, policy, and Play account verification."
 }

@@ -1,0 +1,22 @@
+{
+  "observed_grid_items": 2,
+  "observed_matching_previews": 2,
+  "tab_items": 2,
+  "previews_match_pack_assets": 2,
+  "offline": true,
+  "themes": [
+    {
+      "id": "luma_golden_claw_v1",
+      "name": "Golden Claw",
+      "installed_files": 82,
+      "offline_apply_and_typing": true
+    },
+    {
+      "id": "luma_web_weaver_v1",
+      "name": "Web Weaver",
+      "installed_files": 82,
+      "offline_apply_and_typing": true
+    }
+  ],
+  "passed": true
+}

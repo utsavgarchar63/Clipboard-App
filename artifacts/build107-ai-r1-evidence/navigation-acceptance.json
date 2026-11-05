@@ -1,0 +1,100 @@
+[
+  {
+    "route": "home-first",
+    "offline": false,
+    "theme_id_extra": "660a48851be080ae4735eca3",
+    "loading_overlay_dismissed": true,
+    "passed": true
+  },
+  {
+    "route": "themes-first",
+    "offline": false,
+    "theme_id_extra": "67985da8e78891c5389666a4",
+    "loading_overlay_dismissed": true,
+    "passed": true
+  },
+  {
+    "route": "themes-fifth",
+    "offline": false,
+    "theme_id_extra": "698acaac27d8451723917a27",
+    "loading_overlay_dismissed": true,
+    "passed": true
+  },
+  {
+    "route": "store-stickers",
+    "offline": false,
+    "visible_catalog_items": 10,
+    "tabs": [
+      {
+        "tab": "Sticker",
+        "items": 10,
+        "passed": true
+      },
+      {
+        "tab": "Insta Fonts",
+        "items": 43,
+        "passed": true
+      },
+      {
+        "tab": "Text Arts",
+        "items": 67,
+        "passed": true
+      },
+      {
+        "tab": "Kaomoji",
+        "items": 24,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "route": "home-first",
+    "offline": true,
+    "theme_id_extra": "660a48851be080ae4735eca3",
+    "loading_overlay_dismissed": true,
+    "passed": true
+  },
+  {
+    "route": "themes-first",
+    "offline": true,
+    "theme_id_extra": "67985da8e78891c5389666a4",
+    "loading_overlay_dismissed": true,
+    "passed": true
+  },
+  {
+    "route": "themes-fifth",
+    "offline": true,
+    "theme_id_extra": "698acaac27d8451723917a27",
+    "loading_overlay_dismissed": true,
+    "passed": true
+  },
+  {
+    "route": "store-stickers",
+    "offline": true,
+    "visible_catalog_items": 10,
+    "tabs": [
+      {
+        "tab": "Sticker",
+        "items": 10,
+        "passed": true
+      },
+      {
+        "tab": "Insta Fonts",
+        "items": 43,
+        "passed": true
+      },
+      {
+        "tab": "Text Arts",
+        "items": 67,
+        "passed": true
+      },
+      {
+        "tab": "Kaomoji",
+        "items": 24,
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+]

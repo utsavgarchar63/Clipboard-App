@@ -1,12 +1,14 @@
 {
-  "file": "LumaKeyboard-build97-DRAFT.aab",
-  "bytes": 167171160,
-  "sha256": "471a42fa646d99fd6dd40dc41aa44116ec092abded327ee9bccdd37aee556cd3",
-  "source_apk_sha256": "145f4527f1f30b130a21452ec4a4a3e8307cbe4a50789d13ba6a15bce18f4a1e",
+  "file": "LumaKeyboard-build107-ai-r1-DRAFT.aab",
+  "bytes": 170782568,
+  "sha256": "e26627009f0bbb9a83b896543f7a7c6ea2414fe4744bc42b6ce0a4244d091c95",
+  "source_apk_sha256": "d0b9ea9cad4e9d4702811765c76862041cc851aa5736f8cc835349b2b40cb566",
   "native_abis": [
     "arm64-v8a",
     "armeabi-v7a"
   ],
+  "asset_packager_version": "Android Asset Packaging Tool (aapt) 2.20-14304508",
+  "asset_packager_sha256": "1f02121ed78cf80865c1dfae460d227021bc64338f307591a6a8686f0e100233",
   "bundletool_structural_validation": "passed",
   "jar_signature_validation": "passed",
   "native_zip_alignment_request": "PAGE_ALIGNMENT_16K",

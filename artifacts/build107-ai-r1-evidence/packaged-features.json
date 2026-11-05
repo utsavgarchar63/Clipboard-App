@@ -1,0 +1,17 @@
+{
+  "apk": "LumaKeyboard-build107-ai-r1-preview.apk",
+  "apk_sha256": "d0b9ea9cad4e9d4702811765c76862041cc851aa5736f8cc835349b2b40cb566",
+  "theme_records": 231,
+  "owned_ready_themes": 2,
+  "free_collection_records": 24,
+  "newly_free_licensed_themes": 20,
+  "cached_preview_images": 1027,
+  "reference_catalog_theme_names": 0,
+  "reference_loading_wordmarks_replaced": 10,
+  "owned_packs_integrity_verified": true,
+  "ai_endpoint_configured": false,
+  "scope": "Static final signed APK inspection; runtime acceptance is separate.",
+  "persistent_signer_matches_build97": true,
+  "signing_certificate_sha256": "faf75830227a6740505f4aff4b63babafe512179726735bbfc13eea7b58d5bac",
+  "native_zip_alignment_check_passed": true
+}

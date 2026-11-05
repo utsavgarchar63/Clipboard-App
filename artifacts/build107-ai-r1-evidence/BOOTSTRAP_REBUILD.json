@@ -1,0 +1,26 @@
+{
+  "base_source_build_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/40858445104",
+  "base_apk_sha256": "63863073b9c0e7501bec4f43187fdb18f300794bfe20c50288ae829ecb77dcdb",
+  "bootstrap_source_commit": "2f828049d3311c8103f7ec5fbfedb6e591ac8c39",
+  "bootstrap_java_sha256": {
+    "AiService.java": "e9512b25129b14420f85a35ea484cb2ea5ec8b2f1bd897de35f720b29c10de59",
+    "BootstrapProvider.java": "187846c9efcc3391136917211b19cc8709d86815d5717666a29a95e652db1067",
+    "BundledFonts.java": "c1db3a18d9343d2c1610bb5a0d797d1b9a72aae6e2a8db3eedabb8c0180beb47",
+    "CatalogArtwork.java": "7221b8c0eeb3b8939a7afd312a7903859093475b6ebc7043d3342bab821cf5ef",
+    "CatalogSearch.java": "3b915403516942aace023e0e0cb2fafabbb1293bf1fb8abcd7f7611111e1cc4e",
+    "EmojiGlyph.java": "b82dfb8305d5e5c7437b910a5b60f445605d92e3e4dbc18c2218ca2650754b36",
+    "FreeThemeCollection.java": "70cd555b4eebc8bf750061d3c5f8f10e6de7b8167c7df62959f3353042d3cef5",
+    "OwnedThemes.java": "6b4c4a4620e171945ede8057d62e66e21e898617160170b9a1b314d47d53bd6e",
+    "ReferenceAiPanel.java": "627f0d5ba263e10f2eab690ee13bcaced5d709c86b8b348fb70cf3e7312a2451"
+  },
+  "bootstrap_dex": {
+    "class": "com.lumakeys.bootstrap.BootstrapProvider",
+    "dex": "classes5.dex",
+    "sha256": "b7ee5c73212476daa03ecb581bcf9d19286a867597b5d3cf4fac51e7c77dfb47",
+    "scope": "Verify bundled DIY defaults; named bundled catalog/detail/recommendation operations; public asset DNS/images; original Composer UI and explicit owned HTTPS AI requests (unconfigured by default); licensed catalog pricing is free; no subscription spoofing or simulated AI results"
+  },
+  "retained_payload_entries": 4416,
+  "all_payload_entries_except_owned_classes5_and_signatures_unchanged": true,
+  "release_ready": false,
+  "scope": "Byte-identical recovered client DEX/resources/assets/native libraries; rebuilt owned Java adapters only. Device acceptance is separate."
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-05",
+  "command": "python -X utf8 -m unittest discover -s services/ai -v",
+  "tests_passed": 8,
+  "tests_failed": 0,
+  "source_commit": "2f828049d3311c8103f7ec5fbfedb6e591ac8c39",
+  "server_sha256": "71c1aed6d242c561f1da9fce26ff02fc2b2e04347fa314117be586c568cf81a1",
+  "test_sha256": "3caf718c9d96579e1756dbbd4085266084482c1277501ee1c0e9e528a55ecb25",
+  "transport": "Injected transport plus local loopback HTTP only",
+  "live_provider_requests": 0,
+  "live_generation_verified": false,
+  "scope": [
+    "draft request contract",
+    "invalid requests rejected before provider",
+    "missing provider returns 503",
+    "upstream request and thought filtering",
+    "malformed/empty response rejection",
+    "safe upstream HTTP status codes",
+    "blocked/truncated output rejection",
+    "HTTP error-code serialization"
+  ]
+}

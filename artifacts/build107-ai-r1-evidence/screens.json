@@ -1,0 +1,193 @@
+[
+  {
+    "screen": "home",
+    "class": "com.grow.fotoaikeyboard.activity.HomeActivity",
+    "opened": true,
+    "note": "Screen opening and capture only; not a full feature acceptance test"
+  },
+  {
+    "screen": "settings",
+    "class": "com.grow.fotoaikeyboard.presentation.setting.SettingActivity",
+    "opened": true,
+    "note": "Screen opening and capture only; not a full feature acceptance test"
+  },
+  {
+    "screen": "typing",
+    "class": "com.grow.fotoaikeyboard.presentation.setting.SettingTypingActivity",
+    "opened": true,
+    "note": "Screen opening and capture only; not a full feature acceptance test"
+  },
+  {
+    "screen": "preferences",
+    "class": "com.grow.fotoaikeyboard.presentation.setting.SettingPreferencesActivity",
+    "opened": true,
+    "note": "Screen opening and capture only; not a full feature acceptance test"
+  },
+  {
+    "screen": "languages",
+    "class": "com.grow.fotoaikeyboard.presentation.setting.keyboardLanguage.latestFlow.KbLanguageActivity",
+    "opened": true,
+    "note": "Screen opening and capture only; not a full feature acceptance test"
+  },
+  {
+    "screen": "emoji-style",
+    "class": "com.grow.fotoaikeyboard.presentation.emojiStyle.activity.EmojiStyleActivity",
+    "opened": true,
+    "note": "Screen opening and capture only; not a full feature acceptance test"
+  },
+  {
+    "screen": "diy",
+    "class": "com.grow.diy.presentation.diy.ui.DIYActivity",
+    "diy_assets": {
+      "bundled_diy_complete": true,
+      "normal_key_bitmap_loaded": true,
+      "key_directory": "\/data\/user\/0\/com.lumakeys.android.restored\/files\/DIY\/DefaultData\/diy_love\/key",
+      "key_directory_exists": true,
+      "normal_key_file_exists": true,
+      "font_path": "\/data\/user\/0\/com.lumakeys.android.restored\/files\/DIY\/DefaultData\/diy_love\/Radhistone.ttf",
+      "font_path_exists": true,
+      "local_template_files": [
+        {
+          "path": "DIY\/DefaultData\/default_key\/drawable\/normal_key.png",
+          "bytes": 3159
+        },
+        {
+          "path": "DIY\/DefaultData\/default_key\/data.json",
+          "bytes": 3150
+        },
+        {
+          "path": "DIY\/DefaultData\/default_key\/default.ttf",
+          "bytes": 168260
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_default\/key\/drawable\/normal_key.png",
+          "bytes": 3159
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_default\/data.json",
+          "bytes": 4469
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_default\/Roboto-Regular.ttf",
+          "bytes": 168260
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_love\/effect\/data.json",
+          "bytes": 220
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_love\/data.json",
+          "bytes": 4574
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_love\/key\/drawable\/normal_key.png",
+          "bytes": 4549
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_love\/key\/drawable-land\/normal_key.png",
+          "bytes": 1444
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_love\/lens\/data.json",
+          "bytes": 246
+        },
+        {
+          "path": "DIY\/DefaultData\/diy_love\/Radhistone.ttf",
+          "bytes": 493812
+        },
+        {
+          "path": "OwnedThemes\/golden_claw_v1\/key\/drawable-land\/normal_key.png",
+          "bytes": 459
+        },
+        {
+          "path": "OwnedThemes\/golden_claw_v1\/key\/drawable\/normal_key.png",
+          "bytes": 515
+        },
+        {
+          "path": "OwnedThemes\/golden_claw_v1\/Roboto-Regular.ttf",
+          "bytes": 168260
+        },
+        {
+          "path": "OwnedThemes\/golden_claw_v1\/data.json",
+          "bytes": 3883
+        },
+        {
+          "path": "OwnedThemes\/web_weaver_v1\/key\/drawable-land\/normal_key.png",
+          "bytes": 463
+        },
+        {
+          "path": "OwnedThemes\/web_weaver_v1\/key\/drawable\/normal_key.png",
+          "bytes": 517
+        },
+        {
+          "path": "OwnedThemes\/web_weaver_v1\/Roboto-Regular.ttf",
+          "bytes": 168260
+        },
+        {
+          "path": "OwnedThemes\/web_weaver_v1\/data.json",
+          "bytes": 3882
+        },
+        {
+          "path": "Theme\/Default\/Roboto-Regular.ttf",
+          "bytes": 168260
+        },
+        {
+          "path": "Theme\/Default\/data.json",
+          "bytes": 3911
+        },
+        {
+          "path": "Theme\/Default\/key\/drawable-land\/normal_key.png",
+          "bytes": 1233
+        },
+        {
+          "path": "Theme\/Default\/key\/drawable\/normal_key.png",
+          "bytes": 1138
+        }
+      ]
+    },
+    "diy_catalog": {
+      "catalog": "diy_backgrounds",
+      "categories": 2,
+      "loaded_preview_images": 9,
+      "passed": true
+    },
+    "diy_tabs": [
+      {
+        "index": 0,
+        "visible_catalog_items": 5,
+        "passed": true
+      },
+      {
+        "index": 1,
+        "visible_catalog_items": 8,
+        "passed": true
+      },
+      {
+        "index": 2,
+        "visible_catalog_items": 6,
+        "passed": true
+      },
+      {
+        "index": 3,
+        "visible_catalog_items": 21,
+        "passed": true
+      }
+    ],
+    "opened": true,
+    "note": "Screen opening and capture only; not a full feature acceptance test"
+  },
+  {
+    "screen": "keyboard",
+    "class": "com.grow.diy.presentation.diy.ui.TestKeyboardActivity",
+    "template": {
+      "expected_name": "Luma Classic",
+      "selected_model_found": true,
+      "portrait_key_present": true,
+      "landscape_key_present": true
+    },
+    "ime_package": "com.lumakeys.android.restored",
+    "own_keyboard_visible": true,
+    "opened": true,
+    "note": "Screen opening and capture only; not a full feature acceptance test"
+  }
+]

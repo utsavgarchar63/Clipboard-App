@@ -1,0 +1,117 @@
+{
+  "brand": "Luma Keyboard",
+  "version_display": "2.5.5-luma.11 (107)",
+  "changes": [
+    {
+      "path": "assets/themes_static.json",
+      "before": "93f7ee5fb44bb8f10e84c0b0b114c39fb816316bc4e24d290f6ec51db61f8e49",
+      "after": "84a8aff37492696a51c405d4568d1bca45365bd271dbd875b9ef810fdcb2e246",
+      "scope": "Reference brand removed from bundled catalog display labels; IDs and URLs retained"
+    },
+    {
+      "path": "res/drawable/ic_place_holder.xml",
+      "removed_generated_resource": "res/drawable/ic_place_holder.png",
+      "before": "f734fce2f55c7da8ea20367051590208c03d236941d65017fa9861fcbdb360c1",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/ic_placeholder_1_1.xml",
+      "removed_generated_resource": "res/drawable/ic_placeholder_1_1.webp",
+      "before": "213b96197de362ff144115b258a8b18b2f45e28a6138cb813a57a680faa0ed99",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/theme_detail_place_holder.xml",
+      "removed_generated_resource": "res/drawable/theme_detail_place_holder.webp",
+      "before": "56fa0258f0d7e3135e7400b56c25ae5af52ed0596fa33bd9e123e5b85a5424b0",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/ic_place_holder_ai_creation.xml",
+      "removed_generated_resource": "res/drawable/ic_place_holder_ai_creation.webp",
+      "before": "24dc78969b9d3ad9a03375807102863cbf599ffa5ad34058633a5029bd46fda1",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/homescreen_features_banner_loading.xml",
+      "removed_generated_resource": "res/drawable/homescreen_features_banner_loading.webp",
+      "before": "4928f8ce98182140547ad98b20bca253c29e9f107a9cd03fdaee83b88e7db28d",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/shimmer_keyboard_loading.xml",
+      "removed_generated_resource": "res/drawable/shimmer_keyboard_loading.png",
+      "before": "e230f10c0db34c39b64fdb00e807bf7bae45b763735896747f607d4b11897f91",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/ic_default.xml",
+      "removed_generated_resource": "res/drawable/ic_default.jpg",
+      "before": "5ccb8b6f65e4613e97aac1ed120dfd292b78fbaeb60944019b3bb508e154495f",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/data_placeholder.xml",
+      "removed_generated_resource": "res/drawable/data_placeholder.xml",
+      "before": "3d6ca5d3f469ae694b92ee1c5487b3f9ccf061f39fa26c84a427595df5bdb8ae",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/loading_data.xml",
+      "removed_generated_resource": "res/drawable/loading_data.xml",
+      "before": "b35d0e7027aafe57f01c57c6a920f96236b72f8da2ea5bfaa6a329b8edd054f4",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/shimmer_banner_loading.xml",
+      "removed_generated_resource": "res/drawable/shimmer_banner_loading.xml",
+      "before": "ca6502ee9d0943f1648778ce6576ac14a7fc5378e28f2b55b3c9b2e877a149e9",
+      "after": "dec8f1ae992b0f4041836a489670252a25814202e0917df2dd06fc2e52fd987c",
+      "scope": "Neutral owned vector loading artwork; source drawable ID retained"
+    },
+    {
+      "path": "res/drawable/ic_app_icon_caller.xml",
+      "removed_generated_resource": "res/drawable/ic_app_icon_caller.webp",
+      "before": "a99a8379ff0c3165327c5591cc2b640276ee79d03e4c57b69e91179e19477554",
+      "after": "48c53d7c5800b2fb08c2cbf01fab19693f0e4093ee227bd4da100cc8a15d4b78",
+      "scope": "Caller shortcut uses own app identity through the original resource ID"
+    },
+    {
+      "path": "res/layout/activity_setting_about_us.xml",
+      "before": "cba7ff1f8e74a689920ea7e78209f63075c962f505aee4867bbc00266aae559c",
+      "after": "ce5baf7da16179377f03d9433593c6165c9b10854429f17572145fac3ea76864",
+      "scope": "Size own square app icon consistently in About"
+    },
+    {
+      "path": "res/drawable/fotoai.png",
+      "before": "fbec1da5e8c6e9cd5f183cff20987a1f4433f1ec1d0e9e50cf7dc73c7d4dbe29",
+      "after": "bc5669caebe5c4dc12f2503a66bba13e3026dbf9151688b8db87f0a4e093c8f1",
+      "scope": "Existing own Luma artwork; no reference logo displayed"
+    },
+    {
+      "path": "res/drawable-xhdpi/app_icon_details.png",
+      "before": "c966e1ad561a1fb800a3d8606d56ab034b59f57ab8fdfc9bd602402ac1b996ab",
+      "after": "bc5669caebe5c4dc12f2503a66bba13e3026dbf9151688b8db87f0a4e093c8f1",
+      "scope": "Existing own Luma artwork; no reference logo displayed"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/presentation/setting/SettingAboutUsActivity.smali",
+      "before": "b45df7855a4aaa116b0710b4fc71fdd093e18984974d4bb7bbf002c6333aee3b",
+      "after": "efb20a27fbfda8317518390d87cf2e95ec561584401720c9bb87757fdce5a71c",
+      "scope": "About screen identifies the actual new app version"
+    }
+  ],
+  "scope": "Visible resource/constant text and own app artwork; namespaces and required third-party attribution retained",
+  "copyright_clearance": false,
+  "runtime_screen_audit_complete": false,
+  "note": "Rebranding does not establish rights to bundled third-party content or Play approval."
+}

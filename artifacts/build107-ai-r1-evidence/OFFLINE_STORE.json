@@ -1,0 +1,35 @@
+{
+  "scope": "Original Sticker snapshot reader and render callbacks; no remote refresh overwrite",
+  "changes": [
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0oooOo0/o0oOO.smali",
+      "before": "936256103e33a7da3b129d4c56ca504e75e8279be414cdb24b25f543e152a593",
+      "after": "796e74ae4f9fb75665424d2d908b387abf7993963308d54bf5a3bec6db658407",
+      "bundled_render_gates": 2
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0oooOo0/o0O00o0.smali",
+      "before": "8b19c5f81e5b86211712c48ae876a7ec8945508d4615d753d7874e9bfd7a3c20",
+      "after": "18ede84d449b22242b8a943eef1f498a69f916c5a133456a44c9e4bbdf9734d4",
+      "bundled_render_gates": 1
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0oooOo0/o0oOOo.smali",
+      "before": "9222a73638bf6e90e213d585c25e25e7f636c4ff9f7159589bc9ebda470904bd",
+      "after": "a72153cd761fa3d01577ff61af54f6c7d4b5661c4f6c0195fa57214026a7508e",
+      "bundled_render_gates": 3
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0oooOo/oO00o00.smali",
+      "before": "ff45b025fb1a6ce69e458f896337e14bd837123ae0df040492b782630f4be3a3",
+      "after": "83562c37ca08489f59121b681f6a3ca858c5c07749c5b70da9dee65402931197",
+      "scope": "Exact bundled pack metadata/images; no failed private recommendation overwrite"
+    }
+  ],
+  "runtime_verified": false,
+  "unchanged": [
+    "Premium flags",
+    "Saved/downloaded packs",
+    "Sticker package download code"
+  ]
+}

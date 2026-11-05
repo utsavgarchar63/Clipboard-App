@@ -1,17 +1,23 @@
-# Data aur Play setup — 28 October 2026
+# Data aur Play setup — 5 November 2026
 
 Nayi app ka naam **Luma Keyboard** hai. Package
 `com.lumakeys.android.restored` hai. Purani **Luma Keys** MVP alag app hai.
 Naya APK install karne ke baad Android ke keyboard picker mein **Luma Keyboard**
 select karna zaroori hai. Sirf APK install karne se active keyboard nahi badalta.
 
+Current candidate `LumaKeyboard-build107-ai-r1-preview.apk` hai: version
+`2.5.5-luma.11` (107). Install/update ke baad About mein yahi version check karein.
+Android Settings ke on-screen keyboards mein Luma Keyboard enable karein, phir
+keyboard picker mein ise select karein. Purana Luma Keys MVP same app nahi hai.
+
 | Feature | Data kahan se milega / kya karna hai |
 |---|---|
 | Themes aur DIY | Diye hue XAPK ke `assets/*_static.json` catalogs aur bundled default packs abhi source hain. Production ke liye apne licensed images/fonts/sounds aur apna storage/CDN use karein. |
-| Premium tab | Aapke nirdesh par build 100 mein 20 licensed Premium designs free hain. Crown se wahi collection khulti hai; theme Download/Apply ke liye subscription nahi chahiye. Yeh purchase ya subscription spoof nahi karta. |
+| My Themes | Themes → My Themes mein Golden Claw aur Web Weaver ke do complete ready packs APK ke saath bundled hain. Internet ke bina Apply/type/delete tested hai; in-app image generation service add nahi hui. |
+| Premium tab | Aapke nirdesh par 20 recovered licensed Premium designs free hain; collection mein total 24 entries hain. Crown se wahi collection khulti hai; theme Download/Apply ke liye subscription nahi chahiye. Yeh purchase ya subscription spoof nahi karta. |
 | Stickers | Snapshot mein 10 packs aur 229 recovered previews hain. Naye packs apne banayein ya redistribution ki written licence lein. |
 | GIF | [KLIPY documentation](https://docs.klipy.com/) se Partner Panel kholein; apni Android app/platform key aur production access banayein. Reference app ki key reuse nahi hui hai. Key milne ke baad API integration aur actual search/share testing karni hogi. |
-| AI writing/translation | [Google AI Studio key guide](https://ai.google.dev/gemini-api/docs/api-key) ya apna doosra provider use karein. Secret backend par rahe; app ko authenticated HTTPS endpoint mile. Build 100 mein owned HTTPS Composer client aur `services/ai/` backend starter hai. Abhi key, deployed endpoint aur live generation configured nahi hain; [setup guide](../services/ai/README.md) dekhein. |
+| AI writing/translation | [Google AI Studio key guide](https://ai.google.dev/gemini-api/docs/api-key) ya apna doosra provider use karein. Secret backend par rahe; app ko authenticated HTTPS endpoint mile. Owned HTTPS Composer client aur `services/ai/` backend starter implemented hain. Abhi key, deployed endpoint aur live generation configured nahi hain; [setup guide](../services/ai/README.md) dekhein. |
 | Emoji | Missing image par Android system Unicode glyph fallback hai. Apna downloadable style dene ke liye us font/artwork ki licence chahiye. |
 | Account/notifications | Apna authentication/Firebase/FCM project aur deletion flow chahiye. Decoded reference ke project IDs aapka naya backend nahi banate. |
 

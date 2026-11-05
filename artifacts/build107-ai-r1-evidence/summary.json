@@ -1,0 +1,507 @@
+{
+  "screen_open_checks": 8,
+  "keyboard_checks": 9,
+  "catalog_checks": [
+    {
+      "catalog": "home",
+      "items": 11,
+      "loaded_preview_images": 17,
+      "grid_resolution_previews": 17,
+      "passed": true
+    },
+    {
+      "catalog": "themes",
+      "items": 231,
+      "loaded_preview_images": 8,
+      "grid_resolution_previews": 8,
+      "passed": true
+    }
+  ],
+  "diy_tabs": [
+    {
+      "index": 0,
+      "visible_catalog_items": 5,
+      "passed": true
+    },
+    {
+      "index": 1,
+      "visible_catalog_items": 8,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "visible_catalog_items": 6,
+      "passed": true
+    },
+    {
+      "index": 3,
+      "visible_catalog_items": 21,
+      "passed": true
+    }
+  ],
+  "theme_flow_checks": [
+    {
+      "check": "selected theme metadata loaded",
+      "passed": true
+    },
+    {
+      "check": "real theme package downloaded and extracted",
+      "passed": true
+    },
+    {
+      "check": "original apply flow selected downloaded theme",
+      "passed": true
+    },
+    {
+      "check": "typing and deletion work after theme application",
+      "passed": true
+    }
+  ],
+  "licensed_theme_flow_checks": [
+    {
+      "check": "licensed source design is free in detail metadata",
+      "passed": true
+    },
+    {
+      "check": "selected theme metadata loaded",
+      "passed": true
+    },
+    {
+      "check": "real theme package downloaded and extracted",
+      "passed": true
+    },
+    {
+      "check": "original apply flow selected downloaded theme",
+      "passed": true
+    },
+    {
+      "check": "typing and deletion work after theme application",
+      "passed": true
+    }
+  ],
+  "diy_save_checks": [
+    {
+      "check": "original DIY Save persisted and selected a usable theme",
+      "passed": true,
+      "theme_path": "/data/user/0/com.lumakeys.android.restored/files/SavedThemes/Theme 1/key/drawable"
+    },
+    {
+      "check": "typing and deletion work after DIY Save",
+      "passed": true
+    }
+  ],
+  "navigation_checks": [
+    {
+      "route": "home-first",
+      "offline": false,
+      "theme_id_extra": "660a48851be080ae4735eca3",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "themes-first",
+      "offline": false,
+      "theme_id_extra": "67985da8e78891c5389666a4",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "themes-fifth",
+      "offline": false,
+      "theme_id_extra": "698acaac27d8451723917a27",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "store-stickers",
+      "offline": false,
+      "visible_catalog_items": 10,
+      "tabs": [
+        {
+          "tab": "Sticker",
+          "items": 10,
+          "passed": true
+        },
+        {
+          "tab": "Insta Fonts",
+          "items": 43,
+          "passed": true
+        },
+        {
+          "tab": "Text Arts",
+          "items": 67,
+          "passed": true
+        },
+        {
+          "tab": "Kaomoji",
+          "items": 24,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "route": "home-first",
+      "offline": true,
+      "theme_id_extra": "660a48851be080ae4735eca3",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "themes-first",
+      "offline": true,
+      "theme_id_extra": "67985da8e78891c5389666a4",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "themes-fifth",
+      "offline": true,
+      "theme_id_extra": "698acaac27d8451723917a27",
+      "loading_overlay_dismissed": true,
+      "passed": true
+    },
+    {
+      "route": "store-stickers",
+      "offline": true,
+      "visible_catalog_items": 10,
+      "tabs": [
+        {
+          "tab": "Sticker",
+          "items": 10,
+          "passed": true
+        },
+        {
+          "tab": "Insta Fonts",
+          "items": 43,
+          "passed": true
+        },
+        {
+          "tab": "Text Arts",
+          "items": 67,
+          "passed": true
+        },
+        {
+          "tab": "Kaomoji",
+          "items": 24,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "keyboard_ai_ui": {
+    "control_visible": true,
+    "localized_labels_keep_wire_options": true,
+    "source_layout_and_selected_text_verified": true,
+    "source_key_typing_and_delete_verified": true,
+    "external_editor_unchanged_while_composing": true,
+    "bounded_unavailable_state_verified": true,
+    "error_returns_to_saved_draft": true,
+    "explicit_insert_with_transport_fixture": true,
+    "insert_fixture_is_live_generation": false,
+    "back_restored_keyboard": true,
+    "password_control_disabled": true,
+    "editor_restart_clears_internal_draft": true,
+    "password_typing_after_composer_verified": true,
+    "passed": true,
+    "checks": "Visible source toolbar control, original Composer layout, selected-text transfer, bounded unconfigured-provider state, back navigation and password restriction",
+    "generation_provider_configured": false,
+    "generation_verified": false
+  },
+  "sticker_pack": {
+    "actual_preview_files": 18,
+    "source_free_unlock_dialog_used": true,
+    "downloaded_pack_registered": true,
+    "passed": true
+  },
+  "keyboard_panels": [
+    {
+      "check": "Clipboard disabled then explicitly re-enabled, inline chip paste, history reopen and actual history-row paste into external editor",
+      "passed": true
+    },
+    {
+      "check": "Original Emoji picker cell touch inserts its actual source Unicode into external editor",
+      "passed": true,
+      "unicode_codepoints": [
+        128514
+      ],
+      "unicode_nonempty_verified": true,
+      "settled_inserted_text_verified": true,
+      "missing_artwork_fallback_rendered": true,
+      "fallback_nonempty_pixels": 5216
+    }
+  ],
+  "search": [
+    {
+      "offline": false,
+      "queries": [
+        {
+          "query": "  rAmAdAn  ",
+          "expected_results": 4,
+          "passed": true
+        },
+        {
+          "query": "black classic",
+          "expected_results": 18,
+          "passed": true
+        },
+        {
+          "query": "#classic",
+          "expected_results": 86,
+          "passed": true
+        },
+        {
+          "query": "luma_no_such_theme_92831",
+          "expected_results": 0,
+          "passed": true
+        },
+        {
+          "query": "cat",
+          "expected_results": 2,
+          "passed": true
+        }
+      ],
+      "latest_query_wins": true,
+      "clear_restores_catalog": true,
+      "tag_touch_filtered_results": 18,
+      "passed": true
+    },
+    {
+      "offline": true,
+      "queries": [
+        {
+          "query": "  rAmAdAn  ",
+          "expected_results": 4,
+          "passed": true
+        },
+        {
+          "query": "black classic",
+          "expected_results": 18,
+          "passed": true
+        },
+        {
+          "query": "#classic",
+          "expected_results": 86,
+          "passed": true
+        },
+        {
+          "query": "luma_no_such_theme_92831",
+          "expected_results": 0,
+          "passed": true
+        },
+        {
+          "query": "cat",
+          "expected_results": 2,
+          "passed": true
+        }
+      ],
+      "latest_query_wins": true,
+      "clear_restores_catalog": true,
+      "tag_touch_filtered_results": 18,
+      "passed": true
+    }
+  ],
+  "expressive_keyboard": [
+    {
+      "panel": "kaomoji",
+      "before_cell_tap": {
+        "font_allowed": false,
+        "internal_editor": false,
+        "mapped_a": "plain",
+        "selected_font_id": "default_instafont_id",
+        "saved_font_id": "default_instafont_id"
+      },
+      "after_cell_tap": {
+        "font_allowed": false,
+        "internal_editor": false,
+        "mapped_a": "plain",
+        "selected_font_id": "default_instafont_id",
+        "saved_font_id": "default_instafont_id"
+      },
+      "actual_source_text": "(\u25cf\u00b4\u2200\uff40\u25cf)",
+      "settled_insert_verified": true,
+      "passed": true
+    },
+    {
+      "panel": "text-art",
+      "before_cell_tap": {
+        "font_allowed": false,
+        "internal_editor": false,
+        "mapped_a": "plain",
+        "selected_font_id": "default_instafont_id",
+        "saved_font_id": "default_instafont_id"
+      },
+      "after_cell_tap": {
+        "font_allowed": false,
+        "internal_editor": false,
+        "mapped_a": "plain",
+        "selected_font_id": "default_instafont_id",
+        "saved_font_id": "default_instafont_id"
+      },
+      "actual_source_text": "\u0e05^\u2022\ufecc\u2022^\u0e05\nRM\n\u2560\u2563APPY\nBIRT\u2560\u2563DAY! \ud83d\udc9c",
+      "settled_insert_verified": true,
+      "passed": true
+    }
+  ],
+  "fonts": {
+    "before_first_keys": {
+      "font_allowed": true,
+      "internal_editor": false,
+      "mapped_a": "\u24d0",
+      "selected_font_id": "dsvfaddfsda",
+      "saved_font_id": "dsvfaddfsda"
+    },
+    "after_first_keys": {
+      "font_allowed": true,
+      "internal_editor": false,
+      "mapped_a": "\u24d0",
+      "selected_font_id": "dsvfaddfsda",
+      "saved_font_id": "dsvfaddfsda"
+    },
+    "source_circles_mapping_inserted": true,
+    "selection_survives_input_restart": true,
+    "password_remains_plain": true,
+    "default_restores_plain_typing": true,
+    "before_strip_close": {
+      "font_allowed": true,
+      "internal_editor": false,
+      "mapped_a": "\u24d0",
+      "selected_font_id": "dsvfaddfsda",
+      "saved_font_id": "dsvfaddfsda"
+    },
+    "after_strip_close": {
+      "font_allowed": true,
+      "internal_editor": false,
+      "mapped_a": "\u24d0",
+      "selected_font_id": "dsvfaddfsda",
+      "saved_font_id": "dsvfaddfsda"
+    },
+    "after_strip_close_key": {
+      "font_allowed": true,
+      "internal_editor": false,
+      "mapped_a": "\u24d0",
+      "selected_font_id": "dsvfaddfsda",
+      "saved_font_id": "dsvfaddfsda"
+    },
+    "font_back_preserves_selection": true,
+    "passed": true
+  },
+  "premium": [
+    {
+      "offline": false,
+      "collection_records": 24,
+      "grid_resolution_previews": 8,
+      "visible_previews_match_catalog_assets": true,
+      "licensed_free_records": 20,
+      "source_premium_records": 20,
+      "crown_opens_free_collection": true,
+      "purchases_or_entitlements_simulated": false,
+      "passed": true
+    },
+    {
+      "offline": true,
+      "collection_records": 24,
+      "grid_resolution_previews": 8,
+      "visible_previews_match_catalog_assets": true,
+      "licensed_free_records": 20,
+      "source_premium_records": 20,
+      "crown_opens_free_collection": true,
+      "purchases_or_entitlements_simulated": false,
+      "passed": true
+    }
+  ],
+  "my_themes": {
+    "observed_grid_items": 2,
+    "observed_matching_previews": 2,
+    "tab_items": 2,
+    "previews_match_pack_assets": 2,
+    "offline": true,
+    "themes": [
+      {
+        "id": "luma_golden_claw_v1",
+        "name": "Golden Claw",
+        "installed_files": 82,
+        "offline_apply_and_typing": true
+      },
+      {
+        "id": "luma_web_weaver_v1",
+        "name": "Web Weaver",
+        "installed_files": 82,
+        "offline_apply_and_typing": true
+      }
+    ],
+    "passed": true
+  },
+  "gif_typing": {
+    "recipient_and_keyboard_stably_visible": true,
+    "actual_search_key_typing_and_delete": true,
+    "external_recipient_unchanged": true,
+    "real_mime_capable_recipient": true,
+    "provider_results_verified": false,
+    "passed": true
+  },
+  "branding": [
+    {
+      "screen": "home",
+      "visible_labels_checked": 43,
+      "reference_brand_labels": [],
+      "passed": true
+    },
+    {
+      "screen": "settings",
+      "visible_labels_checked": 19,
+      "reference_brand_labels": [],
+      "passed": true
+    },
+    {
+      "screen": "typing",
+      "visible_labels_checked": 12,
+      "reference_brand_labels": [],
+      "passed": true
+    },
+    {
+      "screen": "preferences",
+      "visible_labels_checked": 25,
+      "reference_brand_labels": [],
+      "passed": true
+    },
+    {
+      "screen": "languages",
+      "visible_labels_checked": 19,
+      "reference_brand_labels": [],
+      "passed": true
+    },
+    {
+      "screen": "emoji-style",
+      "visible_labels_checked": 4,
+      "reference_brand_labels": [],
+      "passed": true
+    },
+    {
+      "screen": "diy",
+      "visible_labels_checked": 15,
+      "reference_brand_labels": [],
+      "passed": true
+    },
+    {
+      "screen": "keyboard",
+      "visible_labels_checked": 2,
+      "reference_brand_labels": [],
+      "passed": true
+    },
+    {
+      "screen": "about",
+      "visible_labels_checked": 8,
+      "reference_brand_labels": [],
+      "passed": true
+    }
+  ],
+  "about_identity": {
+    "passed": true,
+    "app_label": "Luma Keyboard",
+    "version_display_matches": true
+  },
+  "failed": [],
+  "scope": "Core keyboard, catalogs, DIY, theme/Store routes, Sticker installation, Clipboard/Emoji, online/offline search, actual Kaomoji/Text Art insertion and source font selection/typing. Composer and GIF internal typing, Premium catalog and Emoji fallback. Live AI/GIF providers remain unconfigured. AI generation and full parity are not certified."
+}

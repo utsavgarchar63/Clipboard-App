@@ -1,0 +1,11 @@
+[
+  {
+    "check": "original DIY Save persisted and selected a usable theme",
+    "passed": true,
+    "theme_path": "\/data\/user\/0\/com.lumakeys.android.restored\/files\/SavedThemes\/Theme 1\/key\/drawable"
+  },
+  {
+    "check": "typing and deletion work after DIY Save",
+    "passed": true
+  }
+]

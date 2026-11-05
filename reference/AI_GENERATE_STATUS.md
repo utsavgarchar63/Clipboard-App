@@ -5,6 +5,9 @@ source Retrofit interface declares `aiChat/translateText` in
 `smali/com/grow/fotoaikeyboard/o00ooO0o.6/o00OO0O0.smali`. That is a server call,
 not a bundled translation model or a provider account transfer. File SHA-256:
 `17434fcc25e675e25fb65cc3e197e687108d14ebc9df26d4433a6c0e94ac953b`.
+The recovered `TranslateTextRequest` DTO has `text`, `targetLanguage` and
+`packageName` fields. This records the client contract only; no request was sent
+to the reference developer's service.
 
 Local checks found no `.signing/services.json`, configured owned endpoint,
 `GEMINI_API_KEY` or `GEMINI_MODEL`. The delivered build's `ai_endpoint` is empty.
@@ -31,6 +34,8 @@ Backend tests use injected HTTP transport. Android tests use labelled in-memory
 HTTPS fixtures and the original result/Insert controls; these establish client
 behavior, not live AI generation. Production has no test fixture or simulated
 provider result. Full device results are recorded separately with the candidate.
+[Backend test evidence](AI_BACKEND_TESTS.json) records the eight passing cases,
+source hashes and zero live provider requests.
 
 ## Needed for live output
 

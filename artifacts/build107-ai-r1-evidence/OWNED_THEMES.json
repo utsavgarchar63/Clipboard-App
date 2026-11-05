@@ -1,0 +1,53 @@
+{
+  "category_id": "luma_my_themes",
+  "category_name": "My Themes",
+  "original_theme_records": 229,
+  "owned_theme_records": 2,
+  "total_theme_records": 231,
+  "owned_preview_files": 2,
+  "themes": [
+    {
+      "id": "luma_golden_claw_v1",
+      "name": "Golden Claw",
+      "folder": "golden_claw_v1",
+      "asset": "owned_themes/golden_claw_v1.zip",
+      "sha256": "7e5627c10d19a6b395374d0fc5d487cb097cdfa39fcea8d765be3d4ff18f5dc0",
+      "bytes": 1765585,
+      "files": 82,
+      "preview": "382f1312ecb6efa313fb4117f3f4dd330d94b23d4ff207dbbf00ec1e1c069214.jpg",
+      "preview_sha256": "382f1312ecb6efa313fb4117f3f4dd330d94b23d4ff207dbbf00ec1e1c069214",
+      "artwork": "artwork/golden-claw.png",
+      "artwork_sha256": "a5bf5d690fb2a154c271b62c359b693026eebd413e1228e7eba74037a97a9637",
+      "colors": {
+        "normal": "#101D31",
+        "hover": "#543D1D",
+        "accent": "#E8B74F",
+        "enter": "#795018",
+        "background": "#0B1425"
+      }
+    },
+    {
+      "id": "luma_web_weaver_v1",
+      "name": "Web Weaver",
+      "folder": "web_weaver_v1",
+      "asset": "owned_themes/web_weaver_v1.zip",
+      "sha256": "9a8b6131a70134af7c2743f6d3d250c708a266a8122077c2851cdd3f37ba4ca6",
+      "bytes": 1252933,
+      "files": 82,
+      "preview": "08fa1da7fb248caa7ccea15700c34b2fc9fe0f40df4a7e965bc52b3d95b1ba30.jpg",
+      "preview_sha256": "08fa1da7fb248caa7ccea15700c34b2fc9fe0f40df4a7e965bc52b3d95b1ba30",
+      "artwork": "artwork/web-weaver.png",
+      "artwork_sha256": "a70d12db76f13a1beb63ec9dc2e6c562b17c996d59a0df49cdc104f484c2cd3e",
+      "colors": {
+        "normal": "#101B30",
+        "hover": "#57283C",
+        "accent": "#E85D75",
+        "enter": "#194C87",
+        "background": "#0B1425"
+      }
+    }
+  ],
+  "offline_pack_integrity_verified": true,
+  "original_artwork_generation": "Built-in image_gen; original abstract designs, no Marvel characters/logos",
+  "runtime_verified": false
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "screen": "home",
+    "visible_labels_checked": 43,
+    "reference_brand_labels": [],
+    "passed": true
+  },
+  {
+    "screen": "settings",
+    "visible_labels_checked": 19,
+    "reference_brand_labels": [],
+    "passed": true
+  },
+  {
+    "screen": "typing",
+    "visible_labels_checked": 12,
+    "reference_brand_labels": [],
+    "passed": true
+  },
+  {
+    "screen": "preferences",
+    "visible_labels_checked": 25,
+    "reference_brand_labels": [],
+    "passed": true
+  },
+  {
+    "screen": "languages",
+    "visible_labels_checked": 19,
+    "reference_brand_labels": [],
+    "passed": true
+  },
+  {
+    "screen": "emoji-style",
+    "visible_labels_checked": 4,
+    "reference_brand_labels": [],
+    "passed": true
+  },
+  {
+    "screen": "diy",
+    "visible_labels_checked": 15,
+    "reference_brand_labels": [],
+    "passed": true
+  },
+  {
+    "screen": "keyboard",
+    "visible_labels_checked": 2,
+    "reference_brand_labels": [],
+    "passed": true
+  },
+  {
+    "screen": "about",
+    "visible_labels_checked": 8,
+    "reference_brand_labels": [],
+    "passed": true
+  }
+]

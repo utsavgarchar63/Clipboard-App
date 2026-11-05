@@ -1,0 +1,41 @@
+{
+  "authorization": "Owner requested licensed Premium themes free in their new app, 2026-10-28",
+  "theme_ids": [
+    "65d858112cec230e56ef348f",
+    "65d883b72cec230e56ef5e4f",
+    "65ded1e59eadeae689c87bb4",
+    "65deddc99eadeae689c89a21",
+    "65df0376b16588f5a476d46d",
+    "65df0aaeb16588f5a476e9b0",
+    "65e1c9d2360bd47b505a1308",
+    "65e59781b42e20c2919056de",
+    "65e97f0d9f451688e126659c",
+    "65e9933a9f451688e12665e1",
+    "65f01fad81002d7f80dca3c7",
+    "65f022d081002d7f80dca5e3",
+    "65f039f281002d7f80dcaab8",
+    "65f14cc381002d7f80dcd15b",
+    "65f166f981002d7f80dce600",
+    "65f16a7d81002d7f80dcea1f",
+    "65f16e7e81002d7f80dcef0f",
+    "65f179ed374b96024d538617",
+    "65f17b16374b96024d5387bc",
+    "67c5aa2c84bf7a4b625f3640"
+  ],
+  "themes": 20,
+  "catalog_occurrences": 22,
+  "changes": [
+    {
+      "path": "assets/home_screen_static.json",
+      "before_sha256": "39f74fd543cbf8d2b2519a0d6be80f2bbedf9d20bff3da1625013779c35c1c24",
+      "after_sha256": "fcdcb2f26152893c34b6eecba3acd77ff89e860a660743931da45e31fb1f6311"
+    },
+    {
+      "path": "assets/themes_static.json",
+      "before_sha256": "84a8aff37492696a51c405d4568d1bca45365bd271dbd875b9ef810fdcb2e246",
+      "after_sha256": "0ef18aadd6597d8cbe10ed9bc83f41849696d48e56709bb8e594846ff2b6381f"
+    }
+  ],
+  "subscription_or_purchase_state_modified": false,
+  "scope": "Pricing metadata of this app catalog only; original source files are untouched"
+}
