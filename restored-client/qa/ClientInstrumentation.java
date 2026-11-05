@@ -757,6 +757,9 @@ public final class ClientInstrumentation extends Instrumentation {
     int wanted=packs.length();
     int catalogSize=assetJson("themes_static.json").getJSONArray("data").length();
     java.util.Set<String> matched=new java.util.HashSet<>();
+    java.util.Set<String> wantedPreviews=new java.util.HashSet<>();
+    for(int index=0;index<packs.length();index++)
+      wantedPreviews.add("file:///android_asset/offline_previews/"+packs.getJSONObject(index).getString("preview"));
     java.util.Map<String, Bitmap> previews = new java.util.HashMap<>();
     try {
       shell("cmd connectivity airplane-mode enable"); shell("svc wifi disable"); shell("svc data disable");
@@ -805,7 +808,8 @@ public final class ClientInstrumentation extends Instrumentation {
           View grid=activityView(current,"rvThemes");
           Object adapter=grid.getClass().getMethod("getAdapter").invoke(grid);
           count[0]=(Integer)adapter.getClass().getMethod("getItemCount").invoke(adapter);
-          verifiedThemePreviews(grid,previews,matched);
+          if(count[0]==wanted) verifiedThemePreviews(grid,previews,matched);
+          matched.retainAll(wantedPreviews);
           loaded[0]=matched.size();
         } catch(Throwable error) {problem[0]=error;} });
         if(problem[0]!=null) throw new Exception("My Themes grid inspection failed",problem[0]);
