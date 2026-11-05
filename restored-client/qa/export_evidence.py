@@ -41,6 +41,11 @@ if not emoji.get('missing_artwork_fallback_rendered'):
     raise SystemExit('Missing Emoji artwork fallback must render before delivery export')
 if not summary.get('keyboard_ai_ui', {}).get('source_key_typing_and_delete_verified') or not summary.get('keyboard_ai_ui', {}).get('localized_labels_keep_wire_options'):
     raise SystemExit('Actual Composer typing must pass before delivery export')
+if not summary['keyboard_ai_ui'].get('error_returns_to_saved_draft') or not summary['keyboard_ai_ui'].get('explicit_insert_with_transport_fixture'):
+    raise SystemExit('Composer draft recovery and explicit fixture-result insertion must pass')
+transport=json.loads((source/'restored-client-qa/ai-transport-acceptance.json').read_text(encoding='utf8'))
+if not transport.get('passed') or transport.get('cases',0)<16 or transport.get('live_generation_verified') is not False:
+    raise SystemExit('Injected AI transport acceptance must pass without claiming live generation')
 if not summary.get('gif_typing', {}).get('actual_search_key_typing_and_delete'):
     raise SystemExit('Actual GIF search typing must pass before delivery export')
 if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records') != 20 or item.get('grid_resolution_previews', 0) < 6 or not item.get('visible_previews_match_catalog_assets') for item in summary['premium']):
@@ -61,6 +66,7 @@ output.mkdir(parents=True)
 for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.json',
              'theme-acceptance.json', 'licensed-theme-acceptance.json', 'diy-tabs.json', 'diy-save-acceptance.json',
              'device-context.json', 'navigation-acceptance.json', 'keyboard-ai-acceptance.json',
+             'ai-transport-acceptance.json',
              'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json',
              'search-acceptance.json', 'expressive-keyboard-acceptance.json', 'font-acceptance.json',
              'premium-acceptance.json', 'my-themes-acceptance.json', 'owned-golden_claw_v1-acceptance.json', 'owned-web_weaver_v1-acceptance.json', 'gif-typing-acceptance.json',
@@ -92,6 +98,8 @@ report = {
     'test_details': str(output / 'summary.json'),
     'owned_adapter_rebuild_receipt': 'BOOTSTRAP_REBUILD.json' if bootstrap_rebuild.is_file() else None,
     'composer_key_typing_verified': True, 'gif_search_key_typing_verified': True,
+    'ai_transport_fixture_cases': transport['cases'], 'composer_draft_recovery_verified': True,
+    'composer_explicit_insert_transport_fixture_verified': True,
     'my_themes_offline_apply_typing_verified': True, 'owned_ready_themes': 2,
     'premium_catalog_online_offline_verified': True, 'licensed_premium_free_apply_verified': True, 'emoji_missing_artwork_fallback_verified': True,
     'live_gif_provider_results_verified': False,

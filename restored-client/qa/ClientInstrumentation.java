@@ -808,6 +808,13 @@ public final class ClientInstrumentation extends Instrumentation {
       } while(SystemClock.uptimeMillis()<until);
       result.put("observed_grid_items",count[0]);result.put("observed_matching_previews",loaded[0]);
       if(count[0]!=2 || loaded[0]!=2) throw new AssertionError("Two actual owned theme previews did not load: items="+count[0]+", matching="+loaded[0]);
+      // A decoded drawable can be bound before SurfaceFlinger presents the
+      // next frame. Wait for two real frame callbacks before a store capture.
+      java.util.concurrent.CountDownLatch frames=new java.util.concurrent.CountDownLatch(1);
+      runOnMainSync(() -> current.getWindow().getDecorView().postOnAnimation(() ->
+          current.getWindow().getDecorView().postOnAnimation(frames::countDown)));
+      if(!frames.await(5,java.util.concurrent.TimeUnit.SECONDS)) throw new AssertionError("My Themes frame was not presented");
+      SystemClock.sleep(150);
       result.put("tab_items",count[0]); result.put("previews_match_pack_assets",loaded[0]);
       result.put("offline",true); capture("my-themes-tab");
       runOnMainSync(current::finish);home=null;
