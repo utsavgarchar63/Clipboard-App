@@ -41,11 +41,12 @@ Physical ARM64/16 KB runtime acceptance remains pending. AI, GIF services, accou
 Play publishing still require owned integrations and release verification.
 Listing copy and graphics in [`store/`](store/ASO_RESEARCH.md) remain drafts.
 
-Current local delivery: `artifacts/LumaKeyboard-build107-ai-r1-preview.apk` (version 107).
-Open **Themes → My Themes** for the bundled **Golden Claw** and **Web Weaver**
-ready themes; both pass offline Apply and typing. [Device evidence](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/41966022343) and
-[delivery notes](artifacts/DELIVERY.md) cover the other verified source features.
-Signed AAB and store assets are drafts. Actual AI generation and owned service integrations remain unavailable.
+Current local delivery: `artifacts/LumaKeyboard-build109-preview.apk` (version 109).
+Open **Themes → My Themes** for ten complete offline designs, including Sakura Silk,
+Sunset Glass, Kawaii Clouds, Moonlit Peaks and Ocean Reef. All ten pass preview,
+Apply and typing checks. [Device evidence](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571) and
+[delivery notes](artifacts/DELIVERY.md) describe the verified scope. Signed AAB and
+store assets are drafts. Actual AI generation and owned service integrations remain unavailable.
 
 ## Install and select the active keyboard
 

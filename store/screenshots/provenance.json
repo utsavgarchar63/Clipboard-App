@@ -1,62 +1,62 @@
 {
   "application_id": "com.lumakeys.android.restored",
-  "evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/41966022343",
-  "apk_sha256": "d0b9ea9cad4e9d4702811765c76862041cc851aa5736f8cc835349b2b40cb566",
+  "evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571",
+  "apk_sha256": "c849b4442065367d35c492685d18e93c318db65171569dbbaf4aee04830d9141",
   "exports": [
     {
       "file": "store/screenshots/phone/01-keyboard.png",
-      "sha256": "3d88fa4387c9761e334e1f52697790f98bb879e0886a42049f69be126ac77643",
+      "sha256": "308b262a06d2a184205199833f3a35dc6e0fcca63b184833f6b76a745bdd265a",
       "source_capture": "restored-client-qa/owned-golden_claw_v1-applied-theme-keyboard.png",
-      "source_sha256": "26e750ad48679cebe2f88d9b25b9b1539f1e5cfe7f1da9238d3c17e77159f37e",
+      "source_sha256": "3a1aaa1c2f3eb95e97f916931a3b70bbe76a59325d4f3e6659c3ddd9c8284b67",
       "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
     },
     {
       "file": "store/screenshots/phone/02-themes.png",
-      "sha256": "8e93a4b108d8bf9b10d1fee0ba8250337f8633e24341da5ff6d449dcdd46aa61",
+      "sha256": "403a47e54b37df5fbd21043680553b8d2f68ed05dc2ef93118677b1ceffb3969",
       "source_capture": "restored-client-qa/catalog-themes.png",
-      "source_sha256": "88c40c07f31dd9b76cab65dc584d53219f422257722b8afc74cc9a9c43f27392",
+      "source_sha256": "3019cf679951852b1945ec2d29c1f1fed2bc03760789f71afdddbf9b7d00a490",
       "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
     },
     {
       "file": "store/screenshots/phone/03-customization.png",
-      "sha256": "f52d78c904b530638809c4d04797641b29a7ba2b5c2826600c7eb6afc6f041ae",
+      "sha256": "2a72e1bf096a3efcccd05b599f989d0cd533074e40ce254b589f082b183e1a8b",
       "source_capture": "restored-client-qa/diy.png",
-      "source_sha256": "1fee2dbeed74b976945a5be4f2248a5098c5e10233d623da2a3405f39542f0f8",
+      "source_sha256": "49702fe11f795881f91231d41101fd4f4be6ab3aa1e83e9ef628aa8593456846",
       "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
     },
     {
       "file": "store/screenshots/phone/04-typing-settings.png",
-      "sha256": "1ad5a73bdba0e8d5b2deca744bc425cd8c4469b3eefc7d8cca9c633c538978a8",
+      "sha256": "4d6102a677970dcf8c938cfe57f035abb10674373f023d929ee8161cba1ff550",
       "source_capture": "restored-client-qa/typing.png",
-      "source_sha256": "37d8d6846af5bd9571d4e881683f506d7209e4388798ad755809d145e57c9bb6",
+      "source_sha256": "af79d18a5a8a4b17853a587f5888356a84ede31cd77a66947241558270c21b4b",
       "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
     },
     {
       "file": "store/screenshots/phone/05-languages.png",
-      "sha256": "a259283d0e0bce0b5be79147fe0c5be05cca29d262049e0862247c6e99e96d7d",
+      "sha256": "5929b45a88922b2eca4014cc5f57145d7ce225c90588bc20de242ddde9bac864",
       "source_capture": "restored-client-qa/languages.png",
-      "source_sha256": "89c64e45759b04a64bad4b6ba8e4ec6bb8211735cdabc95bb479d0c49e456262",
+      "source_sha256": "a28d926d210d891799e62c4151648c356554640ef25ba4b2b15f55760477420c",
       "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
     },
     {
       "file": "store/screenshots/phone/06-home.png",
-      "sha256": "211b5705ae4aed2fd2fb0f2423771e047a2e5ae9010ae69dd456290e9263e162",
+      "sha256": "6ef2d6cbba5b553935eeb641bce8358918bd30e13e4659f332e83fc82d52a76d",
       "source_capture": "restored-client-qa/my-themes-tab.png",
-      "source_sha256": "cd2a45c057003064732f4102891fa3b1caf8b97995e27bd44b6172024a07844a",
+      "source_sha256": "1a2b8559b56142fa288814ceaca4139b6373f6e32e2ef39dd17b04854756e5a0",
       "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
     },
     {
       "file": "store/screenshots/phone/07-luma-classic.png",
-      "sha256": "d866eef2965baab0e69b7459c159c345e461dbddf072da0ca3cbfc13e9800394",
-      "source_capture": "restored-client-qa/owned-web_weaver_v1-applied-theme-keyboard.png",
-      "source_sha256": "7fdccfa20180b508ff7bfd89c477769e1693180c4370c0d587f0eb3b0f22be21",
+      "sha256": "c8bea1652cd167b67934ce174357999cd17f809b38c7a0dbd5abed4aca473f2a",
+      "source_capture": "restored-client-qa/owned-sakura_silk_v1-applied-theme-keyboard.png",
+      "source_sha256": "d3369b13aec7273e5b7555b2d136ebfdd2504a0d9c64152717f4979d1254cd8c",
       "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
     },
     {
       "file": "store/screenshots/phone/08-saved-customization.png",
-      "sha256": "e5892cc171b07971136bd32768d7ce23dea8d21455e6b23af46b29e364ff7180",
+      "sha256": "6d31968d15df6f1cbed45f3f8b1f74bc5f7992304bdea47d093bb3b011eed677",
       "source_capture": "restored-client-qa/saved-diy-keyboard.png",
-      "source_sha256": "dbf055dc7f08156fa34319f56ece8e3ffa4fbf201a7cfdac1c72e731b52d0456",
+      "source_sha256": "481deb5d4091b94eb49cd72bed68ffc5123196839434719ed993b8e8d6b55d08",
       "processing": "RGB/sRGB PNG normalization only; UI pixels preserved"
     }
   ],

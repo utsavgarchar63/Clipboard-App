@@ -1,33 +1,30 @@
 # Validation — 5 November 2026
 
-## Recovered client build 107
+## Recovered client build 109
 
-Package `com.lumakeys.android.restored`, version `2.5.5-luma.11` (107).
-[Passing run](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/41966022343); detailed results in `build107-ai-r1-evidence/summary.json`.
-The persistent signature, native ZIP alignment and draft bundle structure pass.
+Package `com.lumakeys.android.restored`, version `2.5.5-luma.13` (109).
+[Passing run](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571); detailed results in `build109-evidence/summary.json`.
+Signature, 16 KB native ZIP alignment and draft bundle structure pass.
 Device-tested and delivered application payload hashes are identical.
 
-- Both My Themes previews match bundled pixels; two 82-file packs pass offline
-  Apply, selection, real key typing and deletion.
-- Online/offline Premium shows 24 records, including 20 newly free licensed designs;
-  real Happy Easter download/extraction, Apply and typing pass.
-- Composer input/delete leaves the recipient unchanged; Back/password restart and
-  Hindi/Arabic labels retaining canonical wire options pass.
-- GIF internal search input/delete, Emoji Unicode insertion/fallback, Clipboard
-  enable/chip/history, fonts/persistence/password/Default pass.
-- Eight source screens, nine key cases, Home/Themes, all four Store tabs,
-  DIY Save/Apply, original theme download/Apply, Sticker installation,
-  Search/Clear/tag navigation and Kaomoji/Text Art insertion pass.
-- Nine-screen visible text branding and About version checks pass. Ten known
-  reference loading/default images were replaced by neutral vectors.
-- Client crash record is empty for this run; this is not a zero-bug guarantee.
+- Ten exact My Themes preview matches and ten offline Apply/type/delete flows pass.
+- Each native theme pack contains 82 CRC-verified files. Catalog totals are 239
+  themes (229 recovered + ten owned), 796 catalog previews, 229 Sticker previews
+  and ten owned previews. Three light styles use dark text and native glyphs.
+- Both connectivity modes show the 24-entry free collection; licensed download,
+  extraction, Apply and typing pass. Twenty licensed packages have integrity audits.
+- Composer input/delete, saved draft/error recovery, localized wire options and
+  explicit Insert pass. Sixteen injected Android transport cases and eight backend
+  contract tests pass; these tests do not call a live provider.
+- GIF search typing, Emoji fallback/insertion, clipboard enable/chip/history,
+  fonts/persistence/password/Default, Search, Kaomoji/Text Art, DIY, theme and
+  Sticker routes pass. Nine-screen text branding and About identity pass.
+- Client crash record is empty for this scoped run; this is not a zero-bug guarantee.
 
-The APK contains 231 themes (229 recovered plus two owned), 796 recovered catalog
-previews, 229 Sticker previews and two owned previews. Generated preview renders
-are separate from actual Android captures. AI generation and live GIF results
-remain unconfigured. The API 30 x86_64 emulator uses ARM translation and 4 KB pages;
-physical ARM64/16 KB runtime and full parity remain unverified. The AAB/store kit
-are drafts, and no Play upload or acceptance is claimed.
+Generated previews are layout renders; Android captures are separately identified.
+AI generation and live GIF results remain unconfigured. The API 30 x86_64 emulator
+uses ARM translation and 4 KB pages. Physical ARM64/16 KB runtime, complete parity
+and Play acceptance remain unverified. No upload has occurred.
 
 ## Earlier independent MVP
 

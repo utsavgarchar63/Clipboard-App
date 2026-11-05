@@ -1,0 +1,22 @@
+[
+  {
+    "index": 0,
+    "visible_catalog_items": 5,
+    "passed": true
+  },
+  {
+    "index": 1,
+    "visible_catalog_items": 8,
+    "passed": true
+  },
+  {
+    "index": 2,
+    "visible_catalog_items": 6,
+    "passed": true
+  },
+  {
+    "index": 3,
+    "visible_catalog_items": 21,
+    "passed": true
+  }
+]

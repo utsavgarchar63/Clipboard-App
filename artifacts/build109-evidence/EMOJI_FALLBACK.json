@@ -1,0 +1,13 @@
+{
+  "path": "smali_classes3/com/grow/emoji/emojiview/view/AXEmojiImageView.smali",
+  "before": "f77501f8de8cb3357335e8643007dddd99e6bb0789cf153fa929cda47d1ad4df",
+  "after": "81f0e4fd2aeff837912e9bed7790571e6c31c46dde6717aaccc8d8061f3c556d",
+  "scope": "Render original Unicode through Android system fonts when an emoji drawable is null",
+  "unchanged": [
+    "Source emoji data",
+    "Unicode insertion",
+    "Available licensed image styles",
+    "Recents and variants"
+  ],
+  "runtime_verified": false
+}

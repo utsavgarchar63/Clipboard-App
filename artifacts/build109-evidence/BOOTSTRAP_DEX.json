@@ -1,0 +1,6 @@
+{
+  "class": "com.lumakeys.bootstrap.BootstrapProvider",
+  "dex": "classes5.dex",
+  "sha256": "b7ee5c73212476daa03ecb581bcf9d19286a867597b5d3cf4fac51e7c77dfb47",
+  "scope": "Verify bundled DIY defaults; named bundled catalog/detail/recommendation operations; public asset DNS/images; original Composer UI and explicit owned HTTPS AI requests (unconfigured by default); licensed catalog pricing is free; no subscription spoofing or simulated AI results"
+}

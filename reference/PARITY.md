@@ -91,3 +91,15 @@ DIY/theme/Sticker routes and nine-screen branding checks pass. The local prepare
 source is `.restored-work/client-build107/`; source matching is recorded in
 `artifacts/SOURCE_RECONSTRUCTION.json`. AI generation, live GIF results, full parity,
 physical-device acceptance and Play setup remain outstanding.
+
+
+## Build 109 acceptance — 5 November 2026
+
+[Run 42007094571](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571) passes ten exact owned-preview matches and all ten original
+offline Apply/type/delete flows, plus the complete named source-client suite.
+The collection has eight additional themes and five newly generated backgrounds.
+Catalog totals are 239 themes and 1,035 cached images. Source matching is in
+`artifacts/SOURCE_RECONSTRUCTION.json`; local reconstruction is
+`.restored-work/client-build109/`. Live AI/GIF, full parity, physical-device and
+Play acceptance remain unverified. See `THEME_STYLE_REVIEW.md` for source-format,
+contrast and provenance details.

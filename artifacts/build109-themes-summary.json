@@ -1,0 +1,10 @@
+{
+  "file": "LumaKeyboard-build109-themes.zip",
+  "bytes": 26645853,
+  "sha256": "6aaae4f0dd46715a279827afad98fb7e5d17c55fed1e103f26a897e053d55c72",
+  "source_apk_sha256": "c849b4442065367d35c492685d18e93c318db65171569dbbaf4aee04830d9141",
+  "themes": 10,
+  "pack_files_each": 82,
+  "source": "Exact delivered APK packs/previews and SHA-verified untouched artwork",
+  "image_tool": "Built-in image_gen; per-asset provenance and exact available prompts are included"
+}

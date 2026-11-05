@@ -5,15 +5,15 @@ Nayi app ka naam **Luma Keyboard** hai. Package
 Naya APK install karne ke baad Android ke keyboard picker mein **Luma Keyboard**
 select karna zaroori hai. Sirf APK install karne se active keyboard nahi badalta.
 
-Current candidate `LumaKeyboard-build107-ai-r1-preview.apk` hai: version
-`2.5.5-luma.11` (107). Install/update ke baad About mein yahi version check karein.
+Current candidate `LumaKeyboard-build109-preview.apk` hai: version
+`2.5.5-luma.13` (109). Install/update ke baad About mein yahi version check karein.
 Android Settings ke on-screen keyboards mein Luma Keyboard enable karein, phir
 keyboard picker mein ise select karein. Purana Luma Keys MVP same app nahi hai.
 
 | Feature | Data kahan se milega / kya karna hai |
 |---|---|
 | Themes aur DIY | Diye hue XAPK ke `assets/*_static.json` catalogs aur bundled default packs abhi source hain. Production ke liye apne licensed images/fonts/sounds aur apna storage/CDN use karein. |
-| My Themes | Themes → My Themes mein Golden Claw aur Web Weaver ke do complete ready packs APK ke saath bundled hain. Internet ke bina Apply/type/delete tested hai; in-app image generation service add nahi hui. |
+| My Themes | Themes → My Themes mein 10 complete bundled packs hain: Golden Claw, Web Weaver, Cyber Matrix, Cosmic Nebula, Emerald Aurora, Sakura Silk, Sunset Glass, Kawaii Clouds, Moonlit Peaks aur Ocean Reef. Sabka offline Apply/type/delete tested hai. Five new backgrounds image_gen se banaye; prompt aur provenance themes folder mein hain. |
 | Premium tab | Aapke nirdesh par 20 recovered licensed Premium designs free hain; collection mein total 24 entries hain. Crown se wahi collection khulti hai; theme Download/Apply ke liye subscription nahi chahiye. Yeh purchase ya subscription spoof nahi karta. |
 | Stickers | Snapshot mein 10 packs aur 229 recovered previews hain. Naye packs apne banayein ya redistribution ki written licence lein. |
 | GIF | [KLIPY documentation](https://docs.klipy.com/) se Partner Panel kholein; apni Android app/platform key aur production access banayein. Reference app ki key reuse nahi hui hai. Key milne ke baad API integration aur actual search/share testing karni hogi. |

@@ -1,0 +1,34 @@
+{
+  "path": "smali_classes3/com/grow/fotoaikeyboard/keyboardBase/latin/LatinIME.smali",
+  "before": "3c0d1fff7e61993dfbf30d80cb90fe9cafbddd0630123163ef5517d3722c585a",
+  "after": "7c95b9e9d88cfac6ec02b03f7eb3824064e205713ff9923ef18330905d6520e7",
+  "changes": [
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/keyboardBase/latin/LatinIME.smali",
+      "before": "3c0d1fff7e61993dfbf30d80cb90fe9cafbddd0630123163ef5517d3722c585a",
+      "after": "7c95b9e9d88cfac6ec02b03f7eb3824064e205713ff9923ef18330905d6520e7"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0oo0o00/o00000O0.smali",
+      "before": "015e08e142fb045f7c61600a8efbaf2b474b7f560d321130a9aa8a4360c45315",
+      "after": "1ff76e8a73b6cf2e8db5640ef1bcd084eda30309ebb7e2c26c8247879841e9bc"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0oo0Ooo/oO0Ooooo.smali",
+      "before": "8494dfc5eda00871a99ee0166892038410a4434e4e12cd9113f99f6ceffeeb42",
+      "after": "4c6c3f5c45a75cf613a48f23ccd6dfd909cc00f12cd37e1fbfde885410c9b31b"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0oo0Ooo/oO00O0o.smali",
+      "before": "94437f5c19dadbccf61f91303e6f1e171b42ab066699e576a6ed1f9e8ebb157f",
+      "after": "eb1f21d05079478420e4f155b95d207ee5bf9f6fcb331a1e1138921b92a693f5"
+    }
+  ],
+  "scope": "Enable safe playground text; bind source built-in fonts without waiting for catalog/lifecycle callbacks",
+  "unchanged": [
+    "External editor policy",
+    "Passwords, email, URLs and numeric fields",
+    "Font premium flags"
+  ],
+  "runtime_verified": false
+}

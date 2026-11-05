@@ -1,0 +1,43 @@
+{
+  "before_first_keys": {
+    "font_allowed": true,
+    "internal_editor": false,
+    "mapped_a": "ⓐ",
+    "selected_font_id": "dsvfaddfsda",
+    "saved_font_id": "dsvfaddfsda"
+  },
+  "after_first_keys": {
+    "font_allowed": true,
+    "internal_editor": false,
+    "mapped_a": "ⓐ",
+    "selected_font_id": "dsvfaddfsda",
+    "saved_font_id": "dsvfaddfsda"
+  },
+  "source_circles_mapping_inserted": true,
+  "selection_survives_input_restart": true,
+  "password_remains_plain": true,
+  "default_restores_plain_typing": true,
+  "before_strip_close": {
+    "font_allowed": true,
+    "internal_editor": false,
+    "mapped_a": "ⓐ",
+    "selected_font_id": "dsvfaddfsda",
+    "saved_font_id": "dsvfaddfsda"
+  },
+  "after_strip_close": {
+    "font_allowed": true,
+    "internal_editor": false,
+    "mapped_a": "ⓐ",
+    "selected_font_id": "dsvfaddfsda",
+    "saved_font_id": "dsvfaddfsda"
+  },
+  "after_strip_close_key": {
+    "font_allowed": true,
+    "internal_editor": false,
+    "mapped_a": "ⓐ",
+    "selected_font_id": "dsvfaddfsda",
+    "saved_font_id": "dsvfaddfsda"
+  },
+  "font_back_preserves_selection": true,
+  "passed": true
+}

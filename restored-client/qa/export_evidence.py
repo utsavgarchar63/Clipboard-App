@@ -96,6 +96,9 @@ for name in ['DRAFT_TRANSFER_BUILD.json', 'DRAFT_TRANSFER_DEVICE.json']:
         if transfer.get('draft') is not True or transfer.get('published') is not False:
             raise SystemExit('Expected unpublished QA transfer evidence')
         shutil.copyfile(receipt, output / name)
+test_source = source / 'TEST_SOURCE.json'
+if test_source.is_file():
+    shutil.copyfile(test_source, output / test_source.name)
 report = {
     'application_id': 'com.lumakeys.android.restored',
     'version_code': device['version_code'], 'version_name': device['version_name'],

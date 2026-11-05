@@ -1,0 +1,23 @@
+{
+  "name": "Luma Classic",
+  "bootstrap_identifier": "Default",
+  "source_sha256": "c066ea3c54b55c087ae5863d59668d47c795155fbf07ba41fedbc5cd5992059d",
+  "sha256": "a1754e3aefae17a5e5249e4fe25d762d551c22954e585774e6ed543e8adf6850",
+  "files": 82,
+  "portrait_and_landscape": true,
+  "appearance": "Recovered default theme",
+  "corrections": {
+    "theme_name": "Luma Classic",
+    "keyboard_key_data": {
+      "dot_key_normal": "dot_key_normal.png",
+      "dot_key_hover": "dot_key_hover.png"
+    },
+    "keyboard_topbar_data": {
+      "convienent_topbar_bg": "convienent_topbar_bg_.jpg"
+    },
+    "key_icon_replacements": {
+      "key_icon_settings": "key_icon_settings.png"
+    }
+  },
+  "runtime_verified": false
+}

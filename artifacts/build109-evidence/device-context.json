@@ -1,0 +1,15 @@
+{
+  "sdk": 30,
+  "version_code": 109,
+  "version_name": "2.5.5-luma.13",
+  "supported_abis": [
+    "x86_64",
+    "x86",
+    "arm64-v8a",
+    "armeabi-v7a",
+    "armeabi"
+  ],
+  "process_64bit": true,
+  "native_library_directory": "\/data\/app\/~~kCNdTRABl0VWUIDI9oYLwA==\/com.lumakeys.android.restored-UYtXCAYYTEoMTlOAWFJupQ==\/lib\/arm64",
+  "page_size": 4096
+}

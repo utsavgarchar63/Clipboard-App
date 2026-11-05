@@ -1,8 +1,8 @@
 {
-  "file": "LumaKeyboard-build107-ai-r1-DRAFT.aab",
-  "bytes": 170782568,
-  "sha256": "e26627009f0bbb9a83b896543f7a7c6ea2414fe4744bc42b6ce0a4244d091c95",
-  "source_apk_sha256": "d0b9ea9cad4e9d4702811765c76862041cc851aa5736f8cc835349b2b40cb566",
+  "file": "LumaKeyboard-build109-DRAFT.aab",
+  "bytes": 178803734,
+  "sha256": "534299f3df67b10322298f352c11c789976b401e80407ab1832459524e9e5715",
+  "source_apk_sha256": "c849b4442065367d35c492685d18e93c318db65171569dbbaf4aee04830d9141",
   "native_abis": [
     "arm64-v8a",
     "armeabi-v7a"

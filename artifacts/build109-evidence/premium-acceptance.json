@@ -1,0 +1,24 @@
+[
+  {
+    "offline": false,
+    "collection_records": 24,
+    "grid_resolution_previews": 8,
+    "visible_previews_match_catalog_assets": true,
+    "licensed_free_records": 20,
+    "source_premium_records": 20,
+    "crown_opens_free_collection": true,
+    "purchases_or_entitlements_simulated": false,
+    "passed": true
+  },
+  {
+    "offline": true,
+    "collection_records": 24,
+    "grid_resolution_previews": 6,
+    "visible_previews_match_catalog_assets": true,
+    "licensed_free_records": 20,
+    "source_premium_records": 20,
+    "crown_opens_free_collection": true,
+    "purchases_or_entitlements_simulated": false,
+    "passed": true
+  }
+]

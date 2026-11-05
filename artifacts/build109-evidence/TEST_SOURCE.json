@@ -1,0 +1,7 @@
+{
+  "source_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42003673199",
+  "source_commit": "3f9dd005c9be3a5dc08dccb13fa7f546477cddd4",
+  "source_apk_sha256": "3389933ca2cef15bf260822dae98f1c45ed86c5576b185a82e129921da9b7588",
+  "artifact_transport": "draft",
+  "reuse_scope": "Device-only QA; no claim that the source run passed runtime tests"
+}

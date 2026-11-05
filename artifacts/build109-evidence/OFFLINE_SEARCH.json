@@ -1,0 +1,41 @@
+{
+  "scope": "Original search, tag/category result adapters with actual bundled metadata",
+  "changes": [
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o/R7N8DF4OVS.smali",
+      "before": "81b09f16ca2eff7d94f73fb5a82b6784702044db5a038453c7335578266f5127",
+      "after": "ecb51e730e24819b461b685f74cdce30d0b705149f6e113cc8b8e3c7c1a36a9d"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0ooo00o/o00O0.smali",
+      "before": "17b9dc598bc5c6fe325e22cfcbab511ebc3b86a1336350d1a5aa64706e9bc250",
+      "after": "de3815895e8fb9502a278270c6cac0d24a63f5f6e99453f2d3bc7da7ebdcb60a"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o/Wja3o2vx62.smali",
+      "before": "411bd3397731a61872c7fe56bcfedb96cddd0d661c77557078af608e58674b09",
+      "after": "38820bd34cc565786d5b1250366b3759af1a1e3af6b16fb73b00df47a2063f8f"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/presentation/search/SearchActivity.smali",
+      "before": "36e7ae8827925476f373270a866db90057eba531e381525d7a0f1976d07d555b",
+      "after": "1e1b700a77eab66599e2856d0d1dce7a0f461aba7cf319bb0244ce60de5f0a07"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0ooo00o/o00O00O.smali",
+      "before": "1dcc60e5f5aebf4709bc7b0fadf1d1ca2acfb7941f58f9017d46016ffdb3a3e0",
+      "after": "39f43d8e8fefdbf30d192c6947bee5d7980d2c1bd85ea1c21329be426d67f883"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o/OooO00o.smali",
+      "before": "bc95ec7897e500246539b60116a95610c5ef34dff9e644dd4d86677ba8675053",
+      "after": "a78de23054497d2147dbba6ccfe77b436c998b92e7450b38b86fe732145e72b6"
+    }
+  ],
+  "runtime_verified": false,
+  "unchanged": [
+    "Theme premium flags",
+    "Download and Apply",
+    "Global connectivity and authentication"
+  ]
+}

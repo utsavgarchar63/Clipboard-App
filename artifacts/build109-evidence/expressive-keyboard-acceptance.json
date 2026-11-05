@@ -1,0 +1,42 @@
+[
+  {
+    "panel": "kaomoji",
+    "before_cell_tap": {
+      "font_allowed": false,
+      "internal_editor": false,
+      "mapped_a": "plain",
+      "selected_font_id": "default_instafont_id",
+      "saved_font_id": "default_instafont_id"
+    },
+    "after_cell_tap": {
+      "font_allowed": false,
+      "internal_editor": false,
+      "mapped_a": "plain",
+      "selected_font_id": "default_instafont_id",
+      "saved_font_id": "default_instafont_id"
+    },
+    "actual_source_text": "(●´∀｀●)",
+    "settled_insert_verified": true,
+    "passed": true
+  },
+  {
+    "panel": "text-art",
+    "before_cell_tap": {
+      "font_allowed": false,
+      "internal_editor": false,
+      "mapped_a": "plain",
+      "selected_font_id": "default_instafont_id",
+      "saved_font_id": "default_instafont_id"
+    },
+    "after_cell_tap": {
+      "font_allowed": false,
+      "internal_editor": false,
+      "mapped_a": "plain",
+      "selected_font_id": "default_instafont_id",
+      "saved_font_id": "default_instafont_id"
+    },
+    "actual_source_text": "ฅ^•ﻌ•^ฅ\nRM\n╠╣APPY\nBIRT╠╣DAY! 💜",
+    "settled_insert_verified": true,
+    "passed": true
+  }
+]

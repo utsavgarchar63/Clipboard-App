@@ -1,0 +1,20 @@
+{
+  "file": "LumaKeyboard-build109-preview.apk",
+  "bytes": 188906574,
+  "sha256": "c849b4442065367d35c492685d18e93c318db65171569dbbaf4aee04830d9141",
+  "ci_apk_sha256": "3389933ca2cef15bf260822dae98f1c45ed86c5576b185a82e129921da9b7588",
+  "evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571",
+  "change_after_ci": "Signing certificate only",
+  "signing": "Persistent local upload key; passwords retained only in ignored local storage",
+  "signature_verified": true,
+  "all_application_payload_hashes_unchanged": true,
+  "release_ready": false,
+  "scope": "Bundled catalogs and public asset downloads; owned providers, physical ARM64/16 KB runtime and full parity remain unverified",
+  "build_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42003673199",
+  "device_qa_passed": true,
+  "tested_ci_apk_sha256": "ba0c765e74b257dae0523de0d35ecc403f03924c0abc329beb0d12567df34699",
+  "acceptance_status": "passed_named_device_suite",
+  "current_device_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571",
+  "version_code": 109,
+  "version_name": "2.5.5-luma.13"
+}
