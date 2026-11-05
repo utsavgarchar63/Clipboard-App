@@ -846,6 +846,7 @@ public final class ClientInstrumentation extends Instrumentation {
           if(!checks.getJSONObject(check).optBoolean("passed")) throw new AssertionError("Owned theme Apply/typing failed: "+checks);
         JSONObject flow=new JSONObject();flow.put("id",item.getString("id"));flow.put("name",item.getString("name"));
         flow.put("installed_files",item.getInt("files"));flow.put("offline_apply_and_typing",true);flows.put(flow);
+        flow.put("toolbar_contrast_verified",true);
       }
       result.put("themes",flows);result.put("passed",true);
     } catch(Throwable error) {
@@ -965,6 +966,7 @@ public final class ClientInstrumentation extends Instrumentation {
       expect(editor, "");
       addFlowCheck(checks, "typing and deletion work after theme application", true);
       setEditor(editor, InputType.TYPE_CLASS_TEXT, "Make every tap yours.");
+      if (bundled) verifyOwnedToolbar(prefix);
       capture(prefix + "applied-theme-keyboard");
       runOnMainSync(editorActivity::finish);
     } catch (Throwable error) {
@@ -1145,6 +1147,45 @@ public final class ClientInstrumentation extends Instrumentation {
     if (problem[0] != null) throw new Exception("Cannot inspect actual IME view", problem[0]);
     if (root[0] == null) throw new AssertionError("Actual IME view is unavailable");
     return root[0];
+  }
+
+  private static double renderedLuminance(int color) {
+    double result=0;double[] weights={.2126,.7152,.0722};
+    for(int channel=0;channel<3;channel++) {
+      double value=((color>>(16-channel*8))&255)/255.0;
+      result+=weights[channel]*(value<=.04045?value/12.92:Math.pow((value+.055)/1.055,2.4));
+    }
+    return result;
+  }
+
+  private void verifyOwnedToolbar(String prefix) throws Exception {
+    View root=keyboardRoot();JSONArray checks=new JSONArray();Throwable[] problem=new Throwable[1];
+    runOnMainSync(() -> {try {
+      for(String name:new String[]{"ivMenu","ivMenuSticker","ivMenuTranslator","ivClipboard","ivSetting","ivVoice"}) {
+        ImageView view=root.findViewById(getTargetContext().getResources().getIdentifier(name,"id",getTargetContext().getPackageName()));
+        if(view==null || !view.isShown() || view.getWidth()<16 || view.getHeight()<16)
+          throw new AssertionError("Owned toolbar icon is not visible: "+name);
+        Bitmap pixels=Bitmap.createBitmap(view.getWidth(),view.getHeight(),Bitmap.Config.ARGB_8888);
+        try {
+          view.draw(new Canvas(pixels));
+          // Centered top padding is inside the circular button, above its glyph.
+          int background=pixels.getPixel(pixels.getWidth()/2,pixels.getHeight()/8);
+          if(android.graphics.Color.alpha(background)<240) throw new AssertionError("Toolbar backing is not opaque: "+name);
+          double backing=renderedLuminance(background),brightest=backing;
+          for(int y=0;y<pixels.getHeight();y++) for(int x=0;x<pixels.getWidth();x++) {
+            int color=pixels.getPixel(x,y);
+            if(android.graphics.Color.alpha(color)>=240) brightest=Math.max(brightest,renderedLuminance(color));
+          }
+          double contrast=(brightest+.05)/(backing+.05);
+          JSONObject check=new JSONObject();check.put("icon",name);check.put("rendered_icon_background_contrast",contrast);
+          check.put("passed",contrast>=4.5);checks.put(check);
+          if(contrast<4.5) throw new AssertionError("Owned toolbar contrast is too low: "+name+" = "+contrast);
+        } finally {pixels.recycle();}
+      }
+    } catch(Throwable error) {problem[0]=error;} });
+    write(prefix+"toolbar-contrast.json",checks.toString(2));
+    if(problem[0]!=null) throw new Exception("Actual toolbar pixel contrast failed",problem[0]);
+    if(checks.length()!=6) throw new AssertionError("Incomplete owned toolbar inspection");
   }
 
   private void composerWireOptions(View root, View ai) throws Exception {

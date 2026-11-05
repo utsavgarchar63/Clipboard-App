@@ -72,6 +72,11 @@ def style_audit(records):
             ratios.append(round(ratio,2))
         items.append(dict(name=item['name'],worst_case_key_text_contrast=ratios,
                           files=item['files'],key_roundness=item['key_roundness']))
+        toolbar_fill=colors['background'] if luminance(colors['text'])<.5 else colors['normal']
+        low,high=sorted([luminance('#FAFCFF'),luminance(toolbar_fill)])
+        toolbar_ratio=(high+.05)/(low+.05)
+        assert toolbar_ratio>=4.5,(item['name'],'toolbar',toolbar_ratio)
+        items[-1]['toolbar_icon_contrast']=round(toolbar_ratio,2)
     (HERE/'STYLE_AUDIT.json').write_text(json.dumps(dict(themes=items,
         minimum_text_contrast=4.5,scope='Conservative key text contrast after alpha over worst backing; runtime review is separate'),indent=2),encoding='utf8')
 
@@ -162,7 +167,10 @@ def build(source):
             symbol_popup_hover_bg=spec["hover"])
         model["keyboard_color_data"].update(background_color=spec["background"],
             selected_item_tint=spec["accent"], unselected_item_tint="#FAFCFF",
-            primary_color=spec["enter"], secondary_color=spec["normal"],
+            primary_color=spec["enter"],
+            # MainKeyboardView uses secondary_color for toolbar button fills;
+            # its white icons are independent of the ordinary key glyphs.
+            secondary_color=spec["background"] if "text" in spec else spec["normal"],
             secondary_varient=spec["background"], stroke_color=spec["accent"])
         model["keyboard_suggestion_data"].update(suggestion_text_color="#FAFCFF",
             suggestion_hover_bg_color=spec["hover"], suggestion_divider_color=spec["accent"])

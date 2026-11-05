@@ -8,7 +8,8 @@
         4.87
       ],
       "files": 82,
-      "key_roundness": 0.14
+      "key_roundness": 0.14,
+      "toolbar_icon_contrast": 16.45
     },
     {
       "name": "Web Weaver",
@@ -18,7 +19,8 @@
         5.78
       ],
       "files": 82,
-      "key_roundness": 0.14
+      "key_roundness": 0.14,
+      "toolbar_icon_contrast": 16.73
     },
     {
       "name": "Cyber Matrix",
@@ -28,7 +30,8 @@
         5.14
       ],
       "files": 82,
-      "key_roundness": 0.05
+      "key_roundness": 0.05,
+      "toolbar_icon_contrast": 17.16
     },
     {
       "name": "Cosmic Nebula",
@@ -38,7 +41,8 @@
         5.27
       ],
       "files": 82,
-      "key_roundness": 0.24
+      "key_roundness": 0.24,
+      "toolbar_icon_contrast": 16.45
     },
     {
       "name": "Emerald Aurora",
@@ -48,7 +52,8 @@
         5.29
       ],
       "files": 82,
-      "key_roundness": 0.36
+      "key_roundness": 0.36,
+      "toolbar_icon_contrast": 14.31
     },
     {
       "name": "Sakura Silk",
@@ -58,7 +63,8 @@
         7.52
       ],
       "files": 82,
-      "key_roundness": 0.23
+      "key_roundness": 0.23,
+      "toolbar_icon_contrast": 10.68
     },
     {
       "name": "Sunset Glass",
@@ -68,7 +74,8 @@
         8.12
       ],
       "files": 82,
-      "key_roundness": 0.12
+      "key_roundness": 0.12,
+      "toolbar_icon_contrast": 12.14
     },
     {
       "name": "Kawaii Clouds",
@@ -78,7 +85,8 @@
         7.91
       ],
       "files": 82,
-      "key_roundness": 0.35
+      "key_roundness": 0.35,
+      "toolbar_icon_contrast": 10.64
     },
     {
       "name": "Moonlit Peaks",
@@ -88,7 +96,8 @@
         5.71
       ],
       "files": 82,
-      "key_roundness": 0.09
+      "key_roundness": 0.09,
+      "toolbar_icon_contrast": 15.39
     },
     {
       "name": "Ocean Reef",
@@ -98,7 +107,8 @@
         5.61
       ],
       "files": 82,
-      "key_roundness": 0.28
+      "key_roundness": 0.28,
+      "toolbar_icon_contrast": 13.53
     }
   ],
   "minimum_text_contrast": 4.5,

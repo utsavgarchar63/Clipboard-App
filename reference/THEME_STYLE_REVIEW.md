@@ -33,6 +33,12 @@ glyph shapes are retained; light themes recolor their alpha masks to dark text.
 This is deterministic native UI rendering. The wallpaper PNG originals remain
 untouched; previews are layout renders rather than Android screenshots.
 
+Actual Android review found that the native toolbar uses `secondary_color` for
+its circular buttons and keeps white icons. Light themes therefore use the dark
+toolbar color for those button fills, independently of the light key caps.
+Runtime QA samples the six rendered native toolbar icons in every owned theme
+and requires at least 4.5:1 icon/background contrast.
+
 `restored-client/themes/my-themes/STYLE_AUDIT.json` records the calculated ratios.
 `GENERATION.json`, `GENERATION-2026-11-05.json` and `GENERATION-EXTRA-2026-11-05.json` record per-artwork provenance:
 Sakura Silk, Sunset Glass, Kawaii Clouds, Moonlit Peaks and Ocean Reef were generated with the built-in image tool in this

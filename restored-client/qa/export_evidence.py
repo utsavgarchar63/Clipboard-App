@@ -12,8 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
-parser.add_argument('--version-code', type=int, default=108)
-parser.add_argument('--version-name', default='2.5.5-luma.12')
+parser.add_argument('--version-code', type=int, default=109)
+parser.add_argument('--version-name', default='2.5.5-luma.13')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -75,6 +75,11 @@ for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.jso
 for item in owned['themes']:
     name='owned-'+item['id'].removeprefix('luma_')+'-acceptance.json'
     shutil.copyfile(source/'restored-client-qa'/name,output/name)
+    contrast_name=name.replace('acceptance.json','toolbar-contrast.json')
+    contrast=json.loads((source/'restored-client-qa'/contrast_name).read_text(encoding='utf8'))
+    if len(contrast)!=6 or any(not x.get('passed') for x in contrast):
+        raise SystemExit('Every owned toolbar icon must pass actual rendered contrast')
+    shutil.copyfile(source/'restored-client-qa'/contrast_name,output/contrast_name)
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
              'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',
              'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json', 'OFFLINE_SEARCH.json',
