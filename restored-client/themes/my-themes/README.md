@@ -13,8 +13,7 @@ The collection includes backgrounds generated with the built-in `image_gen` tool
 and provenance are in [GENERATION.json](GENERATION.json) and
 [GENERATION-2026-11-05.json](GENERATION-2026-11-05.json) and
 [GENERATION-EXTRA-2026-11-05.json](GENERATION-EXTRA-2026-11-05.json); untouched PNG originals
-are in `artwork/`. These are original abstract designs with no characters,
-logos or likenesses.
+are in `artwork/`. These are original theme styles with no added third-party character art or logos.
 
 Each `packs/*.zip` contains all 82 source-format files, including portrait and
 landscape key states, model, font, toolbar glyphs and sound. The font, glyphs and
