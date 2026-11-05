@@ -620,17 +620,30 @@ public final class ClientInstrumentation extends Instrumentation {
 
   private View fontChoice(String text) throws Exception {
     View[] choice = new View[1];
+    View previous=null;Rect lastBounds=new Rect();int stable=0;
     long until = SystemClock.uptimeMillis() + 8000;
     do {
       View root = keyboardRoot();
+      Rect bounds=new Rect();
       runOnMainSync(() -> {
         View target = visibleText(root, text);
         while (target != null && target != root && !target.hasOnClickListeners())
           target = target.getParent() instanceof View ? (View) target.getParent() : null;
         choice[0] = target != null && target.hasOnClickListeners() && target.isEnabled()
-            && target.isShown() && target.getAlpha() >= 0.99f ? target : null;
+            && target.isShown() && target.isAttachedToWindow() && !target.isLayoutRequested()
+            && target.getAlpha() >= 0.99f ? target : null;
+        if(choice[0]!=null) {
+          int[] location=new int[2];choice[0].getLocationOnScreen(location);
+          bounds.set(location[0],location[1],location[0]+choice[0].getWidth(),location[1]+choice[0].getHeight());
+        }
       });
-      if (choice[0] != null) return choice[0];
+      // The strip is rebuilt after its async source-data callback and IME
+      // resize. A merely visible row can be replaced between DOWN and UP.
+      // Await one unchanged, laid-out touch target; selection still uses one tap.
+      if(choice[0]!=null && choice[0]==previous && !bounds.isEmpty() && bounds.equals(lastBounds)) stable++;
+      else stable=0;
+      if(stable>=4) return choice[0];
+      previous=choice[0];lastBounds.set(bounds);
       SystemClock.sleep(150);
     } while (SystemClock.uptimeMillis() < until);
     throw new AssertionError("Original font choice is not visible: " + text);
