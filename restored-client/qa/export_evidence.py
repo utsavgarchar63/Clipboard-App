@@ -12,8 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
-parser.add_argument('--version-code', type=int, default=107)
-parser.add_argument('--version-name', default='2.5.5-luma.11')
+parser.add_argument('--version-code', type=int, default=108)
+parser.add_argument('--version-name', default='2.5.5-luma.12')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -53,8 +53,8 @@ if len(summary.get('premium', [])) != 2 or any(item.get('source_premium_records'
 if len(summary.get('licensed_theme_flow_checks', [])) != 5 or any(not item.get('passed') for item in summary['licensed_theme_flow_checks']):
     raise SystemExit('Licensed free theme download/apply/typing must pass')
 owned = summary.get('my_themes', {})
-if not owned.get('passed') or owned.get('tab_items') != 2 or owned.get('previews_match_pack_assets') != 2 or len(owned.get('themes', [])) != 2 or any(not item.get('offline_apply_and_typing') or item.get('installed_files') != 82 for item in owned['themes']):
-    raise SystemExit('Both owned themes must pass actual offline previews, Apply and typing')
+if not owned.get('passed') or len(owned.get('themes', [])) < 2 or owned.get('tab_items') != len(owned['themes']) or owned.get('previews_match_pack_assets') != len(owned['themes']) or any(not item.get('offline_apply_and_typing') or item.get('installed_files') != 82 for item in owned['themes']):
+    raise SystemExit('All owned themes must pass actual offline previews, Apply and typing')
 if (source / 'restored-client-crashes.txt').read_text(encoding='utf-8').strip():
     raise SystemExit('Inspect the nonempty crash record before exporting delivery')
 device = json.loads((source / 'restored-client-qa/device-context.json').read_text(encoding='utf-8'))
@@ -69,9 +69,12 @@ for name in ['screens.json', 'catalog-acceptance.json', 'keyboard-acceptance.jso
              'ai-transport-acceptance.json',
              'sticker-pack-acceptance.json', 'keyboard-panels-acceptance.json',
              'search-acceptance.json', 'expressive-keyboard-acceptance.json', 'font-acceptance.json',
-             'premium-acceptance.json', 'my-themes-acceptance.json', 'owned-golden_claw_v1-acceptance.json', 'owned-web_weaver_v1-acceptance.json', 'gif-typing-acceptance.json',
+             'premium-acceptance.json', 'my-themes-acceptance.json', 'gif-typing-acceptance.json',
              'branding-acceptance.json', 'about-identity-acceptance.json']:
     shutil.copyfile(source / 'restored-client-qa' / name, output / name)
+for item in owned['themes']:
+    name='owned-'+item['id'].removeprefix('luma_')+'-acceptance.json'
+    shutil.copyfile(source/'restored-client-qa'/name,output/name)
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
              'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',
              'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json', 'OFFLINE_SEARCH.json',
@@ -100,7 +103,7 @@ report = {
     'composer_key_typing_verified': True, 'gif_search_key_typing_verified': True,
     'ai_transport_fixture_cases': transport['cases'], 'composer_draft_recovery_verified': True,
     'composer_explicit_insert_transport_fixture_verified': True,
-    'my_themes_offline_apply_typing_verified': True, 'owned_ready_themes': 2,
+    'my_themes_offline_apply_typing_verified': True, 'owned_ready_themes': len(owned['themes']),
     'premium_catalog_online_offline_verified': True, 'licensed_premium_free_apply_verified': True, 'emoji_missing_artwork_fallback_verified': True,
     'live_gif_provider_results_verified': False,
     'branding_checked_screens': [item['screen'] for item in summary.get('branding', []) if item.get('passed')],

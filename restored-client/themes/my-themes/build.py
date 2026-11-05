@@ -1,4 +1,4 @@
-"""Render native key assets and package two original, offline keyboard themes.
+"""Render native key assets and package the original offline theme collection.
 
 The generated artwork is preserved. Pillow only exports its Android JPEG format
 and renders the keyboard UI previews/key shapes from the theme configuration.
@@ -20,11 +20,60 @@ SPECS = [
     dict(id="luma_web_weaver_v1", folder="web_weaver_v1", name="Web Weaver",
          art="web-weaver.png", normal="#101B30", hover="#57283C",
          accent="#E85D75", enter="#194C87", background="#0B1425"),
+    dict(id="luma_cyber_matrix_v1", folder="cyber_matrix_v1", name="Cyber Matrix",
+         art="cyber-matrix.png", normal="#0D192B", hover="#173559",
+         accent="#00F0FF", enter="#005A8C", background="#070B14", roundness=.05),
+    dict(id="luma_cosmic_nebula_v1", folder="cosmic_nebula_v1", name="Cosmic Nebula",
+         art="cosmic-nebula.png", normal="#231733", hover="#53345D",
+         accent="#D5A8EC", enter="#613DA6", background="#180E27", roundness=.24),
+    dict(id="luma_emerald_aurora_v1", folder="emerald_aurora_v1", name="Emerald Aurora",
+         art="emerald-aurora.png", normal="#102C32", hover="#234D48",
+         accent="#7CE4C0", enter="#145C50", background="#0B1E28", roundness=.36),
+    dict(id="luma_sakura_silk_v1", folder="sakura_silk_v1", name="Sakura Silk",
+         art="sakura-silk.png", normal="#FFF7F2", hover="#EDD0DC",
+         accent="#BA6A8E", enter="#F4CEDA", background="#493744", text="#4C2E43",
+         opacity=244, roundness=.23),
+    dict(id="luma_sunset_glass_v1", folder="sunset_glass_v1", name="Sunset Glass",
+         art="sunset-glass.png", normal="#FFF2DF", hover="#F4CBAB",
+         accent="#A45E48", enter="#FFCDAA", background="#343243", text="#402C38",
+         opacity=244, roundness=.12),
+    dict(id="luma_kawaii_clouds_v1", folder="kawaii_clouds_v1", name="Kawaii Clouds",
+         art="kawaii-clouds.png", normal="#F5F8FF", hover="#CFD9F7",
+         accent="#6479B5", enter="#CFD9F7", background="#303B60", text="#26345B",
+         opacity=244, roundness=.35),
+    dict(id="luma_moonlit_peaks_v1", folder="moonlit_peaks_v1", name="Moonlit Peaks",
+         art="moonlit-peaks.png", normal="#142338", hover="#344A65",
+         accent="#A9C6E5", enter="#2B4D72", background="#0C172C", roundness=.09),
+    dict(id="luma_ocean_reef_v1", folder="ocean_reef_v1", name="Ocean Reef",
+         art="ocean-reef.png", normal="#0C303F", hover="#25545E",
+         accent="#79D7DF", enter="#175463", background="#08232E", roundness=.28),
 ]
 
 
 def rgb(value):
     return tuple(bytes.fromhex(value.removeprefix("#")))
+
+def luminance(value):
+    channels=[x/255 for x in rgb(value)]
+    channels=[x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in channels]
+    return sum(x*y for x,y in zip(channels,[.2126,.7152,.0722]))
+
+def style_audit(records):
+    items=[]
+    for item in records:
+        colors=item['colors'];alpha=item['key_opacity']/255
+        backing=255 if luminance(colors['text'])>.5 else 0
+        ratios=[]
+        for state in ['normal','hover','enter']:
+            composed='#'+''.join(f'{round(x*alpha+backing*(1-alpha)):02X}' for x in rgb(colors[state]))
+            low,high=sorted([luminance(colors['text']),luminance(composed)])
+            ratio=(high+.05)/(low+.05)
+            assert ratio>=4.5,(item['name'],state,ratio)
+            ratios.append(round(ratio,2))
+        items.append(dict(name=item['name'],worst_case_key_text_contrast=ratios,
+                          files=item['files'],key_roundness=item['key_roundness']))
+    (HERE/'STYLE_AUDIT.json').write_text(json.dumps(dict(themes=items,
+        minimum_text_contrast=4.5,scope='Conservative key text contrast after alpha over worst backing; runtime review is separate'),indent=2),encoding='utf8')
 
 
 def encoded(image, kind="PNG"):
@@ -33,13 +82,13 @@ def encoded(image, kind="PNG"):
     return out.getvalue()
 
 
-def key_image(size, fill, accent):
+def key_image(size, fill, accent, roundness=.14, opacity=218):
     image = Image.new("RGBA", size)
     draw = ImageDraw.Draw(image)
     inset = max(2, round(min(size) * .035))
     draw.rounded_rectangle((inset, inset, size[0]-inset-1, size[1]-inset-1),
-                           radius=max(6, round(min(size)*.14)),
-                           fill=rgb(fill)+(218,), outline=rgb(accent)+(145,),
+                           radius=max(2, round(min(size)*roundness)),
+                           fill=rgb(fill)+(opacity,), outline=rgb(accent)+(145,),
                            width=max(1, round(min(size)*.015)))
     return image
 
@@ -61,21 +110,21 @@ def preview(artwork, spec, font_bytes, icons):
     for index, filename in enumerate(["ic_ai_normal.png", "ic_sticker_normal.png", "ic_insta_font_normal.png",
                                       "ic_theme_normal.png", "ic_menu_normal.png", "ic_voice_normal.png"]):
         x = 60 + index*120
-        draw.ellipse((x-19, 8, x+19, 46), fill=rgb(spec["normal"])+(245,),
+        draw.ellipse((x-19, 8, x+19, 46), fill=rgb(spec["background"] if "text" in spec else spec["normal"])+(245,),
                      outline=rgb(spec["accent"])+(180,), width=1)
         icon(filename, x, 27, 28)
 
     def key(x, y, width, label, special=False):
         fill = spec["enter"] if special else spec["normal"]
-        draw.rounded_rectangle((x, y, x+width, y+86), radius=12,
-                               fill=rgb(fill)+(220,), outline=rgb(spec["accent"])+(155,), width=1)
+        draw.rounded_rectangle((x, y, x+width, y+86), radius=max(2,round(min(width,86)*spec.get("roundness",.14))),
+                               fill=rgb(fill)+(spec.get("opacity",220),), outline=rgb(spec["accent"])+(155,), width=1)
         symbols = {"↑":"key_icon_shift.png", "⌫":"key_icon_backspace.png",
                    "☺":"key_icon_emoji.png", "↵":"key_icon_enter.png"}
         if label in symbols:
             icon(symbols[label], x+width/2, y+43, 32)
         else:
             draw.text((x+width/2, y+43), label, font=font if len(label)<3 else small,
-                      fill="#FAFCFF", anchor="mm")
+                      fill=spec.get("text","#FAFCFF"), anchor="mm")
 
     for row, (letters, left) in enumerate([("qwertyuiop", 8), ("asdfghjkl", 44)]):
         for index, char in enumerate(letters):
@@ -106,9 +155,10 @@ def build(source):
         model = json.loads(files[prefix+"data.json"])
         model["theme_name"] = spec["folder"]
         model["theme_type"] = "online_theme"
-        model["keyboard_key_data"].update(key_font_color="#FAFCFF", num_pad_key_bg_color=spec["normal"],
-            num_pad_function_key_bg_color=spec["enter"], key_popup_text_color="#FAFCFF",
-            symbol_popup_bg_color=spec["background"], symbol_popup_text_color="#FAFCFF",
+        text=spec.get("text","#FAFCFF")
+        model["keyboard_key_data"].update(key_font_color=text, num_pad_key_bg_color=spec["normal"],
+            num_pad_function_key_bg_color=spec["enter"], key_popup_text_color=text,
+            symbol_popup_bg_color=spec["normal"], symbol_popup_text_color=text,
             symbol_popup_hover_bg=spec["hover"])
         model["keyboard_color_data"].update(background_color=spec["background"],
             selected_item_tint=spec["accent"], unselected_item_tint="#FAFCFF",
@@ -121,6 +171,15 @@ def build(source):
             convienent_topbar_bg=spec["background"])
         model["keyboard_swipe_data"]["keyboard_swipe_path_color"] = spec["accent"]
         files[prefix+"data.json"] = (json.dumps(model, indent=2)+"\n").encode()
+        # Preserve native glyph shapes/alpha; light key caps need dark glyphs.
+        # This is deterministic UI asset rendering, never a wallpaper edit.
+        if "text" in spec:
+            for name,data in list(files.items()):
+                if Path(name).name.startswith("key_icon_") and name.endswith(".png"):
+                    with Image.open(io.BytesIO(data)) as original:
+                        icon=Image.new("RGBA",original.size,rgb(text)+(255,))
+                        icon.putalpha(original.convert("RGBA").getchannel("A"))
+                        files[name]=encoded(icon)
         art_file = HERE/"artwork"/spec["art"]
         with Image.open(art_file) as original:
             artwork = original.convert("RGB")
@@ -136,7 +195,8 @@ def build(source):
                 if leaf.startswith("ic_"): continue
                 with Image.open(io.BytesIO(data)) as old:
                     fill = spec["hover"] if "hover" in leaf else spec["enter"] if leaf.startswith("enter_") else spec["normal"]
-                    files[name] = encoded(key_image(old.size, fill, spec["accent"]))
+                    files[name] = encoded(key_image(old.size, fill, spec["accent"],
+                        spec.get("roundness",.14),spec.get("opacity",218)))
         files[prefix+"bigPreview.jpg"] = thumb
         files[prefix+"smallPreview.jpg"] = thumb
         preview_name = hashlib.sha256(thumb).hexdigest()+".jpg"
@@ -155,12 +215,14 @@ def build(source):
             bytes=len(payload), files=len(files), preview=preview_name,
             preview_sha256=hashlib.sha256(thumb).hexdigest(),
             artwork="artwork/"+spec["art"], artwork_sha256=hashlib.sha256(art_file.read_bytes()).hexdigest(),
-            colors={key:spec[key] for key in ["normal", "hover", "accent", "enter", "background"]}))
+            colors={**{key:spec[key] for key in ["normal", "hover", "accent", "enter", "background"]},
+                    "text":text}, key_roundness=spec.get("roundness",.14), key_opacity=spec.get("opacity",218)))
     result = dict(category_id="luma_my_themes", category_name="My Themes", themes=records,
                   template_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                   preview_scope="Native keyboard UI rendered from theme colors; runtime captures are separate",
                   runtime_verified=False)
     (HERE/"themes.json").write_text(json.dumps(result, indent=2), encoding="utf8")
+    style_audit(records)
     print(json.dumps(result, indent=2))
 
 

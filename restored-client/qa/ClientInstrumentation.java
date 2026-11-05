@@ -507,7 +507,7 @@ public final class ClientInstrumentation extends Instrumentation {
         runOnMainSync(() -> { resumed = null; getTargetContext().startActivity(intent); });
         activity = await(name);
         Activity search = activity;
-        awaitSearch(search, 231);
+        awaitSearch(search, assetJson("themes_static.json").getJSONArray("data").length());
         EditText field = (EditText) activityView(search, "etSearch");
         for (String[] query : new String[][] {{"  rAmAdAn  ", "4"}, {"black classic", "18"},
             {"#classic", "86"}, {"luma_no_such_theme_92831", "0"}, {"cat", "2"}}) {
@@ -526,7 +526,7 @@ public final class ClientInstrumentation extends Instrumentation {
         check.put("latest_query_wins", true);
         capture("search-results-" + (offline ? "offline" : "online"));
         tapView(activityView(search, "ivClearText"));
-        awaitSearch(search, 231);
+        awaitSearch(search, assetJson("themes_static.json").getJSONArray("data").length());
         check.put("clear_restores_catalog", true);
         View[] tag = new View[1];
         runOnMainSync(() -> tag[0] = visibleText(search.getWindow().getDecorView(), "festival"));
@@ -753,6 +753,10 @@ public final class ClientInstrumentation extends Instrumentation {
   private void myThemesAcceptance() throws Exception {
     JSONObject result = new JSONObject();
     Activity home = null;
+    JSONArray packs=assetJson("luma_my_themes.json").getJSONArray("themes");
+    int wanted=packs.length();
+    int catalogSize=assetJson("themes_static.json").getJSONArray("data").length();
+    java.util.Set<String> matched=new java.util.HashSet<>();
     java.util.Map<String, Bitmap> previews = new java.util.HashMap<>();
     try {
       shell("cmd connectivity airplane-mode enable"); shell("svc wifi disable"); shell("svc data disable");
@@ -773,10 +777,10 @@ public final class ClientInstrumentation extends Instrumentation {
           initial[0]=adapter==null?0:(Integer)adapter.getClass().getMethod("getItemCount").invoke(adapter);
         } catch(Throwable error) {initialProblem[0]=error;} });
         if(initialProblem[0]!=null) throw new Exception("Cannot await initial Themes catalog",initialProblem[0]);
-        if(initial[0]==231) break;
+        if(initial[0]==catalogSize) break;
         SystemClock.sleep(100);
       } while(SystemClock.uptimeMillis()<initialUntil);
-      if(initial[0]!=231) throw new AssertionError("Initial Themes catalog did not bind: "+initial[0]);
+      if(initial[0]!=catalogSize) throw new AssertionError("Initial Themes catalog did not bind: "+initial[0]);
       SystemClock.sleep(500);
       View[] chip = new View[1];
       long until = SystemClock.uptimeMillis()+10000;
@@ -794,20 +798,29 @@ public final class ClientInstrumentation extends Instrumentation {
       runOnMainSync(() -> chip[0].requestRectangleOnScreen(new Rect(0, 0, chip[0].getWidth(), chip[0].getHeight()), false));
       SystemClock.sleep(400); tapView(chip[0]);
       int[] count={-1}, loaded={0}; Throwable[] problem=new Throwable[1];
-      until=SystemClock.uptimeMillis()+10000;
+      until=SystemClock.uptimeMillis()+20000;
+      long nextScroll=SystemClock.uptimeMillis()+800;
       do {
         runOnMainSync(() -> { try {
           View grid=activityView(current,"rvThemes");
           Object adapter=grid.getClass().getMethod("getAdapter").invoke(grid);
           count[0]=(Integer)adapter.getClass().getMethod("getItemCount").invoke(adapter);
-          loaded[0]=verifiedThemePreviews(grid,previews);
+          verifiedThemePreviews(grid,previews,matched);
+          loaded[0]=matched.size();
         } catch(Throwable error) {problem[0]=error;} });
         if(problem[0]!=null) throw new Exception("My Themes grid inspection failed",problem[0]);
-        if(count[0]==2 && loaded[0]==2) break;
+        if(count[0]==wanted && loaded[0]==wanted) break;
+        if(count[0]==wanted && SystemClock.uptimeMillis()>=nextScroll) {
+          runOnMainSync(() -> { View grid=activityView(current,"rvThemes");grid.scrollBy(0,Math.max(200,grid.getHeight()/2)); });
+          nextScroll=SystemClock.uptimeMillis()+600;
+        }
         SystemClock.sleep(100);
       } while(SystemClock.uptimeMillis()<until);
       result.put("observed_grid_items",count[0]);result.put("observed_matching_previews",loaded[0]);
-      if(count[0]!=2 || loaded[0]!=2) throw new AssertionError("Two actual owned theme previews did not load: items="+count[0]+", matching="+loaded[0]);
+      if(count[0]!=wanted || loaded[0]!=wanted) throw new AssertionError("All owned theme previews did not load: items="+count[0]+", matching="+loaded[0]);
+      capture("my-themes-tab-bottom");
+      runOnMainSync(() -> activityView(current,"rvThemes").scrollBy(0,-100000));
+      SystemClock.sleep(500);
       // A decoded drawable can be bound before SurfaceFlinger presents the
       // next frame. Wait for two real frame callbacks before a store capture.
       java.util.concurrent.CountDownLatch frames=new java.util.concurrent.CountDownLatch(1);
@@ -818,7 +831,6 @@ public final class ClientInstrumentation extends Instrumentation {
       result.put("tab_items",count[0]); result.put("previews_match_pack_assets",loaded[0]);
       result.put("offline",true); capture("my-themes-tab");
       runOnMainSync(current::finish);home=null;
-      JSONArray packs=assetJson("luma_my_themes.json").getJSONArray("themes");
       JSONArray flows=new JSONArray();
       for(int index=0;index<packs.length();index++) {
         JSONObject item=packs.getJSONObject(index);String prefix="owned-"+item.getString("folder")+"-";
@@ -1832,6 +1844,9 @@ public final class ClientInstrumentation extends Instrumentation {
 
   /** Match visible row pixels to that row's actual bundled source preview. */
   private int verifiedThemePreviews(View grid, java.util.Map<String, Bitmap> expected) throws Exception {
+    return verifiedThemePreviews(grid,expected,null);
+  }
+  private int verifiedThemePreviews(View grid, java.util.Map<String, Bitmap> expected, java.util.Set<String> matched) throws Exception {
     if (!(grid instanceof ViewGroup)) return 0;
     Object adapter = grid.getClass().getMethod("getAdapter").invoke(grid);
     if (adapter == null) return 0;
@@ -1875,7 +1890,10 @@ public final class ClientInstrumentation extends Instrumentation {
         if (reference == null) throw new AssertionError("Cannot decode source theme preview");
         expected.put(address, reference);
       }
-      if (actual.sameAs(reference)) count++;
+      Rect visible=new Rect();
+      if (actual.sameAs(reference) && view.getGlobalVisibleRect(visible) && !visible.isEmpty()) {
+        count++;if(matched!=null)matched.add(address);
+      }
     }
     return count;
   }

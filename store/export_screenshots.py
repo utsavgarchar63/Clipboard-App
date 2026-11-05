@@ -57,7 +57,7 @@ if len(themes) != 4 or len(diy_save) != 2 or any(not item.get('passed') for item
     raise SystemExit('Actual theme download/apply/typing and DIY Save/typing must pass before listing export')
 out = ROOT / 'store/screenshots/phone'
 owned = summary.get('my_themes', {})
-if not owned.get('passed') or len(owned.get('themes', [])) != 2 or any(not item.get('offline_apply_and_typing') for item in owned['themes']):
+if not owned.get('passed') or len(owned.get('themes', [])) < 2 or any(not item.get('offline_apply_and_typing') for item in owned['themes']):
     raise SystemExit('Owned theme Apply/typing must pass before exporting their screenshots')
 out.mkdir(parents=True, exist_ok=True)
 profile = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()

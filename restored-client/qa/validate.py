@@ -75,7 +75,8 @@ if not fonts.get('passed') or not all(fonts.get(name) for name in [
     failed.append('font selection, mapping, persistence, password or Default restoration failed')
 owned_path=folder/'my-themes-acceptance.json'
 owned=json.loads(owned_path.read_text(encoding='utf8')) if owned_path.exists() else {}
-if not owned.get('passed') or owned.get('tab_items')!=2 or owned.get('previews_match_pack_assets')!=2 or len(owned.get('themes',[]))!=2 or any(not x.get('offline_apply_and_typing') or x.get('installed_files')!=82 for x in owned.get('themes',[])):failed.append('My Themes offline previews, packs, Apply or typing failed')
+owned_count=len(owned.get('themes',[]))
+if not owned.get('passed') or owned.get('tab_items')!=owned_count or owned.get('previews_match_pack_assets')!=owned_count or owned_count<2 or any(not x.get('offline_apply_and_typing') or x.get('installed_files')!=82 for x in owned.get('themes',[])):failed.append('My Themes offline previews, packs, Apply or typing failed')
 brand_path=folder/'branding-acceptance.json'
 branding=json.loads(brand_path.read_text(encoding='utf-8')) if brand_path.exists() else []
 if len(branding)!=9 or any(not item.get('passed') for item in branding):failed.append('visible branding audit failed or incomplete')

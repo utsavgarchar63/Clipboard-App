@@ -42,13 +42,13 @@ archive remains identified as `Default` to match the source bootstrap contract.
 `TEMPLATE.json` records its hash. Format validation is separate from the device
 check that confirms the selected model and extracted portrait/landscape keys.
 
-`themes/my-themes/` supplies two generated ready designs, Golden Claw and Web
-Weaver, under **Themes → My Themes**. `owned_themes.py` validates and packages
+`themes/my-themes/` supplies ten ready designs, including dark neon/space/aurora and
+light floral/glass styles, under **Themes → My Themes**. `owned_themes.py` validates and packages
 their 82-file archives and previews. `OwnedThemes.java` installs these immutable
 packs into private storage and registers them through the source Room DAO, using
 the original detail/Apply controls. User-created DIY themes are outside that
 directory. `OWNED_THEMES.json` records package integrity; separate device checks
-require both actual previews and both offline Apply/type/delete flows.
+require all actual previews and every offline Apply/type/delete flow.
 The background prompts and original PNGs are preserved with the packs. These
 are ready assets; no in-app image-generation endpoint is added.
 
@@ -63,7 +63,7 @@ The shared image loader accepts hash-named files inside the bundled
 Fast local Home results can bind the inflated
 view before it becomes visible, with the source's lifecycle guards retained.
 
-Device inspection is a separate, same-signature APK. It has a ten-minute deadline
+Device inspection is a separate, same-signature APK. It has a twelve-minute deadline
 and preserves partial results, activity state and crash logs on failure. The
 production client has no exported test activity or instrumentation hooks.
 

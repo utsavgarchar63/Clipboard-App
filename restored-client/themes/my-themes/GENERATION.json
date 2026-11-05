@@ -11,6 +11,11 @@
       "name": "Web Weaver",
       "file": "artwork/web-weaver.png",
       "prompt": "Use case: stylized-concept. Create a finished premium abstract background for an Android keyboard theme named Web Weaver. Wide 3:2 canvas. No characters or people. Deep midnight-blue and burgundy city-inspired atmosphere, delicate angular silk-thread lattice and geometric arcs along the upper and right edges, restrained crimson and electric-blue reflections, a distant softly blurred anonymous skyline. Spacious uncluttered dark field across the left half and lower two-thirds so software-rendered keyboard keys remain readable. Sophisticated layered materials, subtle cinematic depth, highly polished digital illustration, restrained contrast in the key area. Fill the canvas; only abstract wallpaper artwork, no drawn keyboard, no device, no UI, no text, no logos, no masks, no superheroes or franchise references."
+    },
+    {
+      "name": "Cyber Matrix",
+      "file": "artwork/cyber-matrix.png",
+      "prompt": "Use case: stylized-concept. Create a finished premium abstract background for an Android keyboard theme named Cyber Matrix. Wide 3:2 landscape canvas. Deep obsidian and midnight dark metal / carbon background with glowing cyan and electric-blue circuit traces, cybernetic geometric grid lines, and glowing energy nodes concentrated primarily along the top edge and upper-right corner. Spacious uncluttered dark field across the lower two-thirds so software-rendered keyboard keys remain readable. Pure abstract wallpaper artwork only. No characters, no people, no drawn keyboard, no phone or device, no UI, no text, no logos."
     }
   ],
   "scope": "Original abstract keyboard backgrounds, without Marvel characters or logos; initial exact-character generation requests were rejected by the image tool."

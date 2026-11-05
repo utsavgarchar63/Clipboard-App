@@ -1,0 +1,106 @@
+{
+  "themes": [
+    {
+      "name": "Golden Claw",
+      "worst_case_key_text_contrast": [
+        10.52,
+        6.49,
+        4.87
+      ],
+      "files": 82,
+      "key_roundness": 0.14
+    },
+    {
+      "name": "Web Weaver",
+      "worst_case_key_text_contrast": [
+        10.77,
+        7.52,
+        5.78
+      ],
+      "files": 82,
+      "key_roundness": 0.14
+    },
+    {
+      "name": "Cyber Matrix",
+      "worst_case_key_text_contrast": [
+        11.17,
+        7.8,
+        5.14
+      ],
+      "files": 82,
+      "key_roundness": 0.05
+    },
+    {
+      "name": "Cosmic Nebula",
+      "worst_case_key_text_contrast": [
+        10.52,
+        6.65,
+        5.27
+      ],
+      "files": 82,
+      "key_roundness": 0.24
+    },
+    {
+      "name": "Emerald Aurora",
+      "worst_case_key_text_contrast": [
+        9.03,
+        6.08,
+        5.29
+      ],
+      "files": 82,
+      "key_roundness": 0.36
+    },
+    {
+      "name": "Sakura Silk",
+      "worst_case_key_text_contrast": [
+        10.12,
+        7.52,
+        7.52
+      ],
+      "files": 82,
+      "key_roundness": 0.23
+    },
+    {
+      "name": "Sunset Glass",
+      "worst_case_key_text_contrast": [
+        10.61,
+        7.78,
+        8.12
+      ],
+      "files": 82,
+      "key_roundness": 0.12
+    },
+    {
+      "name": "Kawaii Clouds",
+      "worst_case_key_text_contrast": [
+        10.39,
+        7.91,
+        7.91
+      ],
+      "files": 82,
+      "key_roundness": 0.35
+    },
+    {
+      "name": "Moonlit Peaks",
+      "worst_case_key_text_contrast": [
+        9.77,
+        5.91,
+        5.71
+      ],
+      "files": 82,
+      "key_roundness": 0.09
+    },
+    {
+      "name": "Ocean Reef",
+      "worst_case_key_text_contrast": [
+        8.65,
+        5.53,
+        5.61
+      ],
+      "files": 82,
+      "key_roundness": 0.28
+    }
+  ],
+  "minimum_text_contrast": 4.5,
+  "scope": "Conservative key text contrast after alpha over worst backing; runtime review is separate"
+}

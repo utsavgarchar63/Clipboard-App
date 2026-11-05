@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-05",
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "name": "Kawaii Clouds",
+      "file": "artwork/kawaii-clouds.png",
+      "prompt": "Use case: stylized-concept. Asset type: original cute Android keyboard wallpaper. Create a wide 3:2 landscape illustration named Kawaii Clouds: soft pale blue sky, small original fluffy smiling cloud friends with tiny blush cheeks, a subtle pastel rainbow and scattered little stars arranged across the top edge and upper-right corner. Charming premium soft 3D clay illustration, rounded tactile forms, airy pastel periwinkle and butter-yellow accents. Keep the left center and lower two-thirds very pale, spacious and quiet for separately rendered keyboard keys and dark letters. Wallpaper only, no keyboard or keys, no phone, UI, words, logos, watermark or existing copyrighted characters."
+    },
+    {
+      "name": "Moonlit Peaks",
+      "file": "artwork/moonlit-peaks.png",
+      "prompt": "Use case: stylized-concept. Asset type: original scenic Android keyboard wallpaper. Wide 3:2 landscape digital illustration named Moonlit Peaks. Distant layered indigo mountains under a small luminous moon toward the upper-right, a few slender pine silhouettes on the far right, silver-blue atmospheric mist and subtle stars near the upper edge. Elegant painterly detail and cinematic calm, midnight blue, slate and restrained icy highlights. Keep the lower two-thirds and left-center dark and uncluttered so separately rendered keyboard keys and white letters remain easy to read. Wallpaper only. No keyboard, keys, device, UI, text, logos, people or watermark."
+    },
+    {
+      "name": "Ocean Reef",
+      "file": "artwork/ocean-reef.png",
+      "prompt": "Use case: stylized-concept. Asset type: original Android keyboard wallpaper. Wide 3:2 landscape digital illustration named Ocean Reef: deep turquoise underwater atmosphere, elegant flowing water caustics and a small delicate coral silhouette at the upper-right edge, a few tiny luminous tropical fish near the top. Premium tranquil luminous underwater art, midnight teal and ocean blue with subtle seafoam highlights. Keep the left-center and lower two-thirds spacious, deep dark teal and quiet for separately rendered keyboard keys and white letters. Original wallpaper only. No keyboard, keys, device, interface, text, logos, characters or watermark."
+    }
+  ]
+}

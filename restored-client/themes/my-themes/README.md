@@ -1,16 +1,20 @@
 # My Themes
 
-Two bundled, free Luma Keyboard designs: **Golden Claw** (navy and gold) and
-**Web Weaver** (navy, crimson and blue). Find them under **Themes → My Themes**.
+Ten bundled, free Luma Keyboard designs: Golden Claw, Web Weaver, Cyber Matrix,
+Cosmic Nebula, Emerald Aurora, Sakura Silk, Sunset Glass, Kawaii Clouds, Moonlit Peaks and Ocean Reef. Seven dark styles and
+three light styles have separate palettes, key silhouettes and press states.
+Find them under **Themes → My Themes**.
 The packs install from APK assets into the app's private OwnedThemes directory;
 the original downloaded-theme database, detail screen, Apply action and keyboard
 engine select them. Internet access and subscription status are unnecessary.
 Existing user-created DIY themes are preserved.
 
-The backgrounds were generated with the built-in `image_gen` tool. Exact prompts
-and provenance are in [GENERATION.json](GENERATION.json); untouched PNG originals
-are in `artwork/`. These are original abstract designs with no Marvel characters,
-logos or likenesses. They are not licensed Marvel merchandise.
+The collection includes backgrounds generated with the built-in `image_gen` tool. Per-asset prompts
+and provenance are in [GENERATION.json](GENERATION.json) and
+[GENERATION-2026-11-05.json](GENERATION-2026-11-05.json) and
+[GENERATION-EXTRA-2026-11-05.json](GENERATION-EXTRA-2026-11-05.json); untouched PNG originals
+are in `artwork/`. These are original abstract designs with no characters,
+logos or likenesses.
 
 Each `packs/*.zip` contains all 82 source-format files, including portrait and
 landscape key states, model, font, toolbar glyphs and sound. The font, glyphs and
@@ -28,8 +32,11 @@ python restored-client/themes/my-themes/build.py --source .restored-work/client/
 `themes.json` pins asset sizes and SHA-256 values. `owned_themes.py` validates ZIP
 paths, CRCs, all entries and active model references before packaging. Runtime
 installation verifies the checksum, bounds extraction and registers the pack
-through the source Room DAO. QA requires both real previews and both offline
+through the source Room DAO. QA requires real previews and offline
 Apply/type/delete flows. The generated JPG previews are layout renders; actual
 Android screenshots and runtime acceptance reports are exported separately.
 
-This adds two ready themes; it does not add an in-app image-generation service.
+This adds ten ready themes; it does not add an in-app image-generation service.
+
+[Reference format/style review](../../../reference/THEME_STYLE_REVIEW.md) and
+[contrast audit](STYLE_AUDIT.json) explain the design and static validation.

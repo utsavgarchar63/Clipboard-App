@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-05",
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "name": "Sakura Silk",
+      "file": "artwork/sakura-silk.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished original wallpaper for an Android keyboard theme, Sakura Silk. Create a wide 3:2 landscape illustration, elegant Japanese cherry blossom watercolor on warm ivory silk paper, delicate dusty rose petals and fine flowering twigs framing the top and upper-right edges, subtle pearl texture, warm soft daylight, refined and airy. Keep the lower two-thirds and left-center spacious and nearly ivory so separately rendered dark keyboard letters will be very readable. Restrained color, graceful premium stationery feeling. Wallpaper only. No drawn keyboard, keys, device, interface, lettering, logos, characters, or watermark."
+    },
+    {
+      "name": "Sunset Glass",
+      "file": "artwork/sunset-glass.png",
+      "prompt": "Use case: stylized-concept. Asset type: finished original wallpaper for an Android keyboard theme, Sunset Glass. Create a wide 3:2 landscape abstract digital artwork with translucent champagne-glass arcs and flowing peach, apricot and coral light ribbons near the top and right edges. Warm cream background, refined rose-gold reflections, subtle material depth and soft studio glow. Keep the lower two-thirds and left-center calm, uncluttered pale cream so separately rendered dark keyboard letters stay legible. Sophisticated and fresh, restrained detail. Wallpaper only. No drawn keyboard, keys, device, interface, text, logos, characters, or watermark."
+    }
+  ],
+  "existing_artwork": [
+    {
+      "name": "Cosmic Nebula",
+      "file": "artwork/cosmic-nebula.png",
+      "provenance": "Pre-existing workspace artwork; original generation prompt unavailable"
+    },
+    {
+      "name": "Emerald Aurora",
+      "file": "artwork/emerald-aurora.png",
+      "provenance": "Pre-existing workspace artwork; original generation prompt unavailable"
+    }
+  ]
+}

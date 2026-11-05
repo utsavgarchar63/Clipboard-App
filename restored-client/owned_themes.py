@@ -1,4 +1,4 @@
-"""Add the owner's two complete generated packs to the real Themes category UI."""
+"""Add the owner's complete original packs to the real Themes category UI."""
 from pathlib import Path, PurePosixPath
 import hashlib
 import json
@@ -11,7 +11,7 @@ SOURCE = ROOT / "restored-client/themes/my-themes"
 
 def apply(project: Path) -> dict:
     manifest = json.loads((SOURCE/"themes.json").read_text(encoding="utf8"))
-    assert len(manifest["themes"]) == 2
+    assert len(manifest["themes"]) >= 2
     assets = project/"assets"
     catalog_file = assets/"themes_static.json"
     categories_file = assets/"themes_color_category_static.json"
@@ -60,7 +60,19 @@ def apply(project: Path) -> dict:
         record.update(_id=item["id"], name=item["name"], smallImg=address, bigImg=address,
             themeZip="file:///android_asset/"+item["asset"], rating=0, userDownload="0",
             category=[own_category], tag=[dict(_id="luma_original", name="original", isActive=True)],
-            hashtag=[], color=[], isLatest=False, isPremium=False, isAdminPremium=False,
+            hashtag=[], color=[dict(c) for c in categories['data']['color']
+                if c['name'].lower() in {
+                    'luma_golden_claw_v1': ['yellow','black'],
+                    'luma_web_weaver_v1': ['red','blue','black'],
+                    'luma_cyber_matrix_v1': ['sky blue','blue','black'],
+                    'luma_cosmic_nebula_v1': ['purple','black'],
+                    'luma_emerald_aurora_v1': ['green','black'],
+                    'luma_sakura_silk_v1': ['pink','white'],
+                    'luma_sunset_glass_v1': ['orange','white'],
+                    'luma_kawaii_clouds_v1': ['sky blue','blue'],
+                    'luma_moonlit_peaks_v1': ['blue','black'],
+                    'luma_ocean_reef_v1': ['sky blue','green'],
+                }.get(item['id'],[])], isLatest=False, isPremium=False, isAdminPremium=False,
             isHot=False, isAdminHot=False, isTop=False, isFreeDailyPaid=False,
             isActive=True, minV=1, maxV=2147483647, priority=2,
             version="luma_owned_v1", maxVersion="luma_owned_v1")
@@ -68,10 +80,11 @@ def apply(project: Path) -> dict:
     catalog_file.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf8")
     categories_file.write_text(json.dumps(categories, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf8")
     (assets/"luma_my_themes.json").write_text(json.dumps(manifest, separators=(",", ":")), encoding="utf8")
+    num_owned = len(manifest["themes"])
     report = dict(category_id=manifest["category_id"], category_name=manifest["category_name"],
-                  original_theme_records=229, owned_theme_records=2, total_theme_records=231,
-                  owned_preview_files=2, themes=manifest["themes"], offline_pack_integrity_verified=True,
-                  original_artwork_generation="Built-in image_gen; original abstract designs, no Marvel characters/logos",
+                  original_theme_records=229, owned_theme_records=num_owned, total_theme_records=229 + num_owned,
+                  owned_preview_files=num_owned, themes=manifest["themes"], offline_pack_integrity_verified=True,
+                  original_artwork_generation="Per-asset provenance in GENERATION.json and GENERATION-2026-11-05.json; original theme styles",
                   runtime_verified=False)
     (project/"OWNED_THEMES.json").write_text(json.dumps(report, indent=2), encoding="utf8")
     return report

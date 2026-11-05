@@ -15,7 +15,9 @@ themes = json.loads((assets / 'themes_static.json').read_text(encoding='utf-8'))
 collection = [item for item in themes if any(
     category['_id'] == '65d48ce3a7a2e90d9190ccdf' for category in item['category'])]
 owned = json.loads((project / 'OWNED_THEMES.json').read_text())
-assert owned['owned_theme_records'] == 2 and len(themes) == 231 and len(collection) == 24 and licensed <= {item['_id'] for item in collection}
+owned_count = owned['owned_theme_records']
+assert owned_count >= 2 and owned_count == len(owned.get('themes', [])) and len(themes) == 229 + owned_count and len(collection) == 24 and licensed <= {item['_id'] for item in collection}
+assert all(x.get('color') for x in themes if x['_id'] in {t['id'] for t in owned['themes']})
 assert all(not item.get('isPremium') and not item.get('isAdminPremium') and not item.get('isFreeDailyPaid')
            and item.get('themeZip', '').startswith('https://s3.growsolutions.tech/') for item in collection)
 home = json.loads((assets / 'home_screen_static.json').read_text(encoding='utf-8'))['data']
@@ -25,7 +27,7 @@ for section in home:
             assert not item['isPremium'] and not item['isAdminPremium']
 services = json.loads((assets / 'luma_services.json').read_text())
 assert set(services) == {'ai_endpoint'}
-print('Verified 229 recovered + 2 owned themes, 24 collection entries including 20 newly free licensed designs, matching Home metadata and public-only AI config.')
+print(f'Verified 229 recovered + {owned_count} owned themes, 24 collection entries including 20 newly free licensed designs, matching Home metadata and public-only AI config.')
 
 branding = json.loads((project / 'BRANDING.json').read_text())
 replacements = [item for item in branding['changes'] if item.get('scope', '').startswith('Neutral owned vector loading artwork')]
