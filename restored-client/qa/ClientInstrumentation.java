@@ -2333,9 +2333,13 @@ public final class ClientInstrumentation extends Instrumentation {
         if(!actual[0].equalsIgnoreCase(text)) {report.put("synthetic_expected",text);report.put("synthetic_observed",actual[0]);throw new AssertionError("Rapid keys lost, duplicated or changed in cycle "+cycle+": expected length "+text.length()+", observed "+actual[0].length());}
         for(int i=0;i<text.length();i++){tapKey(-5,0);events++;}
         expect(editor,"");
-        View root=keyboardRoot();runOnMainSync(()->((InputMethodManager)getTargetContext().getSystemService("input_method")).hideSoftInputFromWindow(editor.getWindowToken(),0));
-        SystemClock.sleep(100);
-        runOnMainSync(()->{editor.requestFocus();((InputMethodManager)getTargetContext().getSystemService("input_method")).showSoftInput(editor,InputMethodManager.SHOW_IMPLICIT);});
+        runOnMainSync(()->((InputMethodManager)getTargetContext().getSystemService("input_method")).hideSoftInputFromWindow(editor.getWindowToken(),0));
+        // Android can finish an earlier hide after a too-early show request.
+        // Observe a settled hidden window, then reopen through one real tap.
+        int hidden=0;until=SystemClock.uptimeMillis()+5000;
+        do {hidden=ownImeVisible()?0:hidden+1;if(hidden>=3)break;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<until);
+        if(hidden<3)throw new AssertionError("Keyboard did not finish hiding in cycle "+cycle);
+        tapView(editor);
         until=SystemClock.uptimeMillis()+5000;while(!ownImeVisible()&&SystemClock.uptimeMillis()<until)SystemClock.sleep(50);
         if(!ownImeVisible()) throw new AssertionError("Keyboard did not reopen after typing cycle "+cycle);
         JSONObject item=new JSONObject();item.put("cycle",cycle);item.put("input_type",type);item.put("typed_and_deleted",text.length());item.put("reopened",true);cycles.put(item);
