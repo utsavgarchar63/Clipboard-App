@@ -62,7 +62,9 @@ Java_com_lumakeys_android_AiNative_generate(JNIEnv * env, jclass, jstring file, 
         if (input.empty() || input.size() > 12000) throw std::runtime_error("Use a shorter writing request.");
         auto model_params = llama_model_default_params();
         model_params.n_gpu_layers = 0;
-        model_params.use_mmap = true;
+        model_params.load_mode = LLAMA_LOAD_MODE_MMAP;
+        model_params.progress_callback = [](float, void * state) { return !stopped(state); };
+        model_params.progress_callback_user_data = &limit;
         std::unique_ptr<llama_model, decltype(&llama_model_free)> model(
             llama_model_load_from_file(path.c_str(), model_params), llama_model_free);
         if (!model) throw std::runtime_error("Writing model could not be loaded. Clear its cache and retry.");
