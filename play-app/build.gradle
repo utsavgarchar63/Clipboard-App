@@ -1,0 +1,71 @@
+import groovy.json.JsonSlurper
+
+plugins { id 'com.android.application' }
+
+def nativeSource = providers.gradleProperty('llamaSource').getOrElse(rootProject.file('.tools/play-deps/llama.cpp').absolutePath)
+def modelAssets = providers.gradleProperty('modelAssets').getOrElse(rootProject.file('.tools/play-deps/model-assets').absolutePath)
+if (providers.gradleProperty('playBuildDir').isPresent()) {
+    layout.buildDirectory.set(file(providers.gradleProperty('playBuildDir').get()))
+}
+android {
+    namespace 'com.lumakeys.android'
+    compileSdk 36
+    ndkVersion '28.2.13676358'
+    defaultConfig {
+        applicationId 'com.lumakeys.android.restored'
+        minSdk 26
+        targetSdk 36
+        versionCode 111
+        versionName '1.0.0-rc1'
+        testInstrumentationRunner 'com.lumakeys.android.PlayAcceptance'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+        externalNativeBuild {
+            cmake {
+                arguments "-DLLAMA_SOURCE_DIR=${nativeSource}", '-DANDROID_STL=c++_shared'
+                cppFlags '-std=c++17'
+            }
+        }
+    }
+    sourceSets.main.assets.srcDir file(modelAssets)
+    androidResources { noCompress += ['gguf'] }
+    packaging { jniLibs { useLegacyPackaging = false } }
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+            if (providers.gradleProperty('nativeStageDir').isPresent()) {
+                buildStagingDirectory file(providers.gradleProperty('nativeStageDir').get())
+            }
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        release {
+            def credentialsFile = rootProject.file('.signing/credentials.json')
+            if (credentialsFile.exists()) {
+                def creds = new JsonSlurper().parse(credentialsFile)
+                storeFile rootProject.file('.signing/luma-upload.p12')
+                storePassword creds.store_password
+                keyAlias creds.alias
+                keyPassword creds.key_password
+                storeType 'PKCS12'
+            } else {
+                initWith debug
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+}
+dependencies {
+    implementation 'com.google.mlkit:translate:17.0.3'
+    testImplementation 'junit:junit:4.13.2'
+}

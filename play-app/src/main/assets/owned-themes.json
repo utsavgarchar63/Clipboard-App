@@ -1,0 +1,221 @@
+{
+  "themes": [
+    {
+      "id": "web-circuit",
+      "name": "Web Circuit",
+      "artwork": "art/web-circuit.png",
+      "sha256": "46e2b87d287ce64b49568aa7c84aa76808a801f076b66c2d001ee6f8ccf9c376",
+      "colors": {
+        "normal": "#0B1831",
+        "hover": "#49182E",
+        "accent": "#F35262",
+        "enter": "#7D1832",
+        "background": "#080F20",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.17,
+      "skin": "web_circuit",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "web-noir",
+      "name": "Web Noir",
+      "artwork": "art/web-noir.png",
+      "sha256": "ed52f7db0dec09fcc4b3b48796eb86dc8e041ae102669d1f649fce0d56eafad9",
+      "colors": {
+        "normal": "#111724",
+        "hover": "#273659",
+        "accent": "#81D4E3",
+        "enter": "#294A72",
+        "background": "#080D17",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.08,
+      "skin": "web_noir",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "golden-flow",
+      "name": "Golden Flow",
+      "artwork": "art/golden-flow.png",
+      "sha256": "a5bf5d690fb2a154c271b62c359b693026eebd413e1228e7eba74037a97a9637",
+      "colors": {
+        "normal": "#101D31",
+        "hover": "#543D1D",
+        "accent": "#E8B74F",
+        "enter": "#795018",
+        "background": "#0B1425",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.14,
+      "skin": "plain",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "city-lights",
+      "name": "City Lights",
+      "artwork": "art/city-lights.png",
+      "sha256": "a70d12db76f13a1beb63ec9dc2e6c562b17c996d59a0df49cdc104f484c2cd3e",
+      "colors": {
+        "normal": "#101B30",
+        "hover": "#57283C",
+        "accent": "#E85D75",
+        "enter": "#194C87",
+        "background": "#0B1425",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.14,
+      "skin": "plain",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "neon-grid",
+      "name": "Neon Grid",
+      "artwork": "art/neon-grid.png",
+      "sha256": "75f1cd78da5f5a0244d4e3250d2f97b299f7c3cd3b99f13f88a81a2b3c894524",
+      "colors": {
+        "normal": "#0D192B",
+        "hover": "#173559",
+        "accent": "#00F0FF",
+        "enter": "#005A8C",
+        "background": "#070B14",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.05,
+      "skin": "plain",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "cosmic-nebula",
+      "name": "Cosmic Nebula",
+      "artwork": "art/cosmic-nebula.png",
+      "sha256": "601f276c0924b6544a88c571cf2407a2ba4c8cbb3d7ae28f1cb006e1da176384",
+      "colors": {
+        "normal": "#231733",
+        "hover": "#53345D",
+        "accent": "#D5A8EC",
+        "enter": "#613DA6",
+        "background": "#180E27",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.24,
+      "skin": "plain",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "emerald-aurora",
+      "name": "Emerald Aurora",
+      "artwork": "art/emerald-aurora.png",
+      "sha256": "2d4469c1c7fdbb82f6062063f2344d3b1e97335c99e349d23029e03c367acd11",
+      "colors": {
+        "normal": "#102C32",
+        "hover": "#234D48",
+        "accent": "#7CE4C0",
+        "enter": "#145C50",
+        "background": "#0B1E28",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.36,
+      "skin": "plain",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "sakura-silk",
+      "name": "Sakura Silk",
+      "artwork": "art/sakura-silk.png",
+      "sha256": "616965766d5098ff1c69822d09728a1093841dea045a245d5aeecbcc1678ee7b",
+      "colors": {
+        "normal": "#FFF7F2",
+        "hover": "#EDD0DC",
+        "accent": "#BA6A8E",
+        "enter": "#F4CEDA",
+        "background": "#493744",
+        "text": "#4C2E43"
+      },
+      "roundness": 0.23,
+      "skin": "plain",
+      "category": "Light",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "sunset-glass",
+      "name": "Sunset Glass",
+      "artwork": "art/sunset-glass.png",
+      "sha256": "e4b8bbad17e5e4e4bc6b4ac0438fb277d6849eac8283968324d697f805c2f6db",
+      "colors": {
+        "normal": "#FFF2DF",
+        "hover": "#F4CBAB",
+        "accent": "#A45E48",
+        "enter": "#FFCDAA",
+        "background": "#343243",
+        "text": "#402C38"
+      },
+      "roundness": 0.12,
+      "skin": "plain",
+      "category": "Light",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "kawaii-clouds",
+      "name": "Kawaii Clouds",
+      "artwork": "art/kawaii-clouds.png",
+      "sha256": "68cb93ba8f1b31e235d45014d1e3c26c6dc9c5e451891d2b0cfdc6f9293fac90",
+      "colors": {
+        "normal": "#F5F8FF",
+        "hover": "#CFD9F7",
+        "accent": "#6479B5",
+        "enter": "#CFD9F7",
+        "background": "#303B60",
+        "text": "#26345B"
+      },
+      "roundness": 0.35,
+      "skin": "plain",
+      "category": "Light",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "moonlit-peaks",
+      "name": "Moonlit Peaks",
+      "artwork": "art/moonlit-peaks.png",
+      "sha256": "cd4ddc7eb4835f189d1d6aaaf223a67e126068b449d9d2ee74973e021b0a570c",
+      "colors": {
+        "normal": "#142338",
+        "hover": "#344A65",
+        "accent": "#A9C6E5",
+        "enter": "#2B4D72",
+        "background": "#0C172C",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.09,
+      "skin": "plain",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    },
+    {
+      "id": "ocean-reef",
+      "name": "Ocean Reef",
+      "artwork": "art/ocean-reef.png",
+      "sha256": "ebf4d419d02ea213b460a95e19925a2e0b63b76f09c8fe7bed8045bcfa6f7ee0",
+      "colors": {
+        "normal": "#0C303F",
+        "hover": "#25545E",
+        "accent": "#79D7DF",
+        "enter": "#175463",
+        "background": "#08232E",
+        "text": "#FAFCFF"
+      },
+      "roundness": 0.28,
+      "skin": "plain",
+      "category": "Dark",
+      "provenance": "Original image generated for this project; generation records retained in the research workspace."
+    }
+  ],
+  "scope": "Only original backgrounds and palette metadata; recovered packs, fonts, glyphs, sounds, thumbnails and catalogs are excluded."
+}

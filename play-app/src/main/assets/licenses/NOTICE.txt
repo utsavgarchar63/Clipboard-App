@@ -1,0 +1,34 @@
+Luma Keyboard — third-party notices
+
+The release source is independently authored for this project. The original
+abstract background images were generated for this project. The Play target
+excludes the recovered app's code, packs, catalogs, fonts, icon font, sounds,
+remote credentials, advertising, billing and analytics integrations.
+
+llama.cpp
+Copyright Georgi Gerganov and contributors. MIT license, reproduced alongside
+this notice as llama.cpp-MIT.txt. Source and pinned revision are recorded in
+play-app/dependencies.lock.json.
+
+SmolLM2-135M-Instruct
+Copyright Hugging Face and the SmolLM2 contributors. Apache License 2.0,
+reproduced alongside this notice as Apache-2.0.txt. The bundled Q4_K_M
+quantization is distributed by QuantFactory under Apache-2.0. The quantization
+changes numerical precision; the pinned artifact, revision and checksum are
+recorded in dependencies.lock.json. These licenses permit commercial use
+subject to their terms; this notice does not grant rights to other material.
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+https://huggingface.co/QuantFactory/SmolLM2-135M-Instruct-GGUF
+
+ML Kit Translate 17.0.3 and its runtime dependencies
+Copyright Google and respective contributors. Used under their applicable
+SDK terms and open-source licenses. ML Kit processes translation text on the
+device. Its SDK downloads language models and collects diagnostic/usage data
+described in Google's disclosure. See the in-app privacy notice.
+https://developers.google.com/terms
+https://developers.google.com/ml-kit/terms
+https://developers.google.com/ml-kit/android-data-disclosure
+
+Android system fonts, emoji rendering, sound effects and platform APIs are
+provided by the user's operating system; reference font or emoji artwork is
+not redistributed in this target.

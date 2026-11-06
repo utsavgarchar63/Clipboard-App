@@ -15,7 +15,8 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-NAMES = {'Luma-restored-build', 'Luma-source-faithful-offline-client'}
+NAMES = {'Luma-restored-build', 'Luma-source-faithful-offline-client',
+         'Luma-play-native', 'Luma-play-apk', 'Luma-play-bundle', 'Luma-play-device'}
 BUILD_FILES = {'LumaKeyboard-restored-offline-debug.apk', 'RESTORATION.json', 'TEMPLATE.json',
     'PREVIEW_CACHE.json', 'OFFLINE_CATALOGS.json', 'APK_STRUCTURE.json', 'BOOTSTRAP.json',
     'BOOTSTRAP_DEX.json', 'OFFLINE_TRANSPORT.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json',
@@ -83,7 +84,10 @@ class DraftArtifacts:
                     continue
                 if path.is_symlink() or not path.resolve().is_relative_to(folder):
                     raise ValueError('QA files must stay in the artifacts directory')
-                if name != 'Luma-restored-build' and path.suffix.lower() not in {'.apk', '.json', '.txt', '.xml', '.png', '.csv'}:
+                suffixes={'.apk', '.json', '.txt', '.xml', '.png', '.csv'}
+                if name=='Luma-play-native':suffixes={'.so','.json','.txt'}
+                if name=='Luma-play-bundle':suffixes={'.aab','.json','.txt'}
+                if name != 'Luma-restored-build' and path.suffix.lower() not in suffixes:
                     continue
                 archive.write(path, path.relative_to(folder).as_posix())
         data = buffer.getvalue()
@@ -129,7 +133,11 @@ class DraftArtifacts:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--artifact-name', choices=sorted(NAMES), required=True)
+    parser.add_argument('--folder', type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
+    folder=(args.folder or root/'artifacts').resolve()
+    if not folder.is_relative_to((root/'artifacts').resolve()):
+        raise ValueError('QA folder must stay under artifacts')
     DraftArtifacts(os.environ['GITHUB_REPOSITORY'], os.environ['GH_TOKEN']).save(
-        os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_SHA'], args.artifact_name, root / 'artifacts')
+        os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_SHA'], args.artifact_name, folder)

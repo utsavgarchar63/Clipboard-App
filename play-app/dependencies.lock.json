@@ -1,0 +1,22 @@
+{
+  "llama_cpp": {
+    "repository": "https://github.com/ggml-org/llama.cpp.git",
+    "commit": "3ed7284f2d9e22b2d1a7d05c1416c00c5a9f0bc7",
+    "license": "MIT"
+  },
+  "writing_model": {
+    "upstream": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
+    "repository": "QuantFactory/SmolLM2-135M-Instruct-GGUF",
+    "revision": "476854d00ede130660aba430d15f9347ad2e7d0e",
+    "file": "SmolLM2-135M-Instruct.Q4_K_M.gguf",
+    "asset": "models/writing-q4.gguf",
+    "bytes": 105454144,
+    "sha256": "8030f04528538d47bda434f6f0bdf3952c40a58123e4d5e755332f23731a8684",
+    "license": "Apache-2.0"
+  },
+  "translation": {
+    "maven": "com.google.mlkit:translate:17.0.3",
+    "documentation": "https://developers.google.com/ml-kit/language/translation/android",
+    "data_disclosure": "https://developers.google.com/ml-kit/android-data-disclosure"
+  }
+}

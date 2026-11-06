@@ -20,3 +20,5 @@ artifacts/LumaClassic-template.zip
 artifacts/LumaClassic-fixed-template.zip
 artifacts/*-DRAFT.zip
 artifacts/*.apk.idsig
+*.gguf
+**/.cxx/
