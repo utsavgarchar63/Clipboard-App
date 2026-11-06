@@ -75,6 +75,11 @@ public final class ClientInstrumentation extends Instrumentation {
           AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
               | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
       getUiAutomation().setServiceInfo(info);
+      if("view-lifecycle".equals(scope)) {
+        viewLifecycleAcceptance();
+        result.putString("stream","Native keyboard detach/reattach checks passed.");
+        finish(Activity.RESULT_OK,result);return;
+      }
       if("typing-stability".equals(scope)) {
         typingStabilityAcceptance();
         result.putString("stream","Typing stability checks passed; synthetic text only.");
@@ -2268,6 +2273,35 @@ public final class ClientInstrumentation extends Instrumentation {
           result[0] = baseline.getText().toString();
         });
     return result[0];
+  }
+
+  private void viewLifecycleAcceptance() throws Exception {
+    JSONObject report=new JSONObject();JSONArray cycles=new JSONArray();Activity activity=null;
+    try {
+      String name="com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
+      Intent intent=new Intent(getTargetContext(),Class.forName(name,true,getTargetContext().getClassLoader())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      runOnMainSync(()->{resumed=null;getTargetContext().startActivity(intent);});activity=await(name);
+      EditText editor=(EditText)activityView(activity,"etTest");setEditor(editor,InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,"");
+      for(int cycle=0;cycle<8;cycle++) {
+        View keyboard=keyboardView("keyboard_view");Throwable[] problem=new Throwable[1];
+        if(keyboard==null || !keyboard.getClass().getName().endsWith(".MainKeyboardView")) throw new AssertionError("Native key view is missing");
+        runOnMainSync(()->{try {
+          ViewGroup parent=(ViewGroup)keyboard.getParent();int position=parent.indexOfChild(keyboard);ViewGroup.LayoutParams params=keyboard.getLayoutParams();
+          // The native view must survive valid framework detach/reattach.
+          parent.removeView(keyboard);parent.addView(keyboard,position,params);
+          Field field=keyboard.getClass().getDeclaredField("o0Oo0oo");field.setAccessible(true);View preview=(View)field.get(keyboard);
+          if(preview==null || preview.getParent()==null) throw new AssertionError("Drawing preview was not attached");
+          ViewGroup owner=(ViewGroup)preview.getParent();int count=0;
+          for(int index=0;index<owner.getChildCount();index++)if(owner.getChildAt(index)==preview)count++;
+          if(count!=1)throw new AssertionError("Drawing preview has duplicate ownership");
+        }catch(Throwable error){problem[0]=error;}});
+        if(problem[0]!=null)throw new Exception("Native keyboard reattachment failed",problem[0]);
+        SystemClock.sleep(100);tapKey('a');expect(editor,"a");tapKey(-5);expect(editor,"");
+        JSONObject check=new JSONObject();check.put("cycle",cycle);check.put("reattached_and_typed",true);cycles.put(check);
+      }
+      report.put("passed",true);
+    }catch(Throwable error){report.put("passed",false);report.put("error",android.util.Log.getStackTraceString(error));capture("view-lifecycle-failure");throw new Exception(error);}
+    finally {report.put("cycles",cycles);write("view-lifecycle-acceptance.json",report.toString(2));if(activity!=null){Activity last=activity;runOnMainSync(last::finish);}}
   }
 
   private void typingStabilityAcceptance() throws Exception {

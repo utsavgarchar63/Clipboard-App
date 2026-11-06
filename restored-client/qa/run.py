@@ -5,7 +5,7 @@ import shutil
 import argparse
 
 parser=argparse.ArgumentParser()
-parser.add_argument('--scope',choices=['full','typing-stability'],default='full')
+parser.add_argument('--scope',choices=['full','typing-stability','view-lifecycle'],default='full')
 args=parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,7 +59,7 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
         # Keep bounded, synthetic input-test results in the run log as well as
         # artifacts, so an input regression can be diagnosed without a full APK
         # transfer. No personal editor content or provider credentials are used.
-        for name in ['typing-stability-acceptance.json','ai-transport-acceptance.json', 'font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json', 'my-themes-acceptance.json']:
+        for name in ['view-lifecycle-acceptance.json','typing-stability-acceptance.json','ai-transport-acceptance.json', 'font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json', 'my-themes-acceptance.json']:
             report = out / 'restored-client-qa' / name
             if report.is_file() and report.stat().st_size <= 65536:
                 print(name + ':\n' + report.read_text(encoding='utf8'), flush=True)
@@ -84,6 +84,12 @@ if owned_report.is_file():
 if timed_out:
     raise SystemExit('Client inspection timed out. Partial evidence was preserved.')
 import json
+if args.scope=='view-lifecycle':
+    path=out/'restored-client-qa/view-lifecycle-acceptance.json'
+    report=json.loads(path.read_text(encoding='utf8')) if path.is_file() else {}
+    if not report.get('passed') or len(report.get('cycles',[]))!=8:
+        raise SystemExit('Native view reattachment regression failed.')
+    raise SystemExit(0)
 if args.scope=='typing-stability':
     path=out/'restored-client-qa/typing-stability-acceptance.json'
     report=json.loads(path.read_text(encoding='utf8')) if path.is_file() else {}
