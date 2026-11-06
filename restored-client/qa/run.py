@@ -39,14 +39,18 @@ for command in [['shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'],
                 ['shell', 'svc', 'wifi', 'enable'], ['shell', 'svc', 'data', 'enable']]:
     subprocess.run(prefix + command, capture_output=True, timeout=20, check=False)
 timed_out = False
+# 1,280 synchronous touch injections take slightly longer than twelve minutes
+# on a hosted, ARM-translating emulator (run 42163415487 reached 1,246 taps).
+# Keep the full assertions; give only this longer scope a bounded 18 minutes.
+inspection_seconds = 1080 if args.scope == 'typing-stability' else 720
 with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
     try:
         subprocess.run(prefix + ['shell', 'am', 'instrument', '-w', '-r','-e','scope',args.scope,
             'com.lumakeys.android.restored.test/com.lumakeys.qa.ClientInstrumentation'],
-            stdout=log, stderr=subprocess.STDOUT, timeout=720, check=True)
+            stdout=log, stderr=subprocess.STDOUT, timeout=inspection_seconds, check=True)
     except subprocess.TimeoutExpired:
         timed_out = True
-        log.write('\nQA TIMEOUT: twelve-minute inspection deadline exceeded.\n')
+        log.write(f'\nQA TIMEOUT: {inspection_seconds}-second inspection deadline exceeded.\n')
     finally:
         # API 30 scoped storage prevents the shell user from reading another
         # UID's Android/data directory. Only this disposable google_apis emulator
