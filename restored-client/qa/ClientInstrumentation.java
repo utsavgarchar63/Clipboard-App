@@ -34,6 +34,7 @@ import org.json.JSONObject;
 public final class ClientInstrumentation extends Instrumentation {
   private volatile Activity resumed;
   private File output;
+  private String scope="full";
   private final JSONArray brandingChecks = new JSONArray();
 
   @Override
@@ -45,6 +46,7 @@ public final class ClientInstrumentation extends Instrumentation {
   @Override
   public void onCreate(Bundle arguments) {
     super.onCreate(arguments);
+    if(arguments!=null) scope=arguments.getString("scope","full");
     start();
   }
 
@@ -73,6 +75,11 @@ public final class ClientInstrumentation extends Instrumentation {
           AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
               | AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
       getUiAutomation().setServiceInfo(info);
+      if("typing-stability".equals(scope)) {
+        typingStabilityAcceptance();
+        result.putString("stream","Typing stability checks passed; synthetic text only.");
+        finish(Activity.RESULT_OK,result);return;
+      }
       // Exercise the reported input regressions first. Stop with their evidence
       // on failure instead of spending minutes on unrelated catalog navigation.
       keyboardAiPanel();
@@ -2263,7 +2270,51 @@ public final class ClientInstrumentation extends Instrumentation {
     return result[0];
   }
 
-  private void tapKey(int code) throws Exception {
+  private void typingStabilityAcceptance() throws Exception {
+    JSONObject report=new JSONObject();JSONArray cycles=new JSONArray();Activity activity=null;
+    int events=0;
+    try {
+      String name="com.grow.diy.presentation.diy.ui.TestKeyboardActivity";
+      int[] types={InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
+          InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,
+          InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD,
+          InputType.TYPE_CLASS_NUMBER};
+      for(int cycle=0;cycle<32;cycle++) {
+        if(activity==null || cycle%4==0) {
+          if(activity!=null) {Activity old=activity;runOnMainSync(old::finish);SystemClock.sleep(200);}
+          Intent intent=new Intent(getTargetContext(),Class.forName(name,true,getTargetContext().getClassLoader())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+          runOnMainSync(()->{resumed=null;getTargetContext().startActivity(intent);});activity=await(name);
+        }
+        EditText editor=(EditText)activityView(activity,"etTest");int type=types[cycle%types.length];
+        setEditor(editor,type,"");
+        String text=type==InputType.TYPE_CLASS_NUMBER?"12345678901234567890":"qwertyuiopasdfghjklzx";
+        for(char c:text.toCharArray()) {tapKey(c,0);events++;}
+        long until=SystemClock.uptimeMillis()+4000;String[] actual={""};
+        do {runOnMainSync(()->actual[0]=editor.getText().toString());if(actual[0].length()==text.length())break;SystemClock.sleep(30);}while(SystemClock.uptimeMillis()<until);
+        if(!actual[0].equalsIgnoreCase(text)) throw new AssertionError("Rapid keys lost, duplicated or changed in cycle "+cycle+": expected length "+text.length()+", observed "+actual[0].length());
+        for(int i=0;i<text.length();i++){tapKey(-5,0);events++;}
+        expect(editor,"");
+        View root=keyboardRoot();runOnMainSync(()->((InputMethodManager)getTargetContext().getSystemService("input_method")).hideSoftInputFromWindow(editor.getWindowToken(),0));
+        SystemClock.sleep(100);
+        runOnMainSync(()->{editor.requestFocus();((InputMethodManager)getTargetContext().getSystemService("input_method")).showSoftInput(editor,InputMethodManager.SHOW_IMPLICIT);});
+        until=SystemClock.uptimeMillis()+5000;while(!ownImeVisible()&&SystemClock.uptimeMillis()<until)SystemClock.sleep(50);
+        if(!ownImeVisible()) throw new AssertionError("Keyboard did not reopen after typing cycle "+cycle);
+        JSONObject item=new JSONObject();item.put("cycle",cycle);item.put("input_type",type);item.put("typed_and_deleted",text.length());item.put("reopened",true);cycles.put(item);
+        report.put("cycles",cycles);report.put("key_events",events);write("typing-stability-acceptance.json",report.toString(2));
+      }
+      report.put("passed",true);report.put("scope","32 synthetic rapid typing/delete cycles; normal, email, password and numeric editors; eight activity instances and repeated hide/reopen. No personal typing captured.");
+      capture("typing-stability-complete");
+    } catch(Throwable error) {
+      report.put("passed",false);report.put("error",android.util.Log.getStackTraceString(error));capture("typing-stability-failure");
+      throw new Exception("Typing stability failed",error);
+    } finally {
+      report.put("cycles",cycles);report.put("key_events",events);write("typing-stability-acceptance.json",report.toString(2));
+      if(activity!=null) {Activity last=activity;runOnMainSync(last::finish);}
+    }
+  }
+
+  private void tapKey(int code) throws Exception {tapKey(code,220);}
+  private void tapKey(int code,int settleMs) throws Exception {
     float[] point = new float[2];
     Throwable[] error = new Throwable[1];
     runOnMainSync(
@@ -2311,7 +2362,7 @@ public final class ClientInstrumentation extends Instrumentation {
         });
     if (error[0] != null) throw new Exception("Could not locate source key " + code, error[0]);
     tapPoint(point[0], point[1]);
-    SystemClock.sleep(220);
+    if(settleMs>0)SystemClock.sleep(settleMs);
   }
 
   private void capture(String name) throws Exception {

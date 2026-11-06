@@ -2,6 +2,11 @@
 from pathlib import Path
 import subprocess
 import shutil
+import argparse
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--scope',choices=['full','typing-stability'],default='full')
+args=parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[2]
 adb = shutil.which('adb')
@@ -36,7 +41,7 @@ for command in [['shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'],
 timed_out = False
 with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
     try:
-        subprocess.run(prefix + ['shell', 'am', 'instrument', '-w', '-r',
+        subprocess.run(prefix + ['shell', 'am', 'instrument', '-w', '-r','-e','scope',args.scope,
             'com.lumakeys.android.restored.test/com.lumakeys.qa.ClientInstrumentation'],
             stdout=log, stderr=subprocess.STDOUT, timeout=720, check=True)
     except subprocess.TimeoutExpired:
@@ -54,7 +59,7 @@ with (out / 'restored-instrumentation.txt').open('w', encoding='utf-8') as log:
         # Keep bounded, synthetic input-test results in the run log as well as
         # artifacts, so an input regression can be diagnosed without a full APK
         # transfer. No personal editor content or provider credentials are used.
-        for name in ['ai-transport-acceptance.json', 'font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json', 'my-themes-acceptance.json']:
+        for name in ['typing-stability-acceptance.json','ai-transport-acceptance.json', 'font-acceptance.json', 'gif-typing-acceptance.json', 'keyboard-ai-acceptance.json', 'premium-acceptance.json', 'my-themes-acceptance.json']:
             report = out / 'restored-client-qa' / name
             if report.is_file() and report.stat().st_size <= 65536:
                 print(name + ':\n' + report.read_text(encoding='utf8'), flush=True)
@@ -79,6 +84,14 @@ if owned_report.is_file():
 if timed_out:
     raise SystemExit('Client inspection timed out. Partial evidence was preserved.')
 import json
+if args.scope=='typing-stability':
+    path=out/'restored-client-qa/typing-stability-acceptance.json'
+    report=json.loads(path.read_text(encoding='utf8')) if path.is_file() else {}
+    if not report.get('passed') or len(report.get('cycles',[]))!=32 or report.get('key_events')!=1280:
+        raise SystemExit('Typing stress did not pass all 32 cycles / 1280 physical key taps.')
+    if 'com.lumakeys.android.restored' in (out/'restored-client-crashes.txt').read_text(encoding='utf8'):
+        raise SystemExit('Client crashed during typing stress.')
+    raise SystemExit(0)
 transport_path=out/'restored-client-qa/ai-transport-acceptance.json'
 transport=json.loads(transport_path.read_text(encoding='utf8')) if transport_path.is_file() else {}
 if not transport.get('passed') or transport.get('cases',0)<16 or transport.get('live_generation_verified') is not False:
