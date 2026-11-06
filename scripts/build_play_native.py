@@ -31,8 +31,14 @@ for abi in args.abis.split(','):
     shutil.copyfile(runtime,target/'libc++_shared.so')
     for path in target.glob('*.so'):
         files.append(dict(file=path.relative_to(out).as_posix(),bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
-receipt=dict(llama_commit=head,ndk='28.2.13676358',abis=args.abis.split(','),files=files,
-    adapter_sources={name:hashlib.sha256((ROOT/'play-app/src/main/cpp'/name).read_bytes()).hexdigest() for name in ['CMakeLists.txt','luma_ai.cpp']},
+notices=[]
+for name in ['NOTICE','NOTICE.toolchain']:
+    path=args.ndk/name
+    if path.is_file():
+        target=out/('NDK-'+name+'.txt');shutil.copyfile(path,target)
+        notices.append(dict(file=target.name,sha256=hashlib.sha256(target.read_bytes()).hexdigest()))
+receipt=dict(llama_commit=head,ndk='28.2.13676358',abis=args.abis.split(','),files=files,notices=notices,
+    adapter_sources={name:hashlib.sha256((ROOT/'play-app/src/main/cpp'/name).read_text(encoding='utf8').encode()).hexdigest() for name in ['CMakeLists.txt','luma_ai.cpp']},
     reference_native_libraries_used=False,source_run=os.environ.get('GITHUB_SERVER_URL','https://github.com')+'/'+os.environ.get('GITHUB_REPOSITORY','utsavgarchar63/Clipboard-App')+'/actions/runs/'+os.environ.get('GITHUB_RUN_ID','local'))
 (out/'NATIVE_BUILD.json').write_text(json.dumps(receipt,indent=2),encoding='utf8')
 print(json.dumps(receipt,indent=2),flush=True)
