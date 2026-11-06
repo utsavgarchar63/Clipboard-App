@@ -81,6 +81,7 @@ public final class ClientInstrumentation extends Instrumentation {
         finish(Activity.RESULT_OK,result);return;
       }
       if("typing-stability".equals(scope)) {
+        viewLifecycleAcceptance();
         typingStabilityAcceptance();
         result.putString("stream","Typing stability checks passed; synthetic text only.");
         finish(Activity.RESULT_OK,result);return;

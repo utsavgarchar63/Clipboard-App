@@ -91,6 +91,10 @@ if args.scope=='view-lifecycle':
         raise SystemExit('Native view reattachment regression failed.')
     raise SystemExit(0)
 if args.scope=='typing-stability':
+    lifecycle_path=out/'restored-client-qa/view-lifecycle-acceptance.json'
+    lifecycle=json.loads(lifecycle_path.read_text(encoding='utf8')) if lifecycle_path.is_file() else {}
+    if not lifecycle.get('passed') or len(lifecycle.get('cycles',[]))!=8:
+        raise SystemExit('Typing stress requires eight successful native reattachments.')
     path=out/'restored-client-qa/typing-stability-acceptance.json'
     report=json.loads(path.read_text(encoding='utf8')) if path.is_file() else {}
     if not report.get('passed') or len(report.get('cycles',[]))!=32 or report.get('key_events')!=1280:
