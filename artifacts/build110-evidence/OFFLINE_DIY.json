@@ -1,0 +1,43 @@
+{
+  "scope": "Bundled DIY catalogs and real source theme metadata; public content downloads use their source pipeline",
+  "changes": [
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o/SJowARcXwM.smali",
+      "before": "0bc7fae057234b90dbc3307df83a482d394a2c740a4fbac0c8ba43dbae862193",
+      "after": "7711b0040f4ec13da81c877b9306aeb563bcd6fab8ba0949ceb4de869d77fcfb",
+      "cached_loaders_retained": 1
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o/DxDJysLV5r.smali",
+      "before": "6b7a2193b22a52243485cc4ae86788948f8ecd1857583520ababb5910d8f323f",
+      "after": "b71a1811b16bd4688eb7110835231bc0cdf45219897a3b2c25e3111d2876e3a5",
+      "cached_loaders_retained": 3
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o/R7N8DF4OVS.smali",
+      "before": "561e9e3092303439c5f30389d422d04231ebba41fc9f1a78e210b7dd9c96a39e",
+      "after": "81b09f16ca2eff7d94f73fb5a82b6784702044db5a038453c7335578266f5127",
+      "cached_loaders_retained": 3
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0oOOoo/o0OOO0.smali",
+      "before": "5919e54d8faa8a661009f559025415902b12be13554115ae583d72ab7391ebf9",
+      "after": "3e021842821b7b0b7f3886cfcf15ec75c526a45466ea3ef37c3746ea8356e13b",
+      "scope": "Render bundled background previews through the guarded local image loader"
+    },
+    {
+      "path": "smali/com/grow/fotoaikeyboard/OooOoOO/o0000oo.smali",
+      "before": "581368a03476559031710e53a05940447ccb088b8cce0df87099b63799e8c636",
+      "after": "e7b62087ad7b4ea4d2dd824925f510879c3d09ddbf11e598f5c0300f9a9e49fe",
+      "scope": "Schedule only seven bundled DIY readers and the local theme-detail lookup without a remote token"
+    }
+  ],
+  "hash_scope": "UTF-8 source text with LF newlines",
+  "unchanged": [
+    "Saved user themes",
+    "Premium flags",
+    "Purchases",
+    "Remote download requirements"
+  ],
+  "runtime_verified": false
+}

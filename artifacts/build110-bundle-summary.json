@@ -1,0 +1,24 @@
+{
+  "file": "LumaKeyboard-build110-DRAFT.aab",
+  "bytes": 181520030,
+  "sha256": "5fc4e7bd652a6a8daea2acadb798e857c5175df23ffb32e8665639c688f476d8",
+  "source_apk_sha256": "a32cf619830d768780def11a49683d0f6d2d7ae6ab924fd2e8e124986598cbba",
+  "native_abis": [
+    "arm64-v8a",
+    "armeabi-v7a"
+  ],
+  "asset_packager_version": "Android Asset Packaging Tool (aapt) 2.20-14304508",
+  "asset_packager_sha256": "1f02121ed78cf80865c1dfae460d227021bc64338f307591a6a8686f0e100233",
+  "bundletool_structural_validation": "passed",
+  "jar_signature_validation": "passed",
+  "native_zip_alignment_request": "PAGE_ALIGNMENT_16K",
+  "signing_key": "New local upload key, not the research debug certificate",
+  "release_ready": false,
+  "release_blockers": [
+    "Owned backend and provider integration",
+    "Play Console enrollment and app setup",
+    "Full runtime feature/parity acceptance",
+    "ARM64 / 16 KB runtime acceptance"
+  ],
+  "warning": "DRAFT: structural validity and an upload signature do not establish Play acceptance or working online functionality."
+}

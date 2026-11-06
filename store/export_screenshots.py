@@ -67,8 +67,11 @@ light_theme_verified = any(item.get('id') == 'luma_sakura_silk_v1'
                            and item.get('offline_apply_and_typing') for item in owned['themes'])
 second_theme_capture = ('owned-sakura_silk_v1-applied-theme-keyboard.png' if light_theme_verified
                         else 'owned-web_weaver_v1-applied-theme-keyboard.png')
+web_theme_verified=any(item.get('id')=='luma_web_circuit_v1' and item.get('offline_apply_and_typing') for item in owned['themes'])
+first_theme_capture=('owned-web_circuit_v1-applied-theme-keyboard.png' if web_theme_verified
+                     else 'owned-golden_claw_v1-applied-theme-keyboard.png')
 for source_name, target_name in [
-    ('owned-golden_claw_v1-applied-theme-keyboard.png', '01-keyboard.png'),
+    (first_theme_capture, '01-keyboard.png'),
     ('catalog-themes.png', '02-themes.png'),
     ('diy.png', '03-customization.png'),
     ('typing.png', '04-typing-settings.png'),

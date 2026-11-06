@@ -1,0 +1,32 @@
+[
+  {
+    "icon": "ivMenu",
+    "rendered_icon_background_contrast": 16.45395441266635,
+    "passed": true
+  },
+  {
+    "icon": "ivMenuSticker",
+    "rendered_icon_background_contrast": 16.45395441266635,
+    "passed": true
+  },
+  {
+    "icon": "ivMenuTranslator",
+    "rendered_icon_background_contrast": 16.45395441266635,
+    "passed": true
+  },
+  {
+    "icon": "ivClipboard",
+    "rendered_icon_background_contrast": 16.45395441266635,
+    "passed": true
+  },
+  {
+    "icon": "ivSetting",
+    "rendered_icon_background_contrast": 16.45395441266635,
+    "passed": true
+  },
+  {
+    "icon": "ivVoice",
+    "rendered_icon_background_contrast": 16.45395441266635,
+    "passed": true
+  }
+]

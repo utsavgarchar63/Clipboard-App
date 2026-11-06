@@ -1,0 +1,78 @@
+{
+  "packs": 10,
+  "preview_files": 229,
+  "preview_bytes": 15253202,
+  "sources": [
+    {
+      "id": "67cea17f84bf7a4b6215545c",
+      "archive_sha256": "963b7a1458c0629a313665a5995dae575cb307c21abe1b21ce7db7a73f436434",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Indian Premier League/stickerZip/1741606922909-Indian Premier League.zip",
+      "catalog_sticker_count": 18,
+      "actual_preview_files": 18
+    },
+    {
+      "id": "67aad1bfd19e6687c2a90f22",
+      "archive_sha256": "351dc1441d87df9cb7937da1663582321e236108dc4671bbcb5f771549ea8e1b",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Cricket Memes/stickerZip/1739248059212-cricket_memes.zip",
+      "catalog_sticker_count": 22,
+      "actual_preview_files": 22
+    },
+    {
+      "id": "67a9dd96d19e6687c298814f",
+      "archive_sha256": "6a13169de8579810654ac3aaa2876023ae3712b34d79e9a98c095ede47b6cb5c",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Cricket/stickerZip/1739185556889-cricket.zip",
+      "catalog_sticker_count": 21,
+      "actual_preview_files": 21
+    },
+    {
+      "id": "6810b66c0421a99dc09cf073",
+      "archive_sha256": "f741c552cc3d2aaba6ccab1cd790549e0a2dc9eaa162d2e597729475501aa17e",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Anya Sticker/stickerZip/1745925740018-anya stckers.zip",
+      "catalog_sticker_count": 20,
+      "actual_preview_files": 20
+    },
+    {
+      "id": "67c6a6eb84bf7a4b62731fbc",
+      "archive_sha256": "b72870c7bca83eab7f649de471166ad9f5c1cd2f47b82cb4c431ac49920bc5e9",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Ramadan/stickerZip/1741072107066-ramadan.zip",
+      "catalog_sticker_count": 26,
+      "actual_preview_files": 26
+    },
+    {
+      "id": "67c19a3284bf7a4b620ae0bd",
+      "archive_sha256": "76203d8d635823a972b2483e014832c94950b00197d1e418b32151efa24b9e1e",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Simpsons/stickerZip/1740742593095-simpsons.zip",
+      "catalog_sticker_count": 22,
+      "actual_preview_files": 22
+    },
+    {
+      "id": "67d7a0e30a2c2b466c804a85",
+      "archive_sha256": "89a558e93210b0eac6e91f1cff228b57a3b4cd54750caeec157b4db429cf2206",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Statue Of Liberty/stickerZip/1742184675245-statue_of_liberty.zip",
+      "catalog_sticker_count": 14,
+      "actual_preview_files": 14
+    },
+    {
+      "id": "67d79feb0a2c2b466c803b2d",
+      "archive_sha256": "842279b940a2547221dfa61dabccfc96688c8fa2ec2d153f8763412972637801",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Captain America/stickerZip/1742184427161-captain_america.zip",
+      "catalog_sticker_count": 21,
+      "actual_preview_files": 21
+    },
+    {
+      "id": "67c8101884bf7a4b628e2410",
+      "archive_sha256": "b0ee16a380f21d3d16b0f25d7be5235acf3997a30ed3f7bb929c60323d9319f3",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Shiba Inu/stickerZip/1741164566955-Baby Shinu inn.zip",
+      "catalog_sticker_count": 30,
+      "actual_preview_files": 30
+    },
+    {
+      "id": "67c7cbca84bf7a4b628980a0",
+      "archive_sha256": "532856b36514d167c0bbce451619301429b2f22bbb26974bcd296b9e34c433e8",
+      "source": "https://s3.growsolutions.tech/fotoai-prod/stickerStore/Baby Diaper/stickerZip/1741147081726-Baby Stickers.zip",
+      "catalog_sticker_count": 17,
+      "actual_preview_files": 35
+    }
+  ],
+  "scope": "Actual free-pack image files; source premium flags and original Add/download pipeline retained"
+}

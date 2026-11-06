@@ -1,0 +1,22 @@
+[
+  {
+    "check": "owned bundled design is free in detail metadata",
+    "passed": true
+  },
+  {
+    "check": "selected theme metadata loaded",
+    "passed": true
+  },
+  {
+    "check": "bundled pack installed and registered offline",
+    "passed": true
+  },
+  {
+    "check": "original apply flow selected downloaded theme",
+    "passed": true
+  },
+  {
+    "check": "typing and deletion work after theme application",
+    "passed": true
+  }
+]

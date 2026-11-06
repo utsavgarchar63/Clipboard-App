@@ -6,7 +6,7 @@
   "diy_visible_tabs_populated": true,
   "theme_download_apply_typing_verified": true,
   "diy_save_apply_typing_verified": true,
-  "core_device_evidence": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571",
+  "core_device_evidence": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42162003417",
   "play_console_access": false,
   "support_email": null,
   "privacy_policy_url": null,
@@ -38,7 +38,7 @@
   "composer_draft_recovery_verified": true,
   "composer_explicit_insert_transport_fixture_verified": true,
   "my_themes_offline_apply_typing_verified": true,
-  "owned_ready_themes": 10,
+  "owned_ready_themes": 12,
   "theme_search_online_offline_verified": true,
   "kaomoji_text_art_insert_verified": true,
   "font_selection_typing_verified": true,
@@ -54,5 +54,10 @@
   "visible_branding_checked_screens": 9,
   "live_gif_provider_results_verified": false,
   "content_rights_verified": false,
-  "sdk_permission_runtime_review_verified": false
+  "sdk_permission_runtime_review_verified": false,
+  "native_view_reattach_cycles_verified": 8,
+  "rapid_typing_cycles_verified": 32,
+  "rapid_typing_physical_key_taps": 1280,
+  "stability_evidence_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42165372646",
+  "user_phone_stack_trace_available": false
 }

@@ -103,3 +103,14 @@ Catalog totals are 239 themes and 1,035 cached images. Source matching is in
 `.restored-work/client-build109/`. Live AI/GIF, full parity, physical-device and
 Play acceptance remain unverified. See `THEME_STYLE_REVIEW.md` for source-format,
 contrast and provenance details.
+
+
+## Build 110 acceptance — 6 November 2026
+
+[Full suite](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42162003417) and [stability run](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42165372646) pass. Twelve owned themes,
+72 toolbar renders, eight actual native reattachments and 32 rapid typing cycles
+are verified. The old native drawing-preview ownership exception is reproduced
+in baseline 109 and repaired through conditional attach/detach ownership.
+Local source is `.restored-work/client-build110/`; source proof is recorded in
+`artifacts/SOURCE_RECONSTRUCTION.json`. Device-specific root-cause confirmation,
+full parity, physical-device and Play acceptance remain outside this evidence.

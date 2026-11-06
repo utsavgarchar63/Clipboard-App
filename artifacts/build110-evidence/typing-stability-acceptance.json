@@ -1,0 +1,199 @@
+{
+  "cycles": [
+    {
+      "cycle": 0,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 1,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 2,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 3,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 4,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 5,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 6,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 7,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 8,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 9,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 10,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 11,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 12,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 13,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 14,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 15,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 16,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 17,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 18,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 19,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 20,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 21,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 22,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 23,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 24,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 25,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 26,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 27,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 28,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 29,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 30,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 31,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    }
+  ],
+  "key_events": 1280,
+  "passed": true,
+  "scope": "32 synthetic rapid typing\/delete cycles; normal, email, password and numeric editors; eight activity instances and repeated hide\/reopen. No personal typing captured."
+}

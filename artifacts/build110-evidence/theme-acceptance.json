@@ -1,0 +1,18 @@
+[
+  {
+    "check": "selected theme metadata loaded",
+    "passed": true
+  },
+  {
+    "check": "real theme package downloaded and extracted",
+    "passed": true
+  },
+  {
+    "check": "original apply flow selected downloaded theme",
+    "passed": true
+  },
+  {
+    "check": "typing and deletion work after theme application",
+    "passed": true
+  }
+]

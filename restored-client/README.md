@@ -42,8 +42,9 @@ archive remains identified as `Default` to match the source bootstrap contract.
 `TEMPLATE.json` records its hash. Format validation is separate from the device
 check that confirms the selected model and extracted portrait/landscape keys.
 
-`themes/my-themes/` supplies ten ready designs, including dark neon/space/aurora and
-light floral/glass styles, under **Themes → My Themes**. `owned_themes.py` validates and packages
+`themes/my-themes/` supplies twelve ready designs, including glossy web-pattern
+keys, dark neon/space/aurora and light floral/glass styles, under **Themes → My Themes**.
+`owned_themes.py` validates and packages
 their 82-file archives and previews. `OwnedThemes.java` installs these immutable
 packs into private storage and registers them through the source Room DAO, using
 the original detail/Apply controls. User-created DIY themes are outside that
@@ -63,9 +64,19 @@ The shared image loader accepts hash-named files inside the bundled
 Fast local Home results can bind the inflated
 view before it becomes visible, with the source's lifecycle guards retained.
 
-Device inspection is a separate, same-signature APK. It has a twelve-minute deadline
-and preserves partial results, activity state and crash logs on failure. The
-production client has no exported test activity or instrumentation hooks.
+Device inspection is a separate, same-signature APK. Full inspection and the native
+view regression have a twelve-minute deadline; the 32-cycle, 1,280-touch typing
+stress scope allows eighteen minutes for synchronous emulator input. All scopes
+preserve partial results, activity state and crash logs on failure. The production
+client has no exported test activity or instrumentation hooks.
+
+`ime_lifecycle.py` routes the native key-preview overlay's attach/detach calls
+through `ImeViewLifecycle.java`. Detach clears transient children and removes old
+parent ownership; attach is idempotent. `IME_LIFECYCLE.json` pins the source patch.
+The separate `view-lifecycle` and `typing-stability` device scopes check real
+native reattachment and synthetic typing/delete/reopen flows. Baseline 109's
+existing-parent exception and the incomplete 720-second stress attempt are
+preserved separately from passing delivery evidence.
 
 The private `BootstrapProvider` installs the three verified default DIY packs
 before screens load. Its 244 files are recovered from the supplied archives, with

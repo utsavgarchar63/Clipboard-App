@@ -41,12 +41,12 @@ Physical ARM64/16 KB runtime acceptance remains pending. AI, GIF services, accou
 Play publishing still require owned integrations and release verification.
 Listing copy and graphics in [`store/`](store/ASO_RESEARCH.md) remain drafts.
 
-Current local delivery: `artifacts/LumaKeyboard-build109-preview.apk` (version 109).
-Open **Themes → My Themes** for ten complete offline designs, including Sakura Silk,
-Sunset Glass, Kawaii Clouds, Moonlit Peaks and Ocean Reef. All ten pass preview,
-Apply and typing checks. [Device evidence](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571) and
-[delivery notes](artifacts/DELIVERY.md) describe the verified scope. Signed AAB and
-store assets are drafts. Actual AI generation and owned service integrations remain unavailable.
+Current local delivery: `artifacts/LumaKeyboard-build110-preview.apk` (version 110).
+**Themes → My Themes** contains twelve complete offline designs, including new
+Web Circuit and Web Noir with glossy web-pattern key caps. The native drawing-preview
+reattachment bug is fixed; eight reattachments and 32 rapid typing/delete cycles pass.
+[Full device evidence](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42162003417) and [delivery notes](artifacts/DELIVERY.md) describe
+the verified scope. AAB/store files are drafts. Actual AI generation and owned service integrations remain unavailable.
 
 ## Install and select the active keyboard
 

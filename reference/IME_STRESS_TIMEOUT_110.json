@@ -1,0 +1,210 @@
+{
+  "cycles": [
+    {
+      "cycle": 0,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 1,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 2,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 3,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 4,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 5,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 6,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 7,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 8,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 9,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 10,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 11,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 12,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 13,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 14,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 15,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 16,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 17,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 18,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 19,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 20,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 21,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 22,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 23,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 24,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 25,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 26,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 27,
+      "input_type": 2,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 28,
+      "input_type": 524289,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 29,
+      "input_type": 33,
+      "typed_and_deleted": 20,
+      "reopened": true
+    },
+    {
+      "cycle": 30,
+      "input_type": 129,
+      "typed_and_deleted": 20,
+      "reopened": true
+    }
+  ],
+  "key_events": 1246,
+  "passed": false,
+  "error": "java.lang.AssertionError: Touch DOWN was rejected\n\tat com.lumakeys.qa.ClientInstrumentation.tapPoint(ClientInstrumentation.java:1688)\n\tat com.lumakeys.qa.ClientInstrumentation.tapKey(ClientInstrumentation.java:2407)\n\tat com.lumakeys.qa.ClientInstrumentation.typingStabilityAcceptance(ClientInstrumentation.java:2330)\n\tat com.lumakeys.qa.ClientInstrumentation.onStart(ClientInstrumentation.java:85)\n\tat android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)\n",
+  "version_code": 110,
+  "test_run": "https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42163415487",
+  "inspection_deadline_seconds": 720,
+  "deadline_exceeded": true,
+  "instrumentation_log": "QA TIMEOUT: twelve-minute inspection deadline exceeded.",
+  "crash_buffer": "--------- beginning of crash\n11-06 04:54:27.754  7121  7518 E AndroidRuntime: FATAL EXCEPTION: Instr: com.lumakeys.qa.ClientInstrumentation\n11-06 04:54:27.754  7121  7518 E AndroidRuntime: Process: com.lumakeys.android.restored, PID: 7121\n11-06 04:54:27.754  7121  7518 E AndroidRuntime: java.lang.IllegalStateException: UiAutomation not connected, UiAutomation@55bc40[id=-1, flags=0]\n11-06 04:54:27.754  7121  7518 E AndroidRuntime: \tat android.app.UiAutomation.throwIfNotConnectedLocked(UiAutomation.java:1239)\n11-06 04:54:27.754  7121  7518 E AndroidRuntime: \tat android.app.UiAutomation.disconnect(UiAutomation.java:296)\n11-06 04:54:27.754  7121  7518 E AndroidRuntime: \tat android.app.Instrumentation.finish(Instrumentation.java:249)\n11-06 04:54:27.754  7121  7518 E AndroidRuntime: \tat com.lumakeys.qa.ClientInstrumentation.onStart(ClientInstrumentation.java:238)\n11-06 04:54:27.754  7121  7518 E AndroidRuntime: \tat android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2205)\n",
+  "scope": "Incomplete timed-out synthetic test, not a passing stability result. The Python harness terminated adb instrumentation at its deadline; the captured failure is rejected input and UiAutomation disconnection on the instrumentation thread.",
+  "change": "Allow 1080 seconds for the same 32 cycles / 1280 taps; retain all input, lifecycle and crash assertions.",
+  "transfer": {
+    "run_id": "42163415487",
+    "artifact_name": "Luma-source-faithful-offline-client",
+    "draft": true,
+    "published": false,
+    "asset_id": 715956279,
+    "zip_sha256": "7fea65b3155dff6c72aaaeb0f214f9b18e7119671928278df0edbb9c3852b6c9",
+    "bytes": 192842996
+  }
+}

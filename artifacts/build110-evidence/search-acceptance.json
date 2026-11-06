@@ -1,0 +1,70 @@
+[
+  {
+    "offline": false,
+    "queries": [
+      {
+        "query": "  rAmAdAn  ",
+        "expected_results": 4,
+        "passed": true
+      },
+      {
+        "query": "black classic",
+        "expected_results": 18,
+        "passed": true
+      },
+      {
+        "query": "#classic",
+        "expected_results": 86,
+        "passed": true
+      },
+      {
+        "query": "luma_no_such_theme_92831",
+        "expected_results": 0,
+        "passed": true
+      },
+      {
+        "query": "cat",
+        "expected_results": 2,
+        "passed": true
+      }
+    ],
+    "latest_query_wins": true,
+    "clear_restores_catalog": true,
+    "tag_touch_filtered_results": 18,
+    "passed": true
+  },
+  {
+    "offline": true,
+    "queries": [
+      {
+        "query": "  rAmAdAn  ",
+        "expected_results": 4,
+        "passed": true
+      },
+      {
+        "query": "black classic",
+        "expected_results": 18,
+        "passed": true
+      },
+      {
+        "query": "#classic",
+        "expected_results": 86,
+        "passed": true
+      },
+      {
+        "query": "luma_no_such_theme_92831",
+        "expected_results": 0,
+        "passed": true
+      },
+      {
+        "query": "cat",
+        "expected_results": 2,
+        "passed": true
+      }
+    ],
+    "latest_query_wins": true,
+    "clear_restores_catalog": true,
+    "tag_touch_filtered_results": 18,
+    "passed": true
+  }
+]

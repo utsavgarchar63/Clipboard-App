@@ -1,30 +1,26 @@
-# Validation — 5 November 2026
+# Validation — 6 November 2026
 
-## Recovered client build 109
+## Recovered client build 110
 
-Package `com.lumakeys.android.restored`, version `2.5.5-luma.13` (109).
-[Passing run](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42007094571); detailed results in `build109-evidence/summary.json`.
-Signature, 16 KB native ZIP alignment and draft bundle structure pass.
-Device-tested and delivered application payload hashes are identical.
+Package `com.lumakeys.android.restored`, version `2.5.5-luma.14` (110).
+[Full suite](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42162003417) and [lifecycle/typing stress](https://github.com/utsavgarchar63/Clipboard-App/actions/runs/42165372646) pass.
+Detailed results are in `build110-evidence/`. Device-tested and delivered
+application payload hashes match. Persistent signature, native ZIP alignment
+and draft bundle structural checks pass.
 
-- Ten exact My Themes preview matches and ten offline Apply/type/delete flows pass.
-- Each native theme pack contains 82 CRC-verified files. Catalog totals are 239
-  themes (229 recovered + ten owned), 796 catalog previews, 229 Sticker previews
-  and ten owned previews. Three light styles use dark text and native glyphs.
-- Both connectivity modes show the 24-entry free collection; licensed download,
-  extraction, Apply and typing pass. Twenty licensed packages have integrity audits.
-- Composer input/delete, saved draft/error recovery, localized wire options and
-  explicit Insert pass. Sixteen injected Android transport cases and eight backend
-  contract tests pass; these tests do not call a live provider.
-- GIF search typing, Emoji fallback/insertion, clipboard enable/chip/history,
-  fonts/persistence/password/Default, Search, Kaomoji/Text Art, DIY, theme and
-  Sticker routes pass. Nine-screen text branding and About identity pass.
-- Client crash record is empty for this scoped run; this is not a zero-bug guarantee.
+- Twelve exact preview matches and twelve offline Apply/type/delete flows pass.
+- All 72 actual native toolbar icon renders pass the 4.5:1 contrast threshold.
+- Eight native detach/reattach cycles, 32 rapid typing/delete cycles and 1,280
+  physical key taps pass. Baseline 109 reproduces the preview ownership exception.
+- The named keyboard, catalog, DIY, Store, licensed theme, Sticker, Emoji,
+  clipboard, font, Search, Kaomoji/Text Art and internal Composer/GIF checks pass.
+- Nine screen branding checks, About identity and 16 injected AI cases pass.
+- Catalog totals are 241 themes (229 + twelve owned) and 1,037 cached images.
+- Client crash buffers are empty for the accepted scoped runs.
 
-Generated previews are layout renders; Android captures are separately identified.
-AI generation and live GIF results remain unconfigured. The API 30 x86_64 emulator
-uses ARM translation and 4 KB pages. Physical ARM64/16 KB runtime, complete parity
-and Play acceptance remain unverified. No upload has occurred.
+The user's phone stack trace is unavailable. No zero-bug/full-parity guarantee,
+physical ARM64/16 KB acceptance, live AI/GIF results or Play acceptance is claimed.
+Generated layout previews are distinct from actual Android screenshots.
 
 ## Earlier independent MVP
 

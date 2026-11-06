@@ -1,0 +1,16 @@
+[
+  {
+    "catalog": "home",
+    "items": 11,
+    "loaded_preview_images": 17,
+    "grid_resolution_previews": 17,
+    "passed": true
+  },
+  {
+    "catalog": "themes",
+    "items": 241,
+    "loaded_preview_images": 8,
+    "grid_resolution_previews": 8,
+    "passed": true
+  }
+]

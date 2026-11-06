@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "cycles": [
+    {
+      "cycle": 0,
+      "reattached_and_typed": true
+    },
+    {
+      "cycle": 1,
+      "reattached_and_typed": true
+    },
+    {
+      "cycle": 2,
+      "reattached_and_typed": true
+    },
+    {
+      "cycle": 3,
+      "reattached_and_typed": true
+    },
+    {
+      "cycle": 4,
+      "reattached_and_typed": true
+    },
+    {
+      "cycle": 5,
+      "reattached_and_typed": true
+    },
+    {
+      "cycle": 6,
+      "reattached_and_typed": true
+    },
+    {
+      "cycle": 7,
+      "reattached_and_typed": true
+    }
+  ]
+}

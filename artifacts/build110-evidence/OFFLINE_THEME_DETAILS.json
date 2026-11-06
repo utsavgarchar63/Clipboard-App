@@ -1,0 +1,24 @@
+{
+  "changes": [
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0ooooOo/oO0OOo0o.smali",
+      "before": "e512c9b6728abf93bada46d85f6b6504bd56befbdaf744fc3ae11aaa67fe73a5",
+      "after": "8020eaa50cdcf173fedb2ab6d98b735c927c9c4abff0fd49e117d80a43b9cc40",
+      "scope": "Source recommendation observer receives actual catalog items and completes its loading state"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/o0ooooo0/o0O000.smali",
+      "before": "00bff00636d6fc226e6b68069d49b82f0d4767dd180a521703e1c34ed7542c62",
+      "after": "4f6a650624c3b34d7564a98700132d709404720d45a402f22220a584ae8f0a25",
+      "scope": "Allow original Glide pipeline to render bundled full-size preview while offline"
+    },
+    {
+      "path": "smali_classes3/com/grow/fotoaikeyboard/presentation/theme_details/views/ThemeDetailsActivity.smali",
+      "before": "240332f78ccc5bfd1773b2ec9b86fd83a4bde6de39d77de8c86e8995de37498d",
+      "after": "4d5e6ca0e6b8d4077c8bdce4f11ef97734b6f0628aaf04bcf6ad4205caffabfd",
+      "scope": "Retain valid primary theme UI when a secondary private request fails; missing primary IDs still show no-data"
+    }
+  ],
+  "runtime_verified": false,
+  "scope": "Theme detail loading and real catalog recommendations; no generated user/server state"
+}

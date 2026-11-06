@@ -1,0 +1,7 @@
+{
+  "path": "smali_classes3/com/grow/fotoaikeyboard/keyboardBase/keyboard/MainKeyboardView.smali",
+  "before": "d3e024ad1c4342e1b50ba7f8842c0ebb44a30b13ec3d3898c99f7fa1f204dc9b",
+  "after": "3d9539653e9bf079f2713a7c656c25275fa6e2647a988ce3a9d413f5b0e97deb",
+  "scope": "Detach transient preview content and its parent ownership; idempotent native reattachment. No exception suppression or input changes.",
+  "runtime_verified": false
+}

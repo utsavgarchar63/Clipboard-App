@@ -1,0 +1,17 @@
+{
+  "apk": "LumaKeyboard-build110-preview.apk",
+  "apk_sha256": "a32cf619830d768780def11a49683d0f6d2d7ae6ab924fd2e8e124986598cbba",
+  "theme_records": 241,
+  "owned_ready_themes": 12,
+  "free_collection_records": 24,
+  "newly_free_licensed_themes": 20,
+  "cached_preview_images": 1037,
+  "reference_catalog_theme_names": 0,
+  "reference_loading_wordmarks_replaced": 10,
+  "owned_packs_integrity_verified": true,
+  "ai_endpoint_configured": false,
+  "scope": "Static final signed APK inspection; runtime acceptance is separate.",
+  "persistent_signer_matches_build97": true,
+  "signing_certificate_sha256": "faf75830227a6740505f4aff4b63babafe512179726735bbfc13eea7b58d5bac",
+  "native_toolbar_model_contrast_fix_in_all_three_light_packs": true
+}
