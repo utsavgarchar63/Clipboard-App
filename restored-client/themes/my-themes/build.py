@@ -11,9 +11,16 @@ import io
 import json
 import zipfile
 from PIL import Image, ImageDraw, ImageFont
+import math
 
 HERE = Path(__file__).resolve().parent
 SPECS = [
+    dict(id="luma_web_circuit_v1",folder="web_circuit_v1",name="Web Circuit",art="web-circuit.png",
+         normal="#0B1831",hover="#49182E",accent="#F35262",enter="#7D1832",background="#080F20",
+         roundness=.17,opacity=235,skin="web_circuit"),
+    dict(id="luma_web_noir_v1",folder="web_noir_v1",name="Web Noir",art="web-noir.png",
+         normal="#111724",hover="#273659",accent="#81D4E3",enter="#294A72",background="#080D17",
+         roundness=.08,opacity=240,skin="web_noir"),
     dict(id="luma_golden_claw_v1", folder="golden_claw_v1", name="Golden Claw",
          art="golden-claw.png", normal="#101D31", hover="#543D1D",
          accent="#E8B74F", enter="#795018", background="#0B1425"),
@@ -87,7 +94,7 @@ def encoded(image, kind="PNG"):
     return out.getvalue()
 
 
-def key_image(size, fill, accent, roundness=.14, opacity=218):
+def key_image(size, fill, accent, roundness=.14, opacity=218, skin=None):
     image = Image.new("RGBA", size)
     draw = ImageDraw.Draw(image)
     inset = max(2, round(min(size) * .035))
@@ -95,6 +102,29 @@ def key_image(size, fill, accent, roundness=.14, opacity=218):
                            radius=max(2, round(min(size)*roundness)),
                            fill=rgb(fill)+(opacity,), outline=rgb(accent)+(145,),
                            width=max(1, round(min(size)*.015)))
+    if skin:
+        # Native UI geometry: a glossy lower glow, double bevel and corner web.
+        # Artwork remains untouched, and the middle of each key stays quiet.
+        mask=image.getchannel('A');surface=Image.new('RGBA',size);paint=ImageDraw.Draw(surface)
+        base=rgb(fill);glow=(11,76,145) if skin=='web_circuit' else (42,54,88)
+        for y in range(size[1]):
+            mix=.52*(y/max(1,size[1]-1))**2
+            color=tuple(round(a*(1-mix)+b*mix) for a,b in zip(base,glow))
+            paint.line((0,y,size[0],y),fill=color+(opacity,))
+        surface.putalpha(mask);image=surface;draw=ImageDraw.Draw(image)
+        width=max(1,round(min(size)*.015));box=(inset,inset,size[0]-inset-1,size[1]-inset-1)
+        radius=max(2,round(min(size)*roundness))
+        draw.rounded_rectangle(box,radius=radius,outline=rgb(accent)+(205,),width=width)
+        bevel=inset+width+1
+        draw.rounded_rectangle((bevel,bevel,size[0]-bevel-1,size[1]-bevel-1),radius=max(2,radius-width),outline=(157,193,243,62),width=1)
+        reach=min(size)*.38;cx=inset+2;cy=inset+2
+        ink=rgb(accent)+(65,)
+        for angle in [0,25,50,75,90]:
+            a=math.radians(angle);draw.line((cx,cy,cx+math.cos(a)*reach,cy+math.sin(a)*reach),fill=ink,width=1)
+        for scale in [.4,.7,1]:
+            r=reach*scale;draw.arc((cx-r,cy-r,cx+r,cy+r),0,90,fill=ink,width=1)
+        # Highlights are outside the central label/glyph area.
+        draw.line((size[0]*.24,inset+2,size[0]*.76,inset+2),fill=(212,227,255,72),width=1)
     return image
 
 
@@ -121,7 +151,9 @@ def preview(artwork, spec, font_bytes, icons):
 
     def key(x, y, width, label, special=False):
         fill = spec["enter"] if special else spec["normal"]
-        draw.rounded_rectangle((x, y, x+width, y+86), radius=max(2,round(min(width,86)*spec.get("roundness",.14))),
+        if spec.get('skin'):
+            overlay.alpha_composite(key_image((int(width)+1,87),fill,spec['accent'],spec.get('roundness',.14),spec.get('opacity',218),spec['skin']),(int(x),int(y)))
+        else:draw.rounded_rectangle((x, y, x+width, y+86), radius=max(2,round(min(width,86)*spec.get("roundness",.14))),
                                fill=rgb(fill)+(spec.get("opacity",220),), outline=rgb(spec["accent"])+(155,), width=1)
         symbols = {"↑":"key_icon_shift.png", "⌫":"key_icon_backspace.png",
                    "☺":"key_icon_emoji.png", "↵":"key_icon_enter.png"}
@@ -204,7 +236,7 @@ def build(source):
                 with Image.open(io.BytesIO(data)) as old:
                     fill = spec["hover"] if "hover" in leaf else spec["enter"] if leaf.startswith("enter_") else spec["normal"]
                     files[name] = encoded(key_image(old.size, fill, spec["accent"],
-                        spec.get("roundness",.14),spec.get("opacity",218)))
+                        spec.get("roundness",.14),spec.get("opacity",218),spec.get('skin')))
         files[prefix+"bigPreview.jpg"] = thumb
         files[prefix+"smallPreview.jpg"] = thumb
         preview_name = hashlib.sha256(thumb).hexdigest()+".jpg"
@@ -225,6 +257,7 @@ def build(source):
             artwork="artwork/"+spec["art"], artwork_sha256=hashlib.sha256(art_file.read_bytes()).hexdigest(),
             colors={**{key:spec[key] for key in ["normal", "hover", "accent", "enter", "background"]},
                     "text":text}, key_roundness=spec.get("roundness",.14), key_opacity=spec.get("opacity",218)))
+        if spec.get('skin'):records[-1]['key_skin']=spec['skin']
     result = dict(category_id="luma_my_themes", category_name="My Themes", themes=records,
                   template_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                   preview_scope="Native keyboard UI rendered from theme colors; runtime captures are separate",

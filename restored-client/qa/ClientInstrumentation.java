@@ -2321,11 +2321,15 @@ public final class ClientInstrumentation extends Instrumentation {
         }
         EditText editor=(EditText)activityView(activity,"etTest");int type=types[cycle%types.length];
         setEditor(editor,type,"");
-        String text=type==InputType.TYPE_CLASS_NUMBER?"12345678901234567890":"qwertyuiopasdfghjklzx";
+        java.util.concurrent.CountDownLatch frames=new java.util.concurrent.CountDownLatch(1);View settledRoot=keyboardRoot();
+        runOnMainSync(()->settledRoot.postOnAnimation(()->settledRoot.postOnAnimation(frames::countDown)));
+        if(!frames.await(3,java.util.concurrent.TimeUnit.SECONDS))throw new AssertionError("Rapid typing started before an IME frame was presented");
+        SystemClock.sleep(200);
+        String text=type==InputType.TYPE_CLASS_NUMBER?"12345678901234567890":"qwertyuiopasdfghjklz";
         for(char c:text.toCharArray()) {tapKey(c,0);events++;}
         long until=SystemClock.uptimeMillis()+4000;String[] actual={""};
         do {runOnMainSync(()->actual[0]=editor.getText().toString());if(actual[0].length()==text.length())break;SystemClock.sleep(30);}while(SystemClock.uptimeMillis()<until);
-        if(!actual[0].equalsIgnoreCase(text)) throw new AssertionError("Rapid keys lost, duplicated or changed in cycle "+cycle+": expected length "+text.length()+", observed "+actual[0].length());
+        if(!actual[0].equalsIgnoreCase(text)) {report.put("synthetic_expected",text);report.put("synthetic_observed",actual[0]);throw new AssertionError("Rapid keys lost, duplicated or changed in cycle "+cycle+": expected length "+text.length()+", observed "+actual[0].length());}
         for(int i=0;i<text.length();i++){tapKey(-5,0);events++;}
         expect(editor,"");
         View root=keyboardRoot();runOnMainSync(()->((InputMethodManager)getTargetContext().getSystemService("input_method")).hideSoftInputFromWindow(editor.getWindowToken(),0));

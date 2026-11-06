@@ -12,8 +12,8 @@ parser.add_argument('--source-dir', type=Path, required=True)
 parser.add_argument('--delivered-apk', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--run-url', required=True)
-parser.add_argument('--version-code', type=int, default=109)
-parser.add_argument('--version-name', default='2.5.5-luma.13')
+parser.add_argument('--version-code', type=int, default=110)
+parser.add_argument('--version-name', default='2.5.5-luma.14')
 args = parser.parse_args()
 source = args.source_dir.resolve()
 delivery = args.delivered_apk.resolve()
@@ -83,7 +83,7 @@ for item in owned['themes']:
 for name in ['TEMPLATE.json', 'NATIVE_SUPPORT.json', 'OFFLINE_DIY.json', 'OFFLINE_STORE.json',
              'OFFLINE_THEME_DETAILS.json', 'STICKER_CACHE.json', 'KEYBOARD_FEATURES.json', 'CLIPBOARD_FEATURES.json',
              'BOOTSTRAP_DEX.json', 'RESTORATION.json', 'PREVIEW_CACHE.json', 'OFFLINE_SEARCH.json',
-             'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json', 'LICENSED_FREE_THEMES.json', 'OWNED_THEMES.json', 'SERVICES.json']:
+             'BRANDING.json', 'FONT_SUPPORT.json', 'EMOJI_FALLBACK.json', 'IME_LIFECYCLE.json', 'LICENSED_FREE_THEMES.json', 'OWNED_THEMES.json', 'SERVICES.json']:
     shutil.copyfile(source / name, output / name)
 shutil.copyfile(source / 'restored-screen-summary.json', output / 'summary.json')
 bootstrap_rebuild = source / 'BOOTSTRAP_REBUILD.json'

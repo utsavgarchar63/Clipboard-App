@@ -63,6 +63,8 @@ def apply(project: Path) -> dict:
             hashtag=[], color=[dict(c) for c in categories['data']['color']
                 if c['name'].lower() in {
                     'luma_golden_claw_v1': ['yellow','black'],
+                    'luma_web_circuit_v1': ['red','blue','black'],
+                    'luma_web_noir_v1': ['blue','purple','black'],
                     'luma_web_weaver_v1': ['red','blue','black'],
                     'luma_cyber_matrix_v1': ['sky blue','blue','black'],
                     'luma_cosmic_nebula_v1': ['purple','black'],

@@ -3,6 +3,54 @@
   "category_name": "My Themes",
   "themes": [
     {
+      "id": "luma_web_circuit_v1",
+      "name": "Web Circuit",
+      "folder": "web_circuit_v1",
+      "asset": "owned_themes/web_circuit_v1.zip",
+      "sha256": "5b6628740589358275ab61f37adecc650494c877fa6b3fd1f6d4404305617808",
+      "bytes": 1650869,
+      "files": 82,
+      "preview": "289d9ec8c31373a3e73a801becb1e68fb601b389410ee800aa6c182e0e45393b.jpg",
+      "preview_sha256": "289d9ec8c31373a3e73a801becb1e68fb601b389410ee800aa6c182e0e45393b",
+      "artwork": "artwork/web-circuit.png",
+      "artwork_sha256": "46e2b87d287ce64b49568aa7c84aa76808a801f076b66c2d001ee6f8ccf9c376",
+      "colors": {
+        "normal": "#0B1831",
+        "hover": "#49182E",
+        "accent": "#F35262",
+        "enter": "#7D1832",
+        "background": "#080F20",
+        "text": "#FAFCFF"
+      },
+      "key_roundness": 0.17,
+      "key_opacity": 235,
+      "key_skin": "web_circuit"
+    },
+    {
+      "id": "luma_web_noir_v1",
+      "name": "Web Noir",
+      "folder": "web_noir_v1",
+      "asset": "owned_themes/web_noir_v1.zip",
+      "sha256": "53347c6df19ecd00ddf4cc4656f77c46a78d70aad72e004b0df633ca22580b33",
+      "bytes": 887539,
+      "files": 82,
+      "preview": "63e73fd950660deedf891d911c69979893b71913c88447c17081825ecd27fb94.jpg",
+      "preview_sha256": "63e73fd950660deedf891d911c69979893b71913c88447c17081825ecd27fb94",
+      "artwork": "artwork/web-noir.png",
+      "artwork_sha256": "ed52f7db0dec09fcc4b3b48796eb86dc8e041ae102669d1f649fce0d56eafad9",
+      "colors": {
+        "normal": "#111724",
+        "hover": "#273659",
+        "accent": "#81D4E3",
+        "enter": "#294A72",
+        "background": "#080D17",
+        "text": "#FAFCFF"
+      },
+      "key_roundness": 0.08,
+      "key_opacity": 240,
+      "key_skin": "web_noir"
+    },
+    {
       "id": "luma_golden_claw_v1",
       "name": "Golden Claw",
       "folder": "golden_claw_v1",

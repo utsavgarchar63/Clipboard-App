@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-06",
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "name": "Web Circuit",
+      "file": "artwork/web-circuit.png",
+      "prompt": "Use case: stylized-concept. Asset type: original abstract Android keyboard wallpaper, wide landscape 3:2. Create an elegant midnight navy woven-carbon surface with flowing fine red and cobalt blue illuminated spider-web filaments along the right edge and upper corners. A few subtle three-dimensional web threads catch colored light against the dark fabric. Abstract material design only, with no character, person, mask, costume, spider emblem, franchise imagery, text, logo, watermark, keyboard, buttons or device mockup. Keep the center and left two-thirds especially dark and calm for separately rendered white keyboard labels and glossy web-pattern key caps. Restrained premium lighting, rich red and blue accents, crisp realistic materials and clean negative space. Deliver wallpaper artwork only."
+    },
+    {
+      "name": "Web Noir",
+      "file": "artwork/web-noir.png",
+      "prompt": "Use case: stylized-concept. Asset type: original abstract keyboard wallpaper, landscape 3:2. A polished black obsidian glass surface with delicate silver spider-web strands concentrated at the far right and corners, a restrained cyan and violet edge glow, and faint reflected geometric light. Elegant futuristic materials with fine web detail and depth. Leave the left and central two-thirds near-black, quiet and uncluttered for separately rendered keyboard keys and white letters. Abstract design only: no person, character, mask, costume, emblem, franchise imagery, animal, words, logo, watermark, keyboard, buttons or device. Clean high-end wallpaper artwork, no interface."
+    }
+  ],
+  "blocked_request": {
+    "subject": "Spider-Man character illustration",
+    "status": "Image tool output rejected by safety system; no character image generated or substituted",
+    "request_id": "5b0faca1-dc28-4e9e-8633-445c172cc23f"
+  }
+}
